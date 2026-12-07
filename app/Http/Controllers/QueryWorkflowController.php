@@ -49,6 +49,14 @@ class QueryWorkflowController extends Controller
         return max((int) $invoice->amount_minor - $paid - $scheduled, 0);
     }
 
+    private function confirmQueryWhenInvoicePaid(Query $query, QueryInvoice $invoice): void
+    {
+        $paid = (int) $invoice->payments()->whereNull('voided_at')->sum('amount_minor');
+        if ($paid >= (int) $invoice->amount_minor) {
+            $query->update(['statusId' => 5]);
+        }
+    }
+
     public function createPaymentSchedule(Request $request, $query_id)
     {
         $query = QueryAccess::find($query_id);
@@ -183,6 +191,7 @@ class QueryWorkflowController extends Controller
                     'created_by' => auth()->id(),
                 ]);
                 $schedule->update(['status' => 'paid', 'query_payment_id' => $payment->id]);
+                $this->confirmQueryWhenInvoicePaid($query, $invoice);
                 QueryHistory::record($query->id, 'payment_recorded', 'Payment PAY-'.$payment->id.' recorded', $data['remarks'] ?? null);
             });
         } catch (\Throwable $e) {
@@ -372,7 +381,7 @@ class QueryWorkflowController extends Controller
         );
 
         DB::transaction(function () use ($schedule, $data) {
-            Query::whereKey($schedule->query_id)->lockForUpdate()->firstOrFail();
+            $query = Query::whereKey($schedule->query_id)->lockForUpdate()->firstOrFail();
             $locked = QueryPaymentSchedule::whereKey($schedule->id)->lockForUpdate()->firstOrFail();
             if ($locked->status === 'paid') {
                 return;
@@ -394,6 +403,7 @@ class QueryWorkflowController extends Controller
                 'created_by' => $locked->created_by,
             ]);
             $locked->update(['status' => 'paid', 'query_payment_id' => $payment->id]);
+            $this->confirmQueryWhenInvoicePaid($query, $invoice);
             QueryLog::create([
                 'query_id' => $locked->query_id,
                 'added_by' => $locked->created_by,
@@ -492,6 +502,7 @@ class QueryWorkflowController extends Controller
                 $payment = QueryPayment::create(['query_id' => $query->id, 'query_invoice_id' => $invoice->id,
                     'request_key' => $data['request_key'], 'amount_minor' => $amount, 'reference' => $reference,
                     'method' => $data['method'], 'paid_on' => $data['paid_on'], 'receipt_path' => $receiptPath, 'created_by' => auth()->id()]);
+                $this->confirmQueryWhenInvoicePaid($query, $invoice);
                 QueryHistory::record($query->id, 'payment_recorded', 'Payment PAY-'.$payment->id.' recorded', $data['remarks'] ?? null);
             });
         } catch (\Throwable $e) {

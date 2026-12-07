@@ -243,83 +243,12 @@
                                             <td colspan="11" class="text-center">No payments received or scheduled yet.</td>
                                         </tr>
                                     @endif
-                                    {{-- <tr style="  background-color: #e4fff9;">
-                                        <td align="left" valign="top">100595</td>
-                                        <td align="left" valign="top" style="text-transform:uppercase;">-</td>
-                                        <td align="left" valign="top"></td>
-                                        <td align="left" valign="top">₹ 22.1</td>
-                                        <td align="left" valign="top">20/05/2026 - 12:00 AM </td>
-                                        <td align="left" valign="top"><span class="badge badge-success">Paid</span> </td>
-                                        <td align="center" valign="top">
 
-                                        </td>
-                                        <td align="center" valign="top" style="display:none;">
-                                            <button type="button" class="btn btn-info btn-sm waves-effect waves-light" onclick="openPopup('Send Payment Details', '{{ route('payment-link.send', ['id' => $query->id]) }}')" style="margin-bottom:0px; float:right;">Send Payment Details</button>
-                                            <br>
-                                        </td>
-                                        <td align="center" valign="top"></td>
-                                        <td align="left" valign="top"></td>
-                                        <td align="left" valign="top">
-                                            <div style=" width: 100px; float:right;">&nbsp;
-                                               <button type="button" class="btn btn-danger btn-sm waves-effect waves-light" onclick="deletebill('100595');" style="margin-bottom:0px; float:right; margin-right: 3px;">Delete</button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr style=" ">
-                                        <td align="left" valign="top">-</td>
-                                        <td align="left" valign="top" style="text-transform:uppercase;">-</td>
-                                        <td align="left" valign="top"></td>
-                                        <td align="left" valign="top">₹ 100</td>
-                                        <td align="left" valign="top">20/05/2026 </td>
-                                        <td align="left" valign="top"> <span class="badge badge-danger">Overdue</span> </td>
-                                        <td align="center" valign="top">
-                                           <button type="button" class="btn btn-info btn-sm waves-effect waves-light" onclick="loadpop('Send Payment Link',this,'400px')" data-toggle="modal" data-target=".bs-example-modal-center" popaction="action=sendpaymentlink&amp;pid=109153&amp;qid=127841&amp;id=100596&amp;amt=100&amp;sendlink=1" style="margin-bottom:0px; float:right; width: 100%;">Send Link</button>
-                                            <br>
-                                        </td>
-                                        <td align="center" valign="top" style="display:none;">
-                                            <button type="button" class="btn btn-info btn-sm waves-effect waves-light" onclick="loadpop('Send Without Link',this,'400px')" data-toggle="modal" data-target=".bs-example-modal-center" popaction="action=sendpaymentWithoutLink&amp;pid=109153&amp;qid=127841&amp;id=100596&amp;amt=100" style="margin-bottom:0px; float:right;">Send Payment Details</button>
-                                            <br>
-                                        </td>
-                                        <td align="center" valign="top">
-                                            <input type="number" min="0" name="conFee" id="conFee100596" class="conf" placeholder="Convenience Fee" value="0" onkeyup="confeefun('100596');">
-                                        </td>
-                                        <td align="left" valign="top"></td>
-                                        <td align="left" valign="top">
-                                            <div style=" width: 100px; float:right;">
-                                                <div align="right">
-                                                    <button type="button" class="btn btn-info btn-sm waves-effect waves-light" onclick="openPopup('Send Payment Details', '{{ route('schedule-payment.edit', ['id' => $query->id]) }}')" style="margin-bottom:0px; float:right;">Edit</button>
-                                                </div>&nbsp;<button type="button" class="btn btn-danger btn-sm waves-effect waves-light" onclick="deletebill('100596');" style="margin-bottom:0px; float:right; margin-right: 3px;">Delete</button> </div>
-                                        </td>
-                                    </tr>
-                                    <tr style="  background-color: #e4fff9;">
-                                        <td align="left" valign="top">100594</td>
-                                        <td align="left" valign="top" style="text-transform:uppercase;">-</td>
-                                        <td align="left" valign="top"></td>
-                                        <td align="left" valign="top">₹ 20</td>
-                                        <td align="left" valign="top">20/05/2026 - 02:38 PM </td>
-                                        <td align="left" valign="top"><span class="badge badge-success">Paid</span> </td>
-                                        <td align="center" valign="top">
-                                        </td>
-                                        <td align="center" valign="top" style="display:none;">
-                                            <button type="button" class="btn btn-info btn-sm waves-effect waves-light" onclick="openPopup('Send Payment Details', '{{ route('schedule-payment.edit', ['id' => $query->id]) }}')" style="margin-bottom:0px; float:right;">Send Payment Details</button>
-                                            <br>
-                                        </td>
-                                        <td align="center" valign="top"></td>
-                                        <td align="left" valign="top">
-                                           <a href="http://localhost:8081/project/I2ACrm/staging/package_image/17792681115337117971778058511.png"target="_blank">Download</a>
-                                        </td>
-                                        <td align="left" valign="top">
-                                            <div style=" width: 100px; float:right;">&nbsp;
-                                                <button type="button" class="btn btn-danger btn-sm waves-effect waves-light" onclick="deletebill('100594');" style="margin-bottom:0px; float:right; margin-right: 3px;">Delete</button>
-                                            </div>
-                                        </td>
-                                    </tr> --}}
                                     <tr style=" ">
                                         <td colspan="3" align="right" valign="top"><strong>Not Scheduled Amount: </strong></td>
                                         <td align="left" valign="top"><strong>{{ $currencyLabel($currency) }} {{ number_format($notScheduledMinor / 100, 2) }}</strong></td>
                                         <td colspan="7" align="right" valign="top">
-                                           <button type="button" class="btn btn-pink btn-sm waves-effect waves-light"
-                                                data-toggle="modal" data-target="#createPaymentPlanModal"
+                                           <button type="button" class="btn btn-pink btn-sm waves-effect waves-light" data-toggle="modal" data-target="#createPaymentPlanModal"
                                                 {{ !$invoice || $notScheduledMinor <= 0 || !auth()->user()?->canEdit('Query') ? 'disabled' : '' }}
                                                 style="margin-bottom:0px; float:right;">Schedule Payment</button>
                                         </td>

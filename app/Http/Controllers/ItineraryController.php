@@ -609,9 +609,9 @@ class ItineraryController extends Controller
         ]);
 
             /* Update query status */
-            Query::where('id', $queryId)->update([
-                'statusId' => 5,
-            ]);
+            // Query::where('id', $queryId)->update([
+            //     'statusId' => 5,
+            // ]);
 
             DB::commit();
 

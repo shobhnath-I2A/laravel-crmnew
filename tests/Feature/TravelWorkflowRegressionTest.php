@@ -113,7 +113,19 @@ class TravelWorkflowRegressionTest extends TestCase
         $this->post($url, $data)->assertRedirect();
         $this->assertDatabaseCount('query_payments', 1);
         $this->assertSame(4001, (int) QueryPayment::first()->amount_minor);
+        $this->assertSame(1, (int) $query->fresh()->statusId);
         $this->postJson($url, array_replace($data, ['amount' => '41.00']))->assertUnprocessable();
+    }
+    public function test_fully_paid_invoice_confirms_the_query(): void
+    {
+        $user = $this->staff(); $query = $this->queryFor($user); $this->invoiceFor($query, $user);
+        $data = $this->paymentData((string) Str::uuid(), '100.00');
+
+        $this->actingAs($user)
+            ->post('/queries/'.$query->id.'/workflow/payments', $data)
+            ->assertRedirect();
+
+        $this->assertSame(5, (int) $query->fresh()->statusId);
     }
     public function test_paid_cash_payment_stores_a_private_receipt_and_allows_authorized_download(): void
     {
@@ -323,6 +335,7 @@ class TravelWorkflowRegressionTest extends TestCase
         $this->assertSame(2500, (int) $payment->amount_minor);
         $this->assertSame('paid', $schedule->fresh()->status);
         $this->assertSame($payment->id, $schedule->fresh()->query_payment_id);
+        $this->assertSame(1, (int) $query->fresh()->statusId);
         Storage::disk('local')->assertExists($payment->receipt_path);
         $this->get('/queries/'.$query->id.'/workflow/payments/'.$payment->id.'/receipt')
             ->assertOk()
@@ -397,6 +410,7 @@ class TravelWorkflowRegressionTest extends TestCase
         $this->assertDatabaseCount('query_payments', 1);
         $this->assertSame('paid', $schedule->fresh()->status);
         $this->assertSame(10000, (int) QueryPayment::first()->amount_minor);
+        $this->assertSame(5, (int) $query->fresh()->statusId);
     }
     public function test_payment_plan_email_reports_missing_smtp_configuration(): void
     {
