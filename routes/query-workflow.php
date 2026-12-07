@@ -13,10 +13,12 @@ Route::middleware(['auth', 'verified', 'restrict.ip', 'crm.access'])->prefix('qu
     Route::post('invoice', [Workflow::class, 'invoice'])->name('invoice');
     Route::get('invoice/print', [Workflow::class, 'printInvoice'])->name('invoice.print');
     Route::post('payments', [Workflow::class, 'payment'])->name('payment');
-    Route::delete('payments/{payment_id}', [Workflow::class, 'voidPayment'])->name('payment.void');
+    Route::delete('payments/{payment_id}', [Workflow::class, 'deletePayment'])->name('payment.delete');
+    Route::get('payments/{payment_id}/receipt', [Workflow::class, 'downloadPaymentReceipt'])->name('payment.receipt');
     Route::post('payment-schedules', [Workflow::class, 'createPaymentSchedule'])->name('payment-schedule.create');
     Route::put('payment-schedules/{schedule_id}', [Workflow::class, 'updatePaymentSchedule'])->name('payment-schedule.update');
     Route::delete('payment-schedules/{schedule_id}', [Workflow::class, 'deletePaymentSchedule'])->name('payment-schedule.delete');
+    Route::post('payment-schedules/{schedule_id}/pay', [Workflow::class, 'recordScheduledPayment'])->name('payment-schedule.pay');
     Route::post('payment-schedules/{schedule_id}/link', [Workflow::class, 'sendPaymentLink'])->name('payment-schedule.link');
     Route::post('payment-schedules/{schedule_id}/details', [Workflow::class, 'sendPaymentDetails'])->name('payment-schedule.details');
     Route::post('payment-plan/email', [Workflow::class, 'sendPaymentPlan'])->name('payment-plan.email');

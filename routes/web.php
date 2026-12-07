@@ -305,7 +305,18 @@ Route::middleware(['auth', 'verified', 'restrict.ip'])->group(function () {
     Route::get('/invoice/{id}', [BillController::class, 'show'])->name('invoice.show');
     Route::get('/payment-link/{id}', [BillController::class, 'send_payment_link_to_mail'])->name('payment-link.send');
     Route::get('/schedule-payment/{id}', [BillController::class, 'edit'])->name('schedule-payment.edit');
+    Route::prefix('billing')->name('billing.')->group(function () {
 
+        Route::post('/payments', [BillController::class, 'store'])
+            ->name('payments.store');
+
+        Route::put('/payments/{id}', [BillController::class, 'update'])
+            ->name('payments.update');
+
+        Route::delete('/payments/{id}', [BillController::class, 'destroy'])
+            ->name('payments.destroy');
+
+    });
 
     Route::get('/notebook', [NoteBookMasterController::class, 'index'])->name('notebook.index');
     Route::post('/notebook', [NoteBookMasterController::class, 'store'])->name('notebook.store');

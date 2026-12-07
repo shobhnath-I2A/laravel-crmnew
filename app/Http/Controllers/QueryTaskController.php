@@ -44,8 +44,8 @@ class QueryTaskController extends Controller
                 'queryId'      => 'required|integer',
                 'taskType'     => 'required|in:Task,Call,Meeting',
                 'details'      => 'nullable|string',
-  		'setReminder'  => 'required|boolean',
-                'reminderDate' => 'required|date_format:d-m-Y',
+  		        'setReminder'  => 'required|boolean',
+                'reminderDate' => 'required|date_format:Y-m-d',
                 'reminderTime' => 'nullable',
                 'assignTo'     => 'nullable|integer',
                 'status'       => 'nullable|in:0,1',
@@ -61,7 +61,7 @@ class QueryTaskController extends Controller
             $reminderDateTime = null;
 
             if ($request->reminderDate) {
-                $date = Carbon::createFromFormat('d-m-Y', $request->reminderDate)
+                $date = Carbon::createFromFormat('Y-m-d', $request->reminderDate)
                     ->format('Y-m-d');
                 $time = '00:00:00';
                 if ($request->reminderTime) {

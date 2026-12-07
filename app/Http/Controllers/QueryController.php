@@ -397,6 +397,7 @@ class QueryController extends Controller
 
             $query = Query::with([
                 'status',
+                'notes.author',
                 'itineraries' => function ($q) use ($status) {
                     $q->with('addedBy');
 
@@ -963,8 +964,8 @@ class QueryController extends Controller
     public function addNote(Request $request)
     {
         $request->validate([
-            'queryid' => 'required',
-            'details' => 'required|string',
+            'queryid' => 'required|integer|exists:queries,id',
+            'details' => 'required|string|max:5000',
         ]);
 
         $queryId = $request->queryid;
@@ -993,9 +994,22 @@ class QueryController extends Controller
             ]);
         });
 
+        $note = QueryNote::with('author')->where('query_id', $queryId)->latest('id')->first();
+
+        if (! $request->expectsJson()) {
+            return redirect()
+                ->route('queries.show', ['id' => $queryId, 'tab' => 'details'])
+                ->with('success', 'Note added successfully.');
+        }
+
         return response()->json([
             'success' => true,
             'message' => 'Note added successfully.',
+            'note' => [
+                'details' => $note->details,
+                'author' => $note->author?->name ?? 'Unknown User',
+                'date' => $note->date_added?->format('d M Y, h:i A') ?? now()->format('d M Y, h:i A'),
+            ],
         ]);
     }
 }

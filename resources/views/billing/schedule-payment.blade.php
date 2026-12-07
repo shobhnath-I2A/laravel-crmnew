@@ -3,6 +3,7 @@
         max-width: 30%;
         }
 </style>
+{{ $queryPayment ?? ''}}
 <div class="modal-content">
     <div class="modal-body" id="popcontent">
         <script src="tinymce/tinymce.min.js"></script>
@@ -17,7 +18,69 @@
                 toolbar: "insertfile undo redo | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image"
             });
         </script>
-        <form class="custom-validation" action="frmaction.html" target="actoinfrm" novalidate="novalidate"
+        @php
+            $isEdit = isset($queryPayment) && $queryPayment->exists;
+        @endphp
+
+        <form method="POST"$
+            action="{{ $isEdit
+                ? route('billing.payments.update', $queryPayment->id)
+                : route('billing.payments.store') }}">
+
+            @csrf
+
+            @if($isEdit)
+                @method('PUT')
+            @endif
+
+            <input type="hidden" name="query_id" value="{{ $queryPayment->id }}">
+
+            <div class="form-group">
+                <label>Amount *</label>
+                <input type="number"
+                    name="amount"
+                    step="0.01"
+                    min="0.01"
+                    class="form-control"
+                    value="{{ old('amount', $isEdit ? $queryPayment->invoice->amount_minor / 100 : '') }}"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Payment Date *</label>
+                <input type="date"
+                    name="paid_on"
+                    class="form-control"
+                    value="{{ old('paid_on', $isEdit ? $queryPayment->paid_on?->format('Y-m-d') : date('Y-m-d')) }}"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Payment Type *</label>
+                <select name="method" class="form-control" required>
+                    @foreach(['Cash', 'Bank', 'Cheque', 'NEFT', 'UPI', 'Razorpay', 'PayPal', 'IMPS'] as $method)
+                        <option value="{{ $method }}"
+                            @selected(old('method', $queryPayment->method ?? 'Cash') == $method)>
+                            {{ $method }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Transaction ID</label>
+                <input type="text"
+                    name="reference"
+                    class="form-control"
+                    value="{{ old('reference', $queryPayment->reference ?? '') }}">
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                {{ $isEdit ? 'Update Payment' : 'Save Payment' }}
+            </button>
+
+        </form>
+        {{-- <form class="custom-validation" action="frmaction.html" target="actoinfrm" novalidate="novalidate"
             method="post" enctype="multipart/form-data">
 
             <div class="modal-body">
@@ -121,7 +184,7 @@
             <input name="queryId" type="hidden" value="127257">
             <input name="packageId" type="hidden" value="108998">
             <input name="editid" type="hidden" value="100559">
-        </form>
+        </form> --}}
         <script>
             $(function() {
                 $("#startDate").datepicker({

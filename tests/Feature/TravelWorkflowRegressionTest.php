@@ -4,7 +4,8 @@ namespace Tests\Feature;
 use App\Models\{AppSetting, User, Query, QueryInvoice, QueryPayment, QueryPaymentSchedule, QueryGuest, QueryLog, Itinerary};
 use App\Services\QueryAccess;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\{DB, Http, Schema};
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\{DB, Http, Schema, Storage};
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
@@ -45,7 +46,9 @@ class TravelWorkflowRegressionTest extends TestCase
         Schema::create('package_day_item_hotels', function (Blueprint $t) { $t->id(); $t->foreignId('package_day_item_id'); $t->integer('hotel_options')->nullable(); });
         (require database_path('migrations/2026_10_01_000001_create_query_workflow_tables.php'))->up();
         (require database_path('migrations/2026_10_23_000002_create_query_payment_schedules_table.php'))->up();
+        (require database_path('migrations/2026_12_07_182400_add_remarks_to_query_payment_schedules_table.php'))->up();
         (require database_path('migrations/2026_10_23_000003_add_payment_voiding_fields.php'))->up();
+        (require database_path('migrations/2026_12_07_183100_add_receipt_path_to_query_payments_table.php'))->up();
     }
 
     private function staff(array $attributes = []): User
@@ -66,7 +69,7 @@ class TravelWorkflowRegressionTest extends TestCase
     }
     private function paymentData(string $key, string $amount = '40.00'): array
     {
-        return ['request_key' => $key, 'amount' => $amount, 'reference' => 'TX-123', 'method' => 'Bank', 'paid_on' => now()->toDateString()];
+        return ['request_key' => $key, 'amount' => $amount, 'invoice_id' => 'GI/22-23/00', 'reference' => 'TX-123', 'method' => 'Bank', 'paid_on' => now()->toDateString()];
     }
 
     public function test_email_and_reports_require_login(): void
@@ -112,6 +115,27 @@ class TravelWorkflowRegressionTest extends TestCase
         $this->assertSame(4001, (int) QueryPayment::first()->amount_minor);
         $this->postJson($url, array_replace($data, ['amount' => '41.00']))->assertUnprocessable();
     }
+    public function test_paid_cash_payment_stores_a_private_receipt_and_allows_authorized_download(): void
+    {
+        Storage::fake('local');
+        $user = $this->staff(); $query = $this->queryFor($user); $this->invoiceFor($query, $user);
+        $data = $this->paymentData((string) Str::uuid(), '40.00');
+        $data['method'] = 'Cash';
+        unset($data['reference']);
+        $data['receipt'] = UploadedFile::fake()->create('cash-receipt.pdf', 10, 'application/pdf');
+
+        $this->actingAs($user)
+            ->post('/queries/'.$query->id.'/workflow/payments', $data)
+            ->assertRedirect();
+
+        $payment = QueryPayment::firstOrFail();
+        $this->assertSame('Cash payment', $payment->reference);
+        $this->assertNotEmpty($payment->receipt_path);
+        Storage::disk('local')->assertExists($payment->receipt_path);
+        $this->get('/queries/'.$query->id.'/workflow/payments/'.$payment->id.'/receipt')
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+    }
     public function test_billing_view_uses_the_current_invoice_payments_and_supplier_totals(): void
     {
         $user = $this->staff(); $query = $this->queryFor($user); $invoice = $this->invoiceFor($query, $user);
@@ -143,23 +167,196 @@ class TravelWorkflowRegressionTest extends TestCase
         $this->assertStringContainsString('Send Payment Plan To Mail', $html);
         $this->assertStringContainsString('View Invoice', $html);
     }
+    public function test_billing_view_uses_permanent_delete_modal_for_payments(): void
+    {
+        $user = $this->staff(); $query = $this->queryFor($user); $invoice = $this->invoiceFor($query, $user);
+        $payment = QueryPayment::create([
+            'query_id' => $query->id, 'query_invoice_id' => $invoice->id, 'request_key' => (string) Str::uuid(),
+            'amount_minor' => 4001, 'reference' => 'TX-DELETE', 'method' => 'UPI',
+            'paid_on' => now()->toDateString(), 'created_by' => $user->id,
+        ]);
+        $invoice->setRelation('payments', collect([$payment]));
+        $query->setRelation('invoice', $invoice);
+        $viewData = [
+            'query' => $query,
+            'billingPrice' => 100,
+            'billingCurrency' => 'INR',
+            'supplierTotals' => collect(),
+            'paymentSchedules' => collect(),
+            'hasPaymentGateway' => true,
+        ];
+
+        $this->actingAs($user);
+        $html = view('billing.billing', $viewData)->render();
+        $this->assertStringContainsString('/queries/'.$query->id.'/workflow/payments/'.$payment->id, $html);
+        $this->assertStringContainsString('data-toggle="modal" data-target="#deletePaymentModal"', $html);
+        $this->assertStringContainsString('id="deletePaymentReason"', $html);
+        $this->assertStringContainsString('name="_method" value="DELETE"', $html);
+        $this->assertStringContainsString('name="reason"', $html);
+        $this->assertStringContainsString('This permanently deletes the payment record.', $html);
+        $this->assertStringNotContainsString('window.prompt', $html);
+
+        $payment->update(['voided_at' => now(), 'void_reason' => 'Duplicate']);
+        $invoice->setRelation('payments', collect([$payment->fresh()]));
+        $html = view('billing.billing', $viewData)->render();
+        $this->assertStringContainsString('Voided', $html);
+        $this->assertStringContainsString('/queries/'.$query->id.'/workflow/payments/'.$payment->id, $html);
+    }
+    public function test_billing_view_can_submit_an_invoice_for_the_current_query(): void
+    {
+        $user = $this->staff(); $query = $this->queryFor($user);
+        $query->setRelation('invoice', null);
+
+        $this->actingAs($user);
+        $html = view('billing.billing', [
+            'query' => $query,
+            'billingPrice' => 125.5,
+            'billingCurrency' => 'INR',
+            'supplierTotals' => collect(),
+            'paymentSchedules' => collect(),
+            'hasPaymentGateway' => true,
+        ])->render();
+
+        $this->assertStringContainsString('Generate Invoice', $html);
+        $this->assertStringContainsString('/queries/'.$query->id.'/workflow/invoice', $html);
+        $this->assertStringContainsString('name="amount" value="125.50"', $html);
+        $this->assertStringContainsString('name="currency" value="INR"', $html);
+        $this->assertStringContainsString('name="description" value="Invoice for query #'.$query->id.'"', $html);
+        $this->assertStringNotContainsString('actionpage.php?action=genrateinvoice', $html);
+
+        Itinerary::create(['name' => 'Accepted trip', 'queryId' => $query->id, 'status' => 1]);
+        $this->post('/queries/'.$query->id.'/workflow/invoice', [
+            'amount' => '125.50',
+            'currency' => 'INR',
+            'description' => 'Invoice for query #'.$query->id,
+        ])->assertRedirect();
+        $this->assertDatabaseHas('query_invoices', [
+            'query_id' => $query->id,
+            'amount_minor' => 12550,
+            'currency' => 'INR',
+        ]);
+    }
+    public function test_schedule_payment_button_opens_a_plan_form_with_available_balance(): void
+    {
+        $user = $this->staff(); $query = $this->queryFor($user); $invoice = $this->invoiceFor($query, $user);
+        $schedule = QueryPaymentSchedule::create([
+            'query_id' => $query->id, 'query_invoice_id' => $invoice->id, 'amount_minor' => 2500,
+            'convenience_fee_minor' => 0, 'due_on' => now()->addDay()->toDateString(),
+            'remarks' => 'First installment', 'status' => 'pending', 'created_by' => $user->id,
+        ]);
+        $invoice->setRelation('payments', collect());
+        $query->setRelation('invoice', $invoice);
+
+        $this->actingAs($user);
+        $html = view('billing.billing', [
+            'query' => $query,
+            'billingPrice' => 100,
+            'billingCurrency' => 'INR',
+            'supplierTotals' => collect(),
+            'paymentSchedules' => collect([$schedule]),
+            'paymentGatewayScheduleIds' => [],
+            'hasPaymentGateway' => true,
+        ])->render();
+
+        $this->assertStringContainsString('data-target="#createPaymentPlanModal"', $html);
+        $this->assertStringContainsString('/queries/'.$query->id.'/workflow/payment-schedules', $html);
+        $this->assertStringContainsString('value="75.00"', $html);
+        $this->assertStringContainsString('value="paid"', $html);
+        $this->assertStringContainsString('Paid</option>', $html);
+        $this->assertStringContainsString('<option value="pending" selected>Scheduled</option>', $html);
+        $this->assertStringContainsString('Payment Type*', $html);
+        $this->assertStringContainsString('name="receipt"', $html);
+        $this->assertStringContainsString('Make Payment', $html);
+        $this->assertStringContainsString('/workflow/payment-schedules/'.$schedule->id.'/pay', $html);
+        $this->assertStringContainsString('data-target="#editPaymentScheduleModal"', $html);
+        $this->assertStringContainsString('name="remarks"', $html);
+        $this->assertStringContainsString('First installment', $html);
+    }
     public function test_payment_schedules_can_be_created_updated_and_deleted_with_balance_limits(): void
     {
         $user = $this->staff(); $query = $this->queryFor($user); $invoice = $this->invoiceFor($query, $user);
         $this->actingAs($user);
         $url = '/queries/'.$query->id.'/workflow/payment-schedules';
-        $data = ['amount' => '40.00', 'convenience_fee' => '2.50', 'due_on' => now()->addDay()->toDateString()];
+        $data = ['amount' => '40.00', 'convenience_fee' => '2.50', 'due_on' => now()->addDay()->toDateString(), 'status' => 'pending', 'remarks' => 'First installment'];
         $this->post($url, $data)->assertRedirect();
         $schedule = QueryPaymentSchedule::firstOrFail();
         $this->assertSame(4000, (int) $schedule->amount_minor);
         $this->assertSame(250, (int) $schedule->convenience_fee_minor);
+        $this->assertSame('pending', $schedule->status);
+        $this->assertSame('First installment', $schedule->remarks);
 
         $this->post($url, array_replace($data, ['amount' => '60.01']))->assertSessionHasErrors('amount');
-        $this->put($url.'/'.$schedule->id, array_replace($data, ['amount' => '35.00', 'convenience_fee' => '1.25']))->assertRedirect();
+        $this->put($url.'/'.$schedule->id, array_replace($data, [
+            'amount' => '35.00',
+            'convenience_fee' => '1.25',
+            'remarks' => 'Updated installment',
+        ]))->assertRedirect();
         $this->assertSame(3500, (int) $schedule->fresh()->amount_minor);
         $this->assertSame(125, (int) $schedule->fresh()->convenience_fee_minor);
+        $this->assertSame('Updated installment', $schedule->fresh()->remarks);
         $this->delete($url.'/'.$schedule->id)->assertRedirect();
         $this->assertDatabaseMissing('query_payment_schedules', ['id' => $schedule->id]);
+    }
+    public function test_scheduled_installment_can_be_paid_manually_and_receipt_is_linked(): void
+    {
+        Storage::fake('local');
+        $user = $this->staff(); $query = $this->queryFor($user); $invoice = $this->invoiceFor($query, $user);
+        $schedule = QueryPaymentSchedule::create([
+            'query_id' => $query->id, 'query_invoice_id' => $invoice->id, 'amount_minor' => 2500,
+            'convenience_fee_minor' => 100, 'due_on' => now()->addDay()->toDateString(),
+            'remarks' => 'Deposit', 'status' => 'pending', 'created_by' => $user->id,
+        ]);
+        $data = [
+            'amount' => '25.00',
+            'request_key' => (string) Str::uuid(),
+            'method' => 'Cash',
+            'paid_on' => now()->toDateString(),
+            'remarks' => 'Received in person',
+            'receipt' => UploadedFile::fake()->create('deposit.pdf', 10, 'application/pdf'),
+        ];
+        $url = '/queries/'.$query->id.'/workflow/payment-schedules/'.$schedule->id.'/pay';
+
+        $this->actingAs($user)->post($url, $data)->assertRedirect();
+
+        $payment = QueryPayment::firstOrFail();
+        $this->assertSame('Cash payment', $payment->reference);
+        $this->assertSame(2500, (int) $payment->amount_minor);
+        $this->assertSame('paid', $schedule->fresh()->status);
+        $this->assertSame($payment->id, $schedule->fresh()->query_payment_id);
+        Storage::disk('local')->assertExists($payment->receipt_path);
+        $this->get('/queries/'.$query->id.'/workflow/payments/'.$payment->id.'/receipt')
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+
+        unset($data['receipt']);
+        $this->post($url, $data)->assertRedirect();
+        $this->assertDatabaseCount('query_payments', 1);
+        $this->post($url, array_replace($data, ['request_key' => (string) Str::uuid()]))->assertStatus(409);
+    }
+    public function test_scheduled_installment_with_a_payment_link_cannot_be_manually_paid(): void
+    {
+        $user = $this->staff(); $query = $this->queryFor($user); $invoice = $this->invoiceFor($query, $user);
+        AppSetting::create(['country_code' => 91, 'group_name' => 'payment_gateway', 'key_name' => 'api_key', 'value' => 'test_key']);
+        AppSetting::create(['country_code' => 91, 'group_name' => 'payment_gateway', 'key_name' => 'api_secret', 'value' => 'test_secret']);
+        $schedule = QueryPaymentSchedule::create([
+            'query_id' => $query->id, 'query_invoice_id' => $invoice->id, 'amount_minor' => 2500,
+            'convenience_fee_minor' => 0, 'due_on' => now()->addDay()->toDateString(),
+            'status' => 'pending', 'created_by' => $user->id,
+        ]);
+        Http::fake(['https://api.razorpay.com/v1/orders' => Http::response(['id' => 'order_scheduled'], 200)]);
+
+        $this->actingAs($user)
+            ->post('/queries/'.$query->id.'/workflow/payment-schedules/'.$schedule->id.'/link')
+            ->assertRedirect();
+        $this->post('/queries/'.$query->id.'/workflow/payment-schedules/'.$schedule->id.'/pay', [
+            'amount' => '25.00',
+            'request_key' => (string) Str::uuid(),
+            'method' => 'Cash',
+            'paid_on' => now()->toDateString(),
+        ])->assertStatus(409);
+
+        $this->assertSame('pending', $schedule->fresh()->status);
+        $this->assertDatabaseCount('query_payments', 0);
     }
     public function test_razorpay_link_is_tokenized_and_captured_payment_is_recorded_once(): void
     {
@@ -217,25 +414,33 @@ class TravelWorkflowRegressionTest extends TestCase
             ->assertRedirect()
             ->assertSessionHas('error', 'Payment details email could not be sent. Check the SMTP settings and try again.');
     }
-    public function test_manual_payment_delete_is_audited_as_a_void(): void
+    public function test_manual_payment_delete_is_permanent_and_audited(): void
     {
         $user = $this->staff(); $query = $this->queryFor($user); $invoice = $this->invoiceFor($query, $user);
+        Storage::fake('local');
+        $receiptPath = 'payment-receipts/'.$query->id.'/receipt.pdf';
+        Storage::disk('local')->put($receiptPath, 'test receipt');
         $payment = QueryPayment::create([
             'query_id' => $query->id, 'query_invoice_id' => $invoice->id, 'request_key' => (string) Str::uuid(),
             'amount_minor' => 2500, 'reference' => 'TX-VOID', 'method' => 'Bank',
-            'paid_on' => now()->toDateString(), 'created_by' => $user->id,
+            'paid_on' => now()->toDateString(), 'receipt_path' => $receiptPath, 'created_by' => $user->id,
         ]);
 
         $this->actingAs($user)->delete('/queries/'.$query->id.'/workflow/payments/'.$payment->id, [
-            'void_reason' => 'Duplicate payment entry',
+            'reason' => 'Duplicate payment entry',
         ])->assertRedirect();
-        $this->assertDatabaseHas('query_payments', [
-            'id' => $payment->id, 'voided_by' => $user->id, 'void_reason' => 'Duplicate payment entry',
+        $this->assertDatabaseMissing('query_payments', ['id' => $payment->id]);
+        Storage::disk('local')->assertMissing($receiptPath);
+        $this->assertDatabaseHas('query_logs', [
+            'query_id' => $query->id,
+            'added_by' => $user->id,
+            'log_type' => 'payment_deleted',
+            'details' => 'Payment PAY-'.$payment->id.' deleted',
+            'status_comment' => 'Duplicate payment entry',
         ]);
-        $this->assertNotNull($payment->fresh()->voided_at);
         $this->delete('/queries/'.$query->id.'/workflow/payments/'.$payment->id, [
-            'void_reason' => 'Attempt second void',
-        ])->assertStatus(409);
+            'reason' => 'Attempt delete again',
+        ])->assertNotFound();
     }
     public function test_overpayment_and_negative_payment_are_rejected(): void
     {
@@ -250,6 +455,46 @@ class TravelWorkflowRegressionTest extends TestCase
         $user = $this->staff(); $query = $this->queryFor($user);
         $this->actingAs($user)->postJson('/queries/'.$query->id.'/workflow/invoice', ['amount' => '100', 'currency' => 'INR', 'description' => 'Trip'])->assertUnprocessable();
         $this->assertDatabaseCount('query_invoices', 0);
+    }
+    public function test_invoice_print_page_renders_invoice_and_payment_details(): void
+    {
+        $user = $this->staff(); $query = $this->queryFor($user); $invoice = $this->invoiceFor($query, $user);
+        QueryPayment::create([
+            'query_id' => $query->id, 'query_invoice_id' => $invoice->id, 'request_key' => (string) Str::uuid(),
+            'amount_minor' => 2500, 'reference' => 'TX-PRINT', 'method' => 'Bank',
+            'paid_on' => now()->toDateString(), 'created_by' => $user->id,
+        ]);
+
+        $this->actingAs($user)
+            ->get('/queries/'.$query->id.'/workflow/invoice/print')
+            ->assertOk()
+            ->assertSee('Invoice INV-'.$invoice->id)
+            ->assertSee('Agreed total')
+            ->assertSee('TX-PRINT')
+            ->assertSee('INR 25.00')
+            ->assertSee('Outstanding: INR 75.00');
+    }
+    public function test_invoice_modal_uses_current_invoice_and_customer_data(): void
+    {
+        $user = $this->staff(); $query = $this->queryFor($user); $this->invoiceFor($query, $user);
+        AppSetting::create([
+            'country_code' => config('crm.default_country_code'),
+            'group_name' => 'organisation',
+            'key_name' => 'organisation_name',
+            'value' => 'Test Travel Company',
+        ]);
+
+        $this->actingAs($user)
+            ->get('/invoice/'.$query->id)
+            ->assertOk()
+            ->assertSee('Test Travel Company')
+            ->assertSee('Test Customer')
+            ->assertSee('customer@example.test')
+            ->assertSee('Agreed total')
+            ->assertSee('INV-1')
+            ->assertSee('INR 100.00')
+            ->assertDontSee('Mr. Nandu Sai')
+            ->assertDontSee('FF/26-27/37');
     }
     public function test_invoice_and_history_roll_back_together(): void
     {

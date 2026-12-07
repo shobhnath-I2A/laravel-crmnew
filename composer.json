@@ -32,7 +32,8 @@
         "files": [
             "app/Helpers/permission.php",
             "app/Helpers/helpers.php",
-            "app/Helpers/DateHelper.php"
+            "app/Helpers/DateHelper.php",
+            "app/Helpers/CurrencyHelper.php"
         ]
     },
     "autoload-dev": {

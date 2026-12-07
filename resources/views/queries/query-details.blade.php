@@ -23,7 +23,6 @@
                          </div>
                      </div>
                  </div>
-
                  <h4 class="mt-3 header-title">Query Information</h4>
                  <div class="row" style="padding-left:10px;  ">
                      <div class="col-lg-3" style="display:none;">
@@ -92,109 +91,134 @@
                                                 <textarea name="internalnote" id="internalnote" onkeyup="saveinternalnote();" class="form-control" style="width:400px;" placeholder="Note"></textarea>
                                             </div>
                                          </div>
-                                     </td>
-                                     <td width="59%">
+                                    </td>
+                                    <td width="59%">
                                         <div style="margin-top:5px;">
                                             <button type="submit" id="savingbutton" class="btn btn-primary" onclick="location.reload();">Save</button>
                                         </div>
-                                     </td>
-                                 </tr>
-                             </tbody>
-                         </table>
-                         <div style="display:none;" id="internote"></div>
-                         <script>
-                             function saveinternalnote() {
-                                 var internalnote = encodeURI($('#internalnote').val());
-                                 $('#internote').load('actionpage.php?action=saveinternalnote&queryId=127504&internalnote=' + internalnote);
-
-                             }
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div style="display:none;" id="internote"></div>
+                        <script>
+                            function saveinternalnote() {
+                                var internalnote = encodeURI($('#internalnote').val());
+                                $('#internote').load('actionpage.php?action=saveinternalnote&queryId=127504&internalnote=' + internalnote);
+                            }
                          </script>
                      </div>
                  </div>
              </div>
          </div>
-         <div class="row">
-            <div class="col-lg-12" style="padding: 0 10px;">
-                {{-- Notes Header --}}
-                <div class="notes-header">
-                    <span>Notes</span>
-                    <a href="javascript:void(0);" onclick="$('#notefiledmaintop').slideDown(); $('#notedetails').focus();" class="add-note-btn">
-                        + Add Note
-                    </a>
-                </div>
-                {{-- Add Note Form --}}
-                <div id="notefiledmaintop" class="add-note-form" style="display:none;">
-                    <form id="addNoteForm">
-                        @csrf
-                        <input type="hidden" name="query_id" value="{{ $query->id }}">
-                        <textarea name="details" id="notedetails" class="form-control" placeholder="Type Note Here..." rows="3"></textarea>
-                        <div class="note-form-actions">
-                            <button type="button" class="btn btn-light btn-sm" onclick="$('#notefiledmaintop').slideUp();">
-                                Cancel
-                            </button>
-                            <button type="submit" id="saveNoteButton" class="btn btn-primary btn-sm">
-                                <i class="fa fa-plus"></i>
-                                Save Note
-                            </button>
-                        </div>
-                    </form>
-                </div>
-                {{-- Notes List --}}
-                {{-- <div id="queryNotes">
-                    @forelse($queryNotes as $note)
-                        <div class="note-item">
-                            <div class="note-pin">
-                                <i class="fa fa-thumbtack"></i>
+        <div class="row">
+            <div class="col-lg-12" style="padding: 0px 20px; margin-bottom: 0px;">
+                <h4 class="mt-3 header-title" style="position:relative;">
+                    Notes
+                    <a href="javascript:void(0);" onclick="$('#notefiledmaintop').slideDown(); $('#notedetails').focus();" style="position: absolute; font-size: 12px; font-weight: 600; right: 5px; top: 5px; background-color: #005ee2; color: #fff; padding: 1px 10px; border-radius: 3px;">+ Add Note</a>
+                </h4>
+                <div class="card" style="margin-bottom:5px;">
+                    <div class="col-lg-12" style="padding-left:15px;">
+                        <div class="row" style="padding: 10px 5px 0px 0px;">
+                            <div class="col-lg-12" id="notefiledmaintop" style="display:none;">
+                                <form id="addNoteForm" method="POST" action="{{ route('query.addNote') }}">
+                                    @csrf
+                                    <input name="queryid" type="hidden" value="{{ $query->id }}">
+                                    <div class="form-group" style="overflow:hidden;">
+                                        <textarea name="details" id="notedetails" onkeyup="notedetailsfun();" class="form-control" style="height:80px; border: 1px solid #ddd;" placeholder="Type Note Here"></textarea>
+                                        <div style="margin-top:5px; display:none;" id="noteaddbutton">
+                                            <button type="submit" id="savingbutton" class="btn btn-primary" style="float:right;">
+                                                <i class="fa fa-plus" aria-hidden="true"></i> Save Note
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
                             </div>
-                            <div class="note-content">
-                                <div class="note-text">
-                                    {{ $note->details }}
+
+                            <div class="col-lg-12" id="queryNotes" style="max-height:372px; overflow:auto;">
+                                @forelse($query->notes as $note)
+                                <div class="col-lg-12" id="queryNotes" style="max-height:372px; overflow:auto;">
+                                    <div style="background-color: #ffffe1; border: 2px solid #ffdeae91; font-size: 14px; color: #000; margin-bottom: 10px; padding:10px; border-radius: 4px;">
+                                        <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                            <tbody>
+                                                <tr>
+                                                    <td colspan="2%" align="left" valign="top"><i class="fa fa-thumb-tack" aria-hidden="true" style="font-size: 20px; color:#ff8d00;"></i></td>
+                                                    <td width="98%" align="left" valign="top" style="padding-left:10px;"><div style=" margin-bottom:5px;word-wrap: break-word; width:100%; max-width:300px;">{{ $note->details }}</div>
+                                                    <div style=" font-size:12px;"><em> {{ $note->date_added ? $note->date_added->format('d M Y, h:i A') : '' }}</em>  {{ $note->author->name ?? 'Unknown User' }}</div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 </div>
-                                <div class="note-meta">
-                                    {{ $note->date_added->format('d/m/Y - h:i A') }}
-                                    @if($note->addedByUser)
-                                        <span>
-                                            by {{ $note->addedByUser->name }}
-                                        </span>
-                                    @endif
-                                </div>
+                                @empty
+                                    <div id="noNotesMessage" style="text-align:center; color:#999999; padding-bottom:10px;">No Notes</div>
+                                @endforelse
                             </div>
                         </div>
-                    @empty
-                        <div class="no-notes">
-                            No Notes
-                        </div>
-                    @endforelse
-                </div> --}}
+                    </div>
+                </div>
             </div>
         </div>
         <script>
             function notedetailsfun() {
-                var notedetails = $('#notedetails').val();
-                if (notedetails != '') {
-                   $('#noteaddbutton').show();
-                } else {
-                   $('#noteaddbutton').hide();
-                }
-             }
+                $('#noteaddbutton').toggle($('#notedetails').val().trim() !== '');
+            }
+
+            $('#addNoteForm').on('submit', function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                var $form = $(this);
+                var $saveButton = $('#savingbutton');
+                $saveButton.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Saving...');
+
+                $.ajax({
+                    url: '{{ route('query.addNote') }}',
+                    method: 'POST',
+                    data: $form.serialize(),
+                    success: function (response) {
+                        if (!response.success) return;
+
+                        $('#noNotesMessage').remove();
+                        $('#queryNotes').prepend(
+                            $('<div>', { class: 'query-note-item', style: 'border-bottom:1px solid #eee; padding:8px 4px;' }).append(
+                                $('<div>', { style: 'white-space:pre-wrap;' }).text(response.note.details),
+                                $('<small>', { style: 'color:#888;' }).text(response.note.author + ' • ' + response.note.date)
+                            )
+                        );
+                        $form[0].reset();
+                        $('#noteaddbutton').hide();
+                        $('#notefiledmaintop').slideUp();
+                    },
+                    error: function (xhr) {
+                        var message = xhr.responseJSON && xhr.responseJSON.message
+                            ? xhr.responseJSON.message
+                            : 'Unable to add note.';
+                        alert(message);
+                    },
+                    complete: function () {
+                        $saveButton.prop('disabled', false).html('<i class="fa fa-plus" aria-hidden="true"></i> Save Note');
+                    }
+                });
+            });
         </script>
          {{ $query->destination ?? '' }} ddd
-         <div class="row" id="nosug">
-             <div class="col-lg-12"style="padding: 0px 20px; margin-bottom: 0px;">
-                 <h4 class="mt-3 header-title" style="position:relative; margin-top:10px !important;">
-                     Singapore Package Suggestion </h4>
-                 <div class="card" style="margin-bottom:5px; padding:10px;">
-                     <table class="table table-hover mb-0"style=" font-size:13px;">
-                         <thead>
-                             <tr>
-                                 <th width="1%">&nbsp;</th>
-                                 <th>Title</th>
-                                 <th>Price</th>
-                                 <th>Created</th>
-                                 <th width="1%">&nbsp;</th>
-                             </tr>
-                         </thead>
-                         <tbody>
+        <div class="row" id="nosug">
+            <div class="col-lg-12"style="padding: 0px 20px; margin-bottom: 0px;">
+                <h4 class="mt-3 header-title" style="position:relative; margin-top:10px !important;">Singapore Package Suggestion </h4>
+                <div class="card" style="margin-bottom:5px; padding:10px;">
+                    <table class="table table-hover mb-0"style=" font-size:13px;">
+                        <thead>
+                            <tr>
+                                <th width="1%">&nbsp;</th>
+                                <th>Title</th>
+                                <th>Price</th>
+                                <th>Created</th>
+                                <th width="1%">&nbsp;</th>
+                            </tr>
+                        </thead>
+                        <tbody>
                              <tr>
                                 <td width="1%" valign="middle">
                                     <a href="display.html?ga=itineraries&amp;view=1&amp;id=109035"target="_blank">
@@ -330,196 +354,6 @@
                                     </a>
                                 </td>
                             </tr>
-                            <tr>
-                                <td width="1%" valign="middle">
-                                    <a href="display.html?ga=itineraries&amp;view=1&amp;id=108929" target="_blank">
-                                        <img src="" style="width: 64px; height: 46px"/>
-                                    </a>
-                                </td>
-                                <td valign="middle">
-                                    <a
-                                        target="_blank"
-                                        href="display.html?ga=itineraries&amp;view=1&amp;id=108929"
-                                        style="color: #000; font-weight: 600"
-                                        >Mr. RAMESH PERIWAL trail to Singapore for 6N / 7D
-                                        <div style="color: #999999; font-size: 11px; margin-top: 2px">ID: 108929 - Singapore</div>
-                                    </a>
-                                </td>
-                                <td valign="middle">₹ 435,525</td>
-                                <td valign="middle">
-                                    <div style="margin-bottom: 0px; font-weight: 600">Akash</div>
-                                    <div style="font-weight: 600; font-size: 11px; color: #999999">30/07/2025</div>
-                                </td>
-                                <td width="1%" valign="middle">
-                                    <a
-                                        target="actoinfrm"
-                                        onclick="$('.savingbutton108929').attr('disabled','true');$('.savingbutton108929').text('Inserting...');"
-                                        href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=108929"
-                                    >
-                                        <button
-                                            type="button"
-                                            class="btn btn-info btn-lg waves-effect waves-light savingbutton108929"
-                                            id="savingbutton"
-                                            style="font-size: 14px; padding: 5px 10px"
-                                        >
-                                            <i class="fa fa-plus" aria-hidden="true"></i> Select
-                                        </button></a
-                                    >
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td width="1%" valign="middle">
-                                    <a href="display.html?ga=itineraries&amp;view=1&amp;id=108928" target="_blank"
-                                        ><img src="" style="width: 64px; height: 46px"
-                                    /></a>
-                                </td>
-                                <td valign="middle">
-                                    <a
-                                        target="_blank"
-                                        href="display.html?ga=itineraries&amp;view=1&amp;id=108928"
-                                        style="color: #000; font-weight: 600"
-                                        >Mr. Sivaramaiah 's Trip to Singapore,Malaysia For 6N/7D
-                                        <div style="color: #999999; font-size: 11px; margin-top: 2px">ID: 108928 - Singapore</div>
-                                    </a>
-                                </td>
-                                <td valign="middle">₹ 316,140</td>
-                                <td valign="middle">
-                                    <div style="margin-bottom: 0px; font-weight: 600">Akash</div>
-                                    <div style="font-weight: 600; font-size: 11px; color: #999999">30/07/2025</div>
-                                </td>
-                                <td width="1%" valign="middle">
-                                    <a
-                                        target="actoinfrm"
-                                        onclick="$('.savingbutton108928').attr('disabled','true');$('.savingbutton108928').text('Inserting...');"
-                                        href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=108928"
-                                    >
-                                        <button
-                                            type="button"
-                                            class="btn btn-info btn-lg waves-effect waves-light savingbutton108928"
-                                            id="savingbutton"
-                                            style="font-size: 14px; padding: 5px 10px"
-                                        >
-                                            <i class="fa fa-plus" aria-hidden="true"></i> Select
-                                        </button></a
-                                    >
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td width="1%" valign="middle">
-                                    <a href="display.html?ga=itineraries&amp;view=1&amp;id=108912" target="_blank"
-                                        ><img src="" style="width: 64px; height: 46px"
-                                    /></a>
-                                </td>
-                                <td valign="middle">
-                                    <a
-                                        target="_blank"
-                                        href="display.html?ga=itineraries&amp;view=1&amp;id=108912"
-                                        style="color: #000; font-weight: 600"
-                                        >Mr. Sivaramaiah 's Trip to Singapore,Malaysia For 6N/7D
-                                        <div style="color: #999999; font-size: 11px; margin-top: 2px">ID: 108912 - Singapore</div>
-                                    </a>
-                                </td>
-                                <td valign="middle">₹ 316,140</td>
-                                <td valign="middle">
-                                    <div style="margin-bottom: 0px; font-weight: 600">Sunil</div>
-                                    <div style="font-weight: 600; font-size: 11px; color: #999999">30/07/2025</div>
-                                </td>
-                                <td width="1%" valign="middle">
-                                    <a
-                                        target="actoinfrm"
-                                        onclick="$('.savingbutton108912').attr('disabled','true');$('.savingbutton108912').text('Inserting...');"
-                                        href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=108912"
-                                    >
-                                        <button
-                                            type="button"
-                                            class="btn btn-info btn-lg waves-effect waves-light savingbutton108912"
-                                            id="savingbutton"
-                                            style="font-size: 14px; padding: 5px 10px"
-                                        >
-                                            <i class="fa fa-plus" aria-hidden="true"></i> Select
-                                        </button></a
-                                    >
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td width="1%" valign="middle">
-                                    <a href="display.html?ga=itineraries&amp;view=1&amp;id=108911" target="_blank"
-                                        ><img src="" style="width: 64px; height: 46px"
-                                    /></a>
-                                </td>
-                                <td valign="middle">
-                                    <a
-                                        target="_blank"
-                                        href="display.html?ga=itineraries&amp;view=1&amp;id=108911"
-                                        style="color: #000; font-weight: 600"
-                                        >Mr. NAZAR 's Trip to Singapore,Malaysia For 6N/7D
-                                        <div style="color: #999999; font-size: 11px; margin-top: 2px">ID: 108911 - Singapore</div>
-                                    </a>
-                                </td>
-                                <td valign="middle">₹ 133,400</td>
-                                <td valign="middle">
-                                    <div style="margin-bottom: 0px; font-weight: 600">Sunil</div>
-                                    <div style="font-weight: 600; font-size: 11px; color: #999999">30/07/2025</div>
-                                </td>
-                                <td width="1%" valign="middle">
-                                    <a
-                                        target="actoinfrm"
-                                        onclick="$('.savingbutton108911').attr('disabled','true');$('.savingbutton108911').text('Inserting...');"
-                                        href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=108911"
-                                    >
-                                        <button
-                                            type="button"
-                                            class="btn btn-info btn-lg waves-effect waves-light savingbutton108911"
-                                            id="savingbutton"
-                                            style="font-size: 14px; padding: 5px 10px"
-                                        >
-                                            <i class="fa fa-plus" aria-hidden="true"></i> Select
-                                        </button></a
-                                    >
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td width="1%" valign="middle">
-                                    <a href="display.html?ga=itineraries&amp;view=1&amp;id=108908" target="_blank"
-                                        ><img src="" style="width: 64px; height: 46px"
-                                    /></a>
-                                </td>
-                                <td valign="middle">
-                                    <a
-                                        target="_blank"
-                                        href="display.html?ga=itineraries&amp;view=1&amp;id=108908"
-                                        style="color: #000; font-weight: 600"
-                                        >Mr. Sivaramaiah Trail's To Singapore for 4N / 5D
-                                        <div style="color: #999999; font-size: 11px; margin-top: 2px">ID: 108908 - Singapore</div>
-                                    </a>
-                                </td>
-                                <td valign="middle">₹ 242,880</td>
-                                <td valign="middle">
-                                    <div style="margin-bottom: 0px; font-weight: 600">Sunil</div>
-                                    <div style="font-weight: 600; font-size: 11px; color: #999999">30/07/2025</div>
-                                </td>
-                                <td width="1%" valign="middle">
-                                    <a
-                                        target="actoinfrm"
-                                        onclick="$('.savingbutton108908').attr('disabled','true');$('.savingbutton108908').text('Inserting...');"
-                                        href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=108908"
-                                    >
-                                        <button
-                                            type="button"
-                                            class="btn btn-info btn-lg waves-effect waves-light savingbutton108908"
-                                            id="savingbutton"
-                                            style="font-size: 14px; padding: 5px 10px"
-                                        >
-                                            <i class="fa fa-plus" aria-hidden="true"></i> Select
-                                        </button></a
-                                    >
-                                </td>
-                            </tr>
-
                          </tbody>
                      </table>
                  </div>

@@ -10,10 +10,8 @@
                             <div class="card">
                                 <div class="card-body">
                                     <h4 class="card-title cardtitle"> Day Itinerary
-                                        <form action="{{ route('meal-plan-master.index') }}" class="newsearchsecform" style="left:54px;" method="get"
-                                            enctype="multipart/form-data">
-                                            <input type="text" name="keyword" class="form-control newsearchsec"
-                                                placeholder="Search by name" value="{{ request('keyword') }}" style="margin-top: 3px;">
+                                        <form action="{{ route('meal-plan-master.index') }}" class="newsearchsecform" style="left:54px;" method="get" enctype="multipart/form-data">
+                                            <input type="text" name="keyword" class="form-control newsearchsec" placeholder="Search by name" value="{{ request('keyword') }}" style="margin-top: 3px;">
                                         </form>
                                         <div class="float-right">
                                             <button type="button" class="btn btn-secondary btn-lg waves-effect waves-light"
@@ -37,15 +35,13 @@
                                                 @foreach ($dayItinerary as $dinerary)
                                                     <tr>
                                                         <td width="35%" style="cursor:pointer;" onclick="openPopup('Edit Day Itinerary', '{{ route('day-itinerary-master.show', $dinerary->id) }}')">
-                                                            <table border="0" cellpadding="0" cellspacing="0"
-                                                                class="addbynewbadges">
+                                                            <table border="0" cellpadding="0" cellspacing="0" class="addbynewbadges">
                                                                 <tbody>
                                                                     <tr>
                                                                         <td colspan="2"style="padding-right:10px !important;">
                                                                             <img src="{{ asset('assets/images/profilepic/16942404066793789211693635606.jpg')}}"  width="25" height="25">
                                                                         </td>
                                                                         <td>{{ $dinerary->name ?? '' }}</td>
-
                                                                     </tr>
                                                                 </tbody>
                                                             </table>

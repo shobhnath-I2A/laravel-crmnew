@@ -33,6 +33,11 @@ class QueryWorkflowController extends Controller
         return $this->money($value);
     }
 
+    private function paymentMethods(): array
+    {
+        return ['Bank', 'Card', 'Cash', 'Cheque', 'NEFT', 'Mobile Payment', 'Payzapp', 'Razorpay', 'Paypal', 'Payu', 'UPI', 'IMPS', 'Other'];
+    }
+
     private function scheduleCapacity(QueryInvoice $invoice, ?int $exceptId = null): int
     {
         $paid = (int) $invoice->payments()->whereNull('voided_at')->sum('amount_minor');
@@ -52,6 +57,8 @@ class QueryWorkflowController extends Controller
             'amount' => $this->moneyRules(),
             'convenience_fee' => ['required', 'regex:/^\d{1,7}(\.\d{1,2})?$/'],
             'due_on' => 'required|date|after_or_equal:today',
+            'status' => 'sometimes|in:pending',
+            'remarks' => 'nullable|string|max:5000',
         ]);
 
         DB::transaction(function () use ($query, $data) {
@@ -69,6 +76,8 @@ class QueryWorkflowController extends Controller
                 'amount_minor' => $amount,
                 'convenience_fee_minor' => $fee,
                 'due_on' => $data['due_on'],
+                'status' => $data['status'] ?? 'pending',
+                'remarks' => $data['remarks'] ?? null,
                 'created_by' => auth()->id(),
             ]);
         });
@@ -84,6 +93,7 @@ class QueryWorkflowController extends Controller
             'amount' => $this->moneyRules(),
             'convenience_fee' => ['required', 'regex:/^\d{1,7}(\.\d{1,2})?$/'],
             'due_on' => 'required|date',
+            'remarks' => 'nullable|string|max:5000',
         ]);
 
         DB::transaction(function () use ($query, $schedule_id, $data) {
@@ -100,11 +110,87 @@ class QueryWorkflowController extends Controller
                 'amount_minor' => $amount,
                 'convenience_fee_minor' => $this->moneyMinor($data['convenience_fee']),
                 'due_on' => $data['due_on'],
+                'remarks' => $data['remarks'] ?? null,
                 'razorpay_order_id' => null,
                 'public_token_hash' => null,
                 'public_token_encrypted' => null,
             ]);
         });
+
+        return $this->backTo($query->id, 'billing');
+    }
+
+    public function recordScheduledPayment(Request $request, $query_id, $schedule_id)
+    {
+        $query = QueryAccess::find($query_id);
+        abort_unless(auth()->user()->canEdit('Query'), 403);
+        $data = $request->validate([
+            'amount' => $this->moneyRules(),
+            'request_key' => 'required|uuid',
+            'reference' => 'required_unless:method,Cash|nullable|string|max:150',
+            'method' => ['required', Rule::in($this->paymentMethods())],
+            'paid_on' => 'required|date_format:Y-m-d|before_or_equal:today',
+            'remarks' => 'nullable|string|max:5000',
+            'receipt' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:5120',
+        ]);
+        $reference = $data['reference'] ?? 'Cash payment';
+        $receiptPath = null;
+
+        try {
+            DB::transaction(function () use ($query, $schedule_id, $data, $reference, $request, &$receiptPath) {
+                Query::whereKey($query->id)->lockForUpdate()->firstOrFail();
+                $invoice = $query->invoice()->lockForUpdate()->firstOrFail();
+                $schedule = $invoice->schedules()->lockForUpdate()->findOrFail($schedule_id);
+                $amount = $this->money($data['amount']);
+
+                if ($schedule->status === 'paid' && $schedule->query_payment_id) {
+                    $existing = QueryPayment::whereKey($schedule->query_payment_id)->firstOrFail();
+                    if ($existing->request_key === $data['request_key']
+                        && (int) $existing->amount_minor === $amount
+                        && $existing->reference === $reference
+                        && $existing->method === $data['method']
+                        && $existing->paid_on->format('Y-m-d') === $data['paid_on']) {
+                        return;
+                    }
+                    abort(409, 'This scheduled payment has already been paid.');
+                }
+
+                abort_unless($schedule->status === 'pending', 409);
+                abort_unless(!$schedule->razorpay_order_id, 409, 'Use the issued payment link to complete this scheduled payment.');
+                if ($amount !== (int) $schedule->amount_minor) {
+                    throw ValidationException::withMessages(['amount' => 'Payment amount must match the scheduled installment.']);
+                }
+
+                $remaining = $invoice->amount_minor - $invoice->payments()->whereNull('voided_at')->sum('amount_minor');
+                if ($amount <= 0 || $amount > $remaining) {
+                    throw ValidationException::withMessages(['amount' => 'Payment must be positive and no greater than the outstanding invoice balance.']);
+                }
+
+                if ($request->hasFile('receipt')) {
+                    $receiptPath = $request->file('receipt')->store('payment-receipts/'.$query->id, 'local');
+                    abort_unless($receiptPath, 500, 'Receipt could not be stored.');
+                }
+
+                $payment = QueryPayment::create([
+                    'query_id' => $query->id,
+                    'query_invoice_id' => $invoice->id,
+                    'request_key' => $data['request_key'],
+                    'amount_minor' => $amount,
+                    'reference' => $reference,
+                    'method' => $data['method'],
+                    'paid_on' => $data['paid_on'],
+                    'receipt_path' => $receiptPath,
+                    'created_by' => auth()->id(),
+                ]);
+                $schedule->update(['status' => 'paid', 'query_payment_id' => $payment->id]);
+                QueryHistory::record($query->id, 'payment_recorded', 'Payment PAY-'.$payment->id.' recorded', $data['remarks'] ?? null);
+            });
+        } catch (\Throwable $e) {
+            if ($receiptPath) {
+                Storage::disk('local')->delete($receiptPath);
+            }
+            throw $e;
+        }
 
         return $this->backTo($query->id, 'billing');
     }
@@ -338,30 +424,32 @@ class QueryWorkflowController extends Controller
         return $this->backTo($query->id, 'billing');
     }
 
-    public function voidPayment(Request $request, $query_id, $payment_id)
+    public function deletePayment(Request $request, $query_id, $payment_id)
     {
         $query = QueryAccess::find($query_id);
         abort_unless(auth()->user()->canEdit('Query'), 403);
-        $data = $request->validate(['void_reason' => 'required|string|max:500']);
+        $data = $request->validate(['reason' => 'required|string|max:500']);
 
-        DB::transaction(function () use ($query, $payment_id, $data) {
+        $receiptPath = DB::transaction(function () use ($query, $payment_id, $data) {
             Query::whereKey($query->id)->lockForUpdate()->firstOrFail();
             $invoice = $query->invoice()->lockForUpdate()->firstOrFail();
             $payment = $invoice->payments()->lockForUpdate()->findOrFail($payment_id);
-            abort_unless(!$payment->voided_at, 409, 'This payment has already been voided.');
             abort_if(
                 QueryPaymentSchedule::where('query_payment_id', $payment->id)->exists(),
                 409,
-                'Payments captured against an installment cannot be voided here.'
+                'Payments captured against an installment cannot be deleted here.'
             );
 
-            $payment->update([
-                'voided_at' => now(),
-                'voided_by' => auth()->id(),
-                'void_reason' => $data['void_reason'],
-            ]);
-            QueryHistory::record($query->id, 'payment_voided', 'Payment PAY-'.$payment->id.' voided', $data['void_reason']);
+            QueryHistory::record($query->id, 'payment_deleted', 'Payment PAY-'.$payment->id.' deleted', $data['reason']);
+            $receiptPath = $payment->receipt_path;
+            $payment->delete();
+            return $receiptPath;
         });
+
+        if ($receiptPath && Storage::disk('local')->exists($receiptPath) && !Storage::disk('local')->delete($receiptPath)) {
+            Log::error('Payment was deleted but its receipt could not be removed.', ['query_id' => $query->id, 'path' => $receiptPath]);
+            abort(500, 'Payment was deleted, but its receipt file could not be removed.');
+        }
 
         return $this->backTo($query->id, 'billing');
     }
@@ -369,27 +457,60 @@ class QueryWorkflowController extends Controller
     public function payment(Request $request, $query_id)
     {
         $query = QueryAccess::find($query_id);
-        $data = $request->validate(['amount' => $this->moneyRules(), 'request_key' => 'required|uuid', 'reference' => 'required|string|max:150', 'method' => 'required|in:Bank,Card,Cash,UPI,Other', 'paid_on' => 'required|date_format:Y-m-d|before_or_equal:today']);
-        DB::transaction(function () use ($query, $data) {
-            $invoice = $query->invoice()->lockForUpdate()->firstOrFail();
-            $amount = $this->money($data['amount']);
-            $existing = QueryPayment::where('request_key', $data['request_key'])->first();
-            if ($existing) {
-                if ($existing->query_id != $query->id || $existing->amount_minor != $amount || $existing->reference !== $data['reference'] || $existing->method !== $data['method'] || $existing->paid_on->format('Y-m-d') !== $data['paid_on']) {
-                    throw ValidationException::withMessages(['request_key' => 'This payment key has already been used for different details.']);
+        abort_unless(auth()->user()->canEdit('Query'), 403);
+        $data = $request->validate([
+            'amount' => $this->moneyRules(),
+            'request_key' => 'required|uuid',
+            'reference' => 'required_unless:method,Cash|nullable|string|max:150',
+            'method' => ['required', Rule::in($this->paymentMethods())],
+            'paid_on' => 'required|date_format:Y-m-d|before_or_equal:today',
+            'remarks' => 'nullable|string|max:5000',
+            'receipt' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:5120',
+        ]);
+        $reference = $data['reference'] ?? 'Cash payment';
+        $receiptPath = null;
+        try {
+            DB::transaction(function () use ($query, $data, $reference, $request, &$receiptPath) {
+                $invoice = $query->invoice()->lockForUpdate()->firstOrFail();
+                $amount = $this->money($data['amount']);
+                $existing = QueryPayment::where('request_key', $data['request_key'])->first();
+                if ($existing) {
+                    if ($existing->query_id != $query->id || $existing->amount_minor != $amount || $existing->reference !== $reference || $existing->method !== $data['method'] || $existing->paid_on->format('Y-m-d') !== $data['paid_on']) {
+                        throw ValidationException::withMessages(['request_key' => 'This payment key has already been used for different details.']);
+                    }
+                    return;
                 }
-                return;
+                $remaining = $invoice->amount_minor
+                    - $invoice->payments()->whereNull('voided_at')->sum('amount_minor')
+                    - $invoice->schedules()->where('status', 'pending')->sum('amount_minor');
+                if ($amount <= 0 || $amount > $remaining) { throw ValidationException::withMessages(['amount' => 'Payment must be positive and no greater than the outstanding balance.']); }
+
+                if ($request->hasFile('receipt')) {
+                    $receiptPath = $request->file('receipt')->store('payment-receipts/'.$query->id, 'local');
+                    abort_unless($receiptPath, 500, 'Receipt could not be stored.');
+                }
+                $payment = QueryPayment::create(['query_id' => $query->id, 'query_invoice_id' => $invoice->id,
+                    'request_key' => $data['request_key'], 'amount_minor' => $amount, 'reference' => $reference,
+                    'method' => $data['method'], 'paid_on' => $data['paid_on'], 'receipt_path' => $receiptPath, 'created_by' => auth()->id()]);
+                QueryHistory::record($query->id, 'payment_recorded', 'Payment PAY-'.$payment->id.' recorded', $data['remarks'] ?? null);
+            });
+        } catch (\Throwable $e) {
+            if ($receiptPath) {
+                Storage::disk('local')->delete($receiptPath);
             }
-            $remaining = $invoice->amount_minor
-                - $invoice->payments()->whereNull('voided_at')->sum('amount_minor')
-                - $invoice->schedules()->where('status', 'pending')->sum('amount_minor');
-            if ($amount <= 0 || $amount > $remaining) { throw ValidationException::withMessages(['amount' => 'Payment must be positive and no greater than the outstanding balance.']); }
-            $payment = QueryPayment::create(['query_id' => $query->id, 'query_invoice_id' => $invoice->id,
-                'request_key' => $data['request_key'], 'amount_minor' => $amount, 'reference' => $data['reference'],
-                'method' => $data['method'], 'paid_on' => $data['paid_on'], 'created_by' => auth()->id()]);
-            QueryHistory::record($query->id, 'payment_recorded', 'Payment PAY-'.$payment->id.' recorded');
-        });
+            throw $e;
+        }
         return $this->backTo($query->id, 'billing');
+    }
+
+    public function downloadPaymentReceipt($query_id, $payment_id)
+    {
+        $query = QueryAccess::find($query_id);
+        abort_unless(auth()->user()->canView('Query'), 403);
+        $invoice = $query->invoice()->firstOrFail();
+        $payment = $invoice->payments()->findOrFail($payment_id);
+        abort_unless($payment->receipt_path && Storage::disk('local')->exists($payment->receipt_path), 404);
+        return Storage::disk('local')->download($payment->receipt_path, basename($payment->receipt_path), ['X-Content-Type-Options' => 'nosniff']);
     }
 
     public function supplierBooking(Request $request, $query_id)

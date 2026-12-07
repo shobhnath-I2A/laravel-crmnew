@@ -12,6 +12,7 @@ class QueryPaymentSchedule extends Model
         'amount_minor',
         'convenience_fee_minor',
         'due_on',
+        'remarks',
         'status',
         'razorpay_order_id',
         'public_token_hash',
