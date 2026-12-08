@@ -25,15 +25,13 @@
                     <div class="col-md-4">
                         <div class="form-group">
                             <label for="validationCustom02">First Name<span class="redmtext">*</span> </label>
-                            <input type="text" class="form-control" required="" name="first_name" value="{{ $guest?->first_name }}"
-                                aria-required="true">
+                            <input type="text" class="form-control" required="" name="first_name" value="{{ $guest?->first_name }}" aria-required="true">
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
                             <label for="validationCustom02">Last Name<span class="redmtext">*</span> </label>
-                            <input type="text" class="form-control" required="" name="last_name" value="{{ $guest?->last_name }}"
-                                aria-required="true">
+                            <input type="text" class="form-control" required="" name="last_name" value="{{ $guest?->last_name }}"  aria-required="true">
                         </div>
                     </div>
                     <div class="col-md-6">
@@ -55,8 +53,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <input name="Save" type="submit" value="Save" id="savingbutton" class="btn btn-primary"
-                    >
+                <input name="Save" type="submit" value="Save" id="savingbutton" class="btn btn-primary" >
             </div>
             <input type="hidden" name="edit_id" value="{{ $guest?->id }}"><input name="query_id" type="hidden" id="" value="{{ $queryId??'' }}">
         </form>

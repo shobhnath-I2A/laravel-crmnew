@@ -1,7 +1,5 @@
 <style>
-    .popup-box {
-        max-width: 25%;
-    }
+   .popup-box { max-width: 25%; }
 </style>
 <div class="wrapper" style="margin-top: 0px; padding:15px;">
    <form class="custom-validation ajax-form" action="{{ isset($roomType) ? route('room-type.update', $roomType->id) : route('room-type.store') }}" method="POST" enctype="multipart/form-data">
@@ -16,8 +14,7 @@
                         <select name="hotel_id" class="form-control">
                             <option value="">Select Hotel</option>
                             @foreach ($hotels as $hotel)
-                                <option value="{{ $hotel->id }}"
-                                    {{ $roomType->hotel_id == $hotel->id ? 'selected' : '' }}>
+                                <option value="{{ $hotel->id }}" {{ $roomType->hotel_id == $hotel->id ? 'selected' : '' }}>
                                     {{ $hotel->name }}
                                 </option>
                             @endforeach
@@ -25,9 +22,7 @@
                     </div>
                     <div class="col-md-12">
                         <label>Name <span class="redmtext">*</span></label>
-                        <input type="text" name="name"
-                            class="form-control reqfield @error('name') is-invalid @enderror"
-                            value="{{ old('name', $roomType->name ?? '') }}">
+                        <input type="text" name="name" class="form-control reqfield @error('name') is-invalid @enderror" value="{{ old('name', $roomType->name ?? '') }}">
                         @error('name')
                             <div class="text-danger">{{ $message }}</div>
                         @enderror

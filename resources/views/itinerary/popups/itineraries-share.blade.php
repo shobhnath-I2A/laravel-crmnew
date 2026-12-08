@@ -32,14 +32,7 @@
         </script>
 
         <style>
-            .intab .nav-link.active {
-                background-color: #6c757d;
-            }
-
-            .intab .nav-link {
-                margin: 0px 15px;
-                border: 1px solid #ddd;
-            }
+           .intab .nav-link.active { background-color: #6c757d; } .intab .nav-link { margin: 0px 15px; border: 1px solid #ddd; }
         </style>
         <ul class="nav nav-pills nav-bg-custom nav-justified intab" role="tablist" style=" text-transform:uppercase;">
             <li class="nav-item" style="text-transform:uppercase;">
@@ -79,9 +72,7 @@
                                                 <tr>
                                                     <td width="2%">
                                                         <div class="checkbox">
-                                                            <input type="checkbox" name="sendcheck[]"
-                                                                value="{{ $client->id }}" checked="checked"
-                                                                style="width: 19px; height: 22px;">
+                                                            <input type="checkbox" name="sendcheck[]" value="{{ $client->id }}" checked="checked" style="width: 19px; height: 22px;">
                                                         </div>
                                                     </td>
                                                     <td>{{ $client->name }}</td>
@@ -126,21 +117,16 @@
                 </form>
             </div>
             <div class="tab-pane p-3" id="tb2" role="tabpanel">
-                <p class="font-14 mb-3">Activate link to enable the ability to share this itinerary with anyone (no
-                    sign-in required).</p>
-                <p class="font-14 mb-3">
-
-                </p>
+                <p class="font-14 mb-3">Activate link to enable the ability to share this itinerary with anyone (no sign-in required).</p>
+                <p class="font-14 mb-3"></p>
                 <table border="0" cellpadding="0" cellspacing="0">
                     <tbody>
                         <tr>
                             <td colspan="2">
                                 <div class="checkbox">
-                                    <form id="sharelinkenable"
-                                        action="{{ route('itinerary-share.update', $itinerary->id) }}" method="post">
+                                    <form id="sharelinkenable" action="{{ route('itinerary-share.update', $itinerary->id) }}" method="post">
                                         @csrf
-                                        <input type="checkbox" name="linkSharing" id="linkSharing" value="1"
-                                            @checked($itinerary->public_share_enabled) style="width: 19px; height: 22px;">
+                                        <input type="checkbox" name="linkSharing" id="linkSharing" value="1" @checked($itinerary->public_share_enabled) style="width: 19px; height: 22px;">
                                     </form>
                                 </div>
                             </td>
@@ -151,8 +137,7 @@
                 <p></p>
 
                 <div class="col-md-12 col-xl-12" style="padding:0px;">
-                    <a id="withPriceWhatsapp" target="_blank" href="{{ $whatsappLink($withPriceUrl) }}"
-                        style="position: absolute; right: 0px; top: -4px;">
+                    <a id="withPriceWhatsapp" target="_blank" href="{{ $whatsappLink($withPriceUrl) }}" style="position: absolute; right: 0px; top: -4px;">
                         <button type="button" class="btn btn-light btn-sm" style="background-color:#46cd93; color:#fff;">
                             <i class="fa fa-whatsapp" aria-hidden="true"></i> WhatsApp
                         </button>

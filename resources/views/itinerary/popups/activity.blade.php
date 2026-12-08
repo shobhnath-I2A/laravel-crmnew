@@ -18,14 +18,12 @@
                     <div class="col-md-12">
                         <div class="form-group">
                             <label for="validationCustom02">Day Itinerary order</label>
-                            <input name="day_order" class="form-control" type="text" value="1" required=""
-                                aria-required="true">
+                            <input name="day_order" class="form-control" type="text" value="1" required="" aria-required="true">
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label for="validationCustom02">Destination
-                            </label>
+                            <label for="validationCustom02">Destination </label>
                             <select name="destinationName" id="destinationName" class="form-control" onchange="loadhotel();" style="pointer-events: none;">
                                 <option value="">Select</option>
                                 <option value="Langkawi">Langkawi</option>
@@ -57,7 +55,6 @@
                                 aria-required="true">
                             <script type="text/javascript">
                                 $(function() {
-
                                     // Single Select
                                     $("#servicename").autocomplete({
                                         source: function(request, response) {
@@ -80,8 +77,6 @@
                                             return false;
                                         }
                                     });
-
-
                                 });
                             </script>
                         </div>
@@ -97,16 +92,13 @@
                             <script>
                                 function loadhoteldata() {
                                     var namemaster = $('#namemaster').val();
-
                                     $('#loadsightdata').load('loadsightseeingdata.php?day=2025-08-21&namemaster=' + namemaster);
                                     $.get('loadsightseeingdata.php?day=2025-08-21&namemaster=' + namemaster, function(content) {
                                         // if you have one tinyMCE box on the page:
                                         tinyMCE.activeEditor.setContent(content);
                                     });
                                 }
-
                                 function changepricetype() {
-
                                     var pricetype = $('#pricetype').val();
                                     if (pricetype == 1) {
                                         $('.manual').show();

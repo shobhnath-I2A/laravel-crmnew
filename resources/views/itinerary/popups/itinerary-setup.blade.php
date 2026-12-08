@@ -16,9 +16,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label>Itinerary Name <span class="redmtext">*</span></label>
-                            <input name="name" type="text"
-                                class="form-control reqfield @error('name') is-invalid @enderror"
-                                value="{{ old('name') }}" required>
+                            <input name="name" type="text" class="form-control reqfield @error('name') is-invalid @enderror" value="{{ old('name') }}" required>
                             @error('name')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
@@ -26,8 +24,7 @@
 
                         <div class="col-md-6">
                             <label>Start Date <span class="redmtext">*</span></label>
-                            <input type="date" name="start_date" id="startDate" value="{{ old('start_date') }}"
-                                class="form-control reqfield" required>
+                            <input type="date" name="start_date" id="startDate" value="{{ old('start_date') }}" class="form-control reqfield" required>
                             @error('start_date')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
@@ -35,8 +32,7 @@
 
                         <div class="col-md-6">
                             <label>End Date <span class="redmtext">*</span></label>
-                            <input type="date" name="end_date" id="endDate" value="{{ old('end_date') }}"
-                                class="form-control reqfield" required>
+                            <input type="date" name="end_date" id="endDate" value="{{ old('end_date') }}" class="form-control reqfield" required>
                             @error('end_date')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
@@ -69,8 +65,7 @@
                             <label>Destinations <span class="redmtext">*</span></label>
                             <select name="destination_id[]" id="destination" multiple class="form-control reqfield" required>
                                 @foreach ($destinationList as $id => $name)
-                                    <option value="{{ $id }}"
-                                        {{ in_array($id, old('destination_id', [])) ? 'selected' : '' }}>
+                                    <option value="{{ $id }}" {{ in_array($id, old('destination_id', [])) ? 'selected' : '' }}>
                                         {{ $name }}
                                     </option>
                                 @endforeach
@@ -125,16 +120,14 @@
                         </div>
                         <div class="col-md-6">
                             <label>Per Person Price <span class="redmtext">*</span></label>
-                            <input type="text" name="website_cost" value="{{ old('website_cost', 0) }}"
-                                class="form-control reqfield" required>
+                            <input type="text" name="website_cost" value="{{ old('website_cost', 0) }}" class="form-control reqfield" required>
                             @error('website_cost')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="col-md-6">
                             <label>Validity <span class="redmtext">*</span></label>
-                            <input type="text" name="website_validity" id="websiteValidity"
-                                value="{{ old('website_validity') }}" class="form-control reqfield" required>
+                            <input type="text" name="website_validity" id="websiteValidity" value="{{ old('website_validity') }}" class="form-control reqfield" required>
                             @error('website_validity')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
@@ -142,19 +135,15 @@
                         <div class="col-md-3">
                             <label>Popular</label>
                             <select name="show_in_popular" class="form-control">
-                                <option value="0" {{ old('show_in_popular', 0) == 0 ? 'selected' : '' }}>No
-                                </option>
-                                <option value="1" {{ old('show_in_popular') == 1 ? 'selected' : '' }}>Yes
-                                </option>
+                                <option value="0" {{ old('show_in_popular', 0) == 0 ? 'selected' : '' }}>No </option>
+                                <option value="1" {{ old('show_in_popular') == 1 ? 'selected' : '' }}>Yes </option>
                             </select>
                         </div>
                         <div class="col-md-3">
                             <label>Special</label>
                             <select name="show_in_special" class="form-control">
-                                <option value="0" {{ old('show_in_special', 0) == 0 ? 'selected' : '' }}>No
-                                </option>
-                                <option value="1" {{ old('show_in_special') == 1 ? 'selected' : '' }}>Yes
-                                </option>
+                                <option value="0" {{ old('show_in_special', 0) == 0 ? 'selected' : '' }}>No </option>
+                                <option value="1" {{ old('show_in_special') == 1 ? 'selected' : '' }}>Yes </option>
                             </select>
                         </div>
                     </div>

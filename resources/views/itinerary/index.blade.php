@@ -77,8 +77,7 @@
                                                         </button>
                                                         <div class="dropdown-menu" style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(1808px, 87px, 0px);" x-placement="bottom-start">
                                                             <div class="leg">ACTIONS</div>
-                                                            <a class="dropdown-item" style="cursor:pointer;" onclick="openSidebar('Edit Query','{{ route('itineraries.edit',$iti->id) }}')" >Edit
-                                                                Itinerary</a>
+                                                            <a class="dropdown-item" style="cursor:pointer;" onclick="openSidebar('Edit Query','{{ route('itineraries.edit',$iti->id) }}')" >Edit Itinerary</a>
                                                             <a href="#" onclick="duplicatePackage('109134');" class="dropdown-item">Duplicate</a>
                                                         </div>
                                                     </div>
@@ -88,12 +87,8 @@
                                     </tbody>
                                 </table>
                                 <div class="mt-3 pageingouter">
-                                    <div style="float: left; font-size: 13px; padding: 7px 11px; border: 1px solid #ededed; background-color: #fff; color: #000;">
-                                        Total Records: <strong>{{ $itineraryCount }}</strong>
-                                    </div>
-                                    <div class="d-flex justify-content-end mt-3">
-                                        {{ $itinerary->links() }}
-                                    </div>
+                                    <div style="float: left; font-size: 13px; padding: 7px 11px; border: 1px solid #ededed; background-color: #fff; color: #000;"> Total Records: <strong>{{ $itineraryCount }}</strong> </div>
+                                    <div class="d-flex justify-content-end mt-3"> {{ $itinerary->links() }} </div>
                                 </div>
                             </div>
                         </div>

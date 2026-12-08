@@ -69,15 +69,12 @@
         <div class="col-md-6 master" style="display:none;">
             <div class="form-group">
                 <label for="validationCustom02">Room Name</label>
-                <select name="hotelRoommaster" id="hotelRoommaster" class="form-control"
-                    onchange="getroomname();getprice();">
-                </select>
+                <select name="hotelRoommaster" id="hotelRoommaster" class="form-control" onchange="getroomname();getprice();"> </select>
             </div>
         </div>
         <div class="col-md-6 manual">
             <div class="form-group">
-                <label for="validationCustom02">Room Name
-                </label>
+                <label for="validationCustom02">Room Name </label>
                 <input type="text" name="room_name" class="form-control">
             </div>
         </div>
@@ -90,17 +87,13 @@
         <div class="col-md-6 master" style="display:none;">
             <div class="form-group">
                 <label for="validationCustom02">Meal Plan </label>
-                <select name="mealPlanmaster" id="mealPlanmaster" class="form-control"
-                    onchange="getmealname();getprice();">
-                </select>
+                <select name="mealPlanmaster" id="mealPlanmaster" class="form-control" onchange="getmealname();getprice();"> </select>
             </div>
         </div>
         <div class="col-md-6 manual">
             <div class="form-group">
-                <label for="validationCustom02">Meal Plan
-                </label>
-                <input name="mealPlan" id="mealPlan" type="text"
-                    class="form-control manual ui-autocomplete-input" value="" autocomplete="off">
+                <label for="validationCustom02">Meal Plan</label>
+                <input name="mealPlan" id="mealPlan" type="text" class="form-control manual ui-autocomplete-input" value="" autocomplete="off">
             </div>
         </div>
         <div class="col-md-6">
@@ -113,41 +106,36 @@
                 </select>
             </div>
         </div>
-        <div class="row" style="background:#f7f7f7;  padding: 10px; width: 100%; margin: auto; border: 1px solid #cccccc; margin: 10px 10px; border-radius: 4px;">
-            <div style="margin-bottom:10px; width:100%;    padding-left: 10px;"><strong>Enter Number of Rooms</strong>
+        <div class="row" style="background:#f7f7f7; padding: 10px; width: 100%; margin: auto; border: 1px solid #cccccc; margin: 10px 10px; border-radius: 4px;">
+            <div style="margin-bottom:10px; width:100%; padding-left: 10px;"><strong>Enter Number of Rooms</strong>
             </div>
             <div class="col-md-2">
                 <div class="form-group">
-                    <label for="validationCustom02">Single
-                    </label>
+                    <label for="validationCustom02">Single </label>
                     <input name="singleRoom" type="Number" min="0" class="form-control" value="">
                 </div>
             </div>
             <div class="col-md-2">
                 <div class="form-group">
-                    <label for="validationCustom02">Double
-                    </label>
+                    <label for="validationCustom02">Double</label>
                     <input name="doubleRoom" type="Number" min="0" class="form-control" value="1">
                 </div>
             </div>
             <div class="col-md-2">
                 <div class="form-group">
-                    <label for="validationCustom02">Triple
-                    </label>
+                    <label for="validationCustom02">Triple </label>
                     <input name="tripleRoom" type="Number" min="0" class="form-control" value="">
                 </div>
             </div>
             <div class="col-md-2">
                 <div class="form-group">
-                    <label for="validationCustom02">Quad
-                    </label>
+                    <label for="validationCustom02">Quad</label>
                     <input name="quadRoom" type="Number" min="0" class="form-control" value="">
                 </div>
             </div>
             <div class="col-md-2">
                 <div class="form-group">
-                    <label for="validationCustom02">CWB
-                    </label>
+                    <label for="validationCustom02">CWB</label>
                     <input name="cwbRoom" type="Number" min="0" class="form-control" value="">
                 </div>
             </div>
@@ -169,8 +157,7 @@
             <div class="col-md-6">
                 <div class="form-group">
                     <label for="validationCustom02">Check-in time</label>
-                    <select id="check_in" name="check_in" autocomplete="off"
-                        class="form-control" style="width:130px;">
+                    <select id="check_in" name="check_in" autocomplete="off" class="form-control" style="width:130px;">
                         @for ($i = 0; $i < 24 * 60; $i += 15)
                             @php
                                 $time = \Carbon\Carbon::createFromTime(0, 0)->addMinutes($i);
@@ -185,15 +172,13 @@
             <div class="col-md-6">
                 <div class="form-group">
                     <label for="validationCustom02">Check-out date*</label>
-                    <input type="text" class="form-control hasDatepicker" required="" name="end_date"
-                        id="endDate" value="07-01-2026" aria-required="true">
+                    <input type="text" class="form-control hasDatepicker" required="" name="end_date" id="endDate" value="07-01-2026" aria-required="true">
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="form-group">
                     <label for="validationCustom02">Check-out time</label>
-                    <select id="check_out" name="check_out" autocomplete="off"
-                        class="form-control" style="width:130px;">
+                    <select id="check_out" name="check_out" autocomplete="off" class="form-control" style="width:130px;">
                         @for ($i = 0; $i < 24 * 60; $i += 15)
                             @php
                                 $time = \Carbon\Carbon::createFromTime(0, 0)->addMinutes($i);

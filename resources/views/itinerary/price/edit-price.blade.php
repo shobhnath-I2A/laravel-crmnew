@@ -4,129 +4,73 @@
 @endphp
 
 <style>
-    .popup-box {
-        max-width: 40%;
-    }
+   .popup-box { max-width: 40%; }
 </style>
 
 <div class="modal-body">
-    <form class="ajax-form"
-          action="{{ route('pricing.update', $item->id) }}"
-          method="POST">
-
+    <form class="ajax-form" action="{{ route('pricing.update', $item->id) }}" method="POST">
         @csrf
-
         <div class="row">
-
             @if($item->type == 'transportation')
-
                 <div class="col-md-12">
                     <div class="form-group">
                         <label>No. of Vehicle</label>
-                        <input name="vehicle"
-                               type="number"
-                               min="1"
-                               class="form-control calculate-price"
-                               value="{{ $price->vehicle ?? 1 }}">
+                       <input name="vehicle" type="number" min="1" class="form-control calculate-price" value="{{ $price->vehicle ?? 1 }}">
                     </div>
                 </div>
-
                 <div class="col-md-12">
                     <div class="form-group">
                         <label>Per Vehicle Cost</label>
-                        <input name="vehicle_cost"
-                               type="number"
-                               min="0"
-                               class="form-control calculate-price"
-                               value="{{ $price->vehicle_cost ?? 0 }}">
+                       <input name="vehicle_cost" type="number" min="0" class="form-control calculate-price" value="{{ $price->vehicle_cost ?? 0 }}">
                     </div>
                 </div>
-
             @elseif($item->type == 'accommodation')
-
                 <div class="col-md-12">
                     <div class="form-group">
                         <label>Per Single Room Cost</label>
-                        <input name="single_room_cost"
-                               type="number"
-                               min="0"
-                               class="form-control calculate-price"
-                               value="{{ $price->single_room_cost ?? 0 }}">
+                       <input name="single_room_cost" type="number" min="0" class="form-control calculate-price" value="{{ $price->single_room_cost ?? 0 }}">
                     </div>
                 </div>
-
                 <div class="col-md-12">
                     <div class="form-group">
                         <label>Per Double Room Cost</label>
-                        <input name="double_room_cost"
-                               type="number"
-                               min="0"
-                               class="form-control calculate-price"
-                               value="{{ $price->double_room_cost ?? 0 }}">
+                        <input name="double_room_cost" type="number" min="0" class="form-control calculate-price" value="{{ $price->double_room_cost ?? 0 }}">
                     </div>
                 </div>
-
             @else
-
                 <div class="col-md-12">
                     <div class="form-group">
                         <label>Per Adult Cost</label>
-                        <input name="adult_cost"
-                               type="number"
-                               min="0"
-                               class="form-control calculate-price"
-                               value="{{ $price->adult_cost ?? 0 }}">
+                       <input name="adult_cost" type="number" min="0" class="form-control calculate-price" value="{{ $price->adult_cost ?? 0 }}">
                     </div>
                 </div>
-
                 <div class="col-md-12">
                     <div class="form-group">
                         <label>Per Child Cost</label>
-                        <input name="child_cost"
-                               type="number"
-                               min="0"
-                               class="form-control calculate-price"
-                               value="{{ $price->child_cost ?? 0 }}">
+                        <input name="child_cost" type="number" min="0" class="form-control calculate-price" value="{{ $price->child_cost ?? 0 }}">
                     </div>
                 </div>
-
             @endif
-
             <div class="col-md-12">
                 <div class="form-group">
                     <label>Markup %</label>
-                    <input name="markup"
-                           type="number"
-                           min="0"
-                           class="form-control calculate-price"
-                           value="{{ $price->markup ?? 0 }}">
+                   <input name="markup" type="number" min="0" class="form-control calculate-price" value="{{ $price->markup ?? 0 }}">
                 </div>
             </div>
-
             <div class="col-md-12">
                 <div class="form-group">
                     <label>Total Price</label>
-                    <input name="total_price"
-                           type="number"
-                           class="form-control"
-                           value="{{ $price->total_price ?? 0 }}"
-                           readonly>
+                    <input name="total_price" type="number" class="form-control" value="{{ $price->total_price ?? 0 }}" readonly>
                 </div>
             </div>
 
             <div class="col-md-12">
                 <div class="form-group">
                     <label>Final Price</label>
-                    <input name="final_price"
-                           type="number"
-                           class="form-control"
-                           value="{{ $price->final_price ?? 0 }}"
-                           readonly>
+                   <input name="final_price" type="number" class="form-control" value="{{ $price->final_price ?? 0 }}" readonly>
                 </div>
             </div>
-
         </div>
-
         <div class="modal-footer">
             <button type="submit" class="btn btn-primary" id="savingbutton">
                 Save

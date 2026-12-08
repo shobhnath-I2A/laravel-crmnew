@@ -29,7 +29,6 @@
                                             <td colspan="2" align="left" valign="top">
                                                 <div class="iconbox">
                                                     <i class="fa fa-calendar-check-o" aria-hidden="true"></i>
-
                                                 </div>
                                             </td>
                                             <td width="98%" align="left" valign="top" style="position:relative;">
@@ -38,20 +37,14 @@
                                                         @if($task->status == 0)
                                                         <button type="button" class="btn btn-sm btn-success" onclick="completeQueryTask({{ $task->id }})">Mark done</button>
                                                         @else <span class="badge badge-success">Done</span> @endif
-
-
-
-
                                                         <div style="margin-bottom: 5px; font-size: 14px; font-weight: 600;">
                                                             <span style="font-size:11px; color:#333;">i2a
-                                                                Technologies</span><i class="fa fa-circle"
-                                                                aria-hidden="true"
-                                                                style="color: #b2bad066; margin: 0px 10px; font-size:8px;"></i><span
-                                                                style="font-size:11px; color:#333; ">Due on: @if($task->reminderDate)
+                                                                Technologies</span><i class="fa fa-circle" aria-hidden="true" style="color: #b2bad066; margin: 0px 10px; font-size:8px;"></i>
+                                                                <span style="font-size:11px; color:#333; ">Due on: @if($task->reminderDate)
                                                                     {{ \Carbon\Carbon::parse($task->reminderDate)->format('d-m-Y h:i A') }}
                                                                 @endif
-                                                            </span></div>
-
+                                                            </span>
+                                                        </div>
                                                         <div style="margin-bottom: 0px; font-size: 13px; font-weight: 600;"> {{ $task->details }}</div>
                                                     </div>
                                                 </div>

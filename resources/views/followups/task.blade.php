@@ -33,13 +33,7 @@
                         </tr>
                         <tr>
                             <td colspan="2">
-                                <input
-                                    type="date"
-                                    name="reminderDate"
-                                    id="reminderDate"
-                                    value="{{ old('reminderDate') }}"
-                                    class="form-control"
-                                >
+                                <input type="date" name="reminderDate" id="reminderDate" value="{{ old('reminderDate') }}" class="form-control" >
                                 @error('reminderDate')
                                     <div class="text-danger">{{ $message }}</div>
                                 @enderror
@@ -48,18 +42,13 @@
                             <td style="padding-left:10px;">
                                <select id="reminderTime"name="reminderTime"class="form-control"style="width:130px;">
                                     <option value="">Select time</option>
-
                                     @for ($i = 0; $i < 24 * 60; $i += 15)
                                         @php
                                             $value = sprintf('%02d:%02d', intdiv($i, 60), $i % 60);
                                             $label = \Carbon\Carbon::createFromFormat('!H:i', $value)
                                                 ->format('h:i A');
                                         @endphp
-
-                                        <option
-                                            value="{{ $value }}"
-                                            @selected(old('reminderTime') === $value)
-                                        >
+                                        <option value="{{ $value }}" @selected(old('reminderTime') === $value) >
                                             {{ $label }}
                                         </option>
                                     @endfor
@@ -82,12 +71,8 @@
             <div class="form-group mb-2">
                <select id="assignTo" name="assignTo" class="form-control">
                     <option value="">Assign to me</option>
-
                     @foreach ($users as $user)
-                        <option
-                            value="{{ $user->id }}"
-                            @selected(old('assignTo') == $user->id)
-                        >
+                        <option value="{{ $user->id }}" @selected(old('assignTo') == $user->id) >
                             {{ $user->name }}
                         </option>
                     @endforeach

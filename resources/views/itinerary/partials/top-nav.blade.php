@@ -3,8 +3,7 @@
         <ul class="nav nav-tabs" style="border:0px;">
             <li class="nav-item">
                 @if (isset($itinerary) && $itinerary->queryId > 0)
-                    <a class="nav-link"
-                        href="{{ route('queries.show', ['id' => $itinerary->queryId, 'tab' => 'proposals']) }}">
+                    <a class="nav-link" href="{{ route('queries.show', ['id' => $itinerary->queryId, 'tab' => 'proposals']) }}">
                         <i class="fa fa-arrow-left"></i> &nbsp;QUERY
                     </a>
                 @else
@@ -14,26 +13,22 @@
                 @endif
             </li>
             <li class="nav-item">
-                <a class="nav-link {{ activeRoute('itineraries.show') }}"
-                    href="{{ route('itineraries.show', $itinerary->id) }}">
+                <a class="nav-link {{ activeRoute('itineraries.show') }}" href="{{ route('itineraries.show', $itinerary->id) }}">
                     BUILD
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link {{ activeRoute('itineraries-price.index') }}"
-                    href="{{ route('itineraries-price.index', $itinerary->id) }}">
+                <a class="nav-link {{ activeRoute('itineraries-price.index') }}" href="{{ route('itineraries-price.index', $itinerary->id) }}">
                     PRICING
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link {{ activeRoute('itineraries.final') }}"
-                    href="{{ route('itineraries.final', $itinerary->id) }}">
+                <a class="nav-link {{ activeRoute('itineraries.final') }}" href="{{ route('itineraries.final', $itinerary->id) }}">
                     FINAL
                 </a>
             </li>
             <li class="nav-item" style="position:absolute;right:247px;">
-                <a href="#" class="nav-link"
-                onclick="openPopup('View Quotation', '{{ route('view.quotation', ['id' => $itinerary->queryId ?: $itinerary->id, 'itinerary' => $itinerary->id, 'standalone' => $itinerary->queryId ? null : 1]) }}' )">
+                <a href="#" class="nav-link" onclick="openPopup('View Quotation', '{{ route('view.quotation', ['id' => $itinerary->queryId ?: $itinerary->id, 'itinerary' => $itinerary->id, 'standalone' => $itinerary->queryId ? null : 1]) }}' )">
                     <i class="fa fa-file-text"></i> &nbsp;Quotation
                 </a>
             </li>

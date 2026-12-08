@@ -1,31 +1,5 @@
 <style>
-    .crm-popup {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.5);
-        z-index: 9999;
-    }
-
-    .popup-box {
-        position: relative;
-        max-width: 90%;
-        background: #fff;
-        margin: 8% auto;
-        border-radius: 5px;
-        overflow: hidden;
-    }
-
-    .popup-box {
-        transform: scale(0.9);
-        transition: 0.3s ease;
-    }
-
-    .crm-popup.show .popup-box {
-        transform: scale(1);
-    }
+    .crm-popup { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 9999; } .popup-box { position: relative; max-width: 90%; background: #fff; margin: 8% auto; border-radius: 5px; overflow: hidden; } .popup-box { transform: scale(0.9); transition: 0.3s ease; } .crm-popup.show .popup-box { transform: scale(1); }
 </style>
 <div class="modal-body">
     <h4 style="margin-bottom:10px; font-weight:600;">{{ $hotelName }}</h4>
@@ -166,28 +140,22 @@
                                 @enderror
                             </td>
                             <td width="10%">
-                                <input name="single" type="text" class="form-control" min="0" max="9999999999" maxlength="10"
-                                    value="{{ old('single', $hotelRate->single ?? '') }}">
+                                <input name="single" type="text" class="form-control" min="0" max="9999999999" maxlength="10" value="{{ old('single', $hotelRate->single ?? '') }}">
                             </td>
                             <td width="10%">
-                                <input name="double" type="text" class="form-control" min="0" max="9999999999" maxlength="10"
-                                    value="{{ old('double', $hotelRate->double ?? '') }}">
+                                <input name="double" type="text" class="form-control" min="0" max="9999999999" maxlength="10" value="{{ old('double', $hotelRate->double ?? '') }}">
                             </td>
                             <td width="10%">
-                                <input name="triple" type="text" class="form-control" min="0" max="9999999999" maxlength="10"
-                                    value="{{ old('triple', $hotelRate->triple ?? '') }}">
+                                <input name="triple" type="text" class="form-control" min="0" max="9999999999" maxlength="10" value="{{ old('triple', $hotelRate->triple ?? '') }}">
                             </td>
                             <td width="10%">
-                                <input name="quad" type="text" class="form-control" min="0" max="9999999999" maxlength="10"
-                                    value="{{ old('quad', $hotelRate->quad ?? '') }}">
+                                <input name="quad" type="text" class="form-control" min="0" max="9999999999" maxlength="10" value="{{ old('quad', $hotelRate->quad ?? '') }}">
                             </td>
                             <td width="10%">
-                                <input name="child_bed" type="text" class="form-control" min="0" max="9999999999" maxlength="10"
-                                    value="{{ old('child_bed', $hotelRate->child_bed ?? '') }}">
+                                <input name="child_bed" type="text" class="form-control" min="0" max="9999999999" maxlength="10" value="{{ old('child_bed', $hotelRate->child_bed ?? '') }}">
                             </td>
                             <td width="5%">
-                                <input name="extra_adult" type="text" class="form-control" min="0" max="9999999999" maxlength="10"
-                                    value="{{ old('extra_adult', $hotelRate->extra_adult ?? '') }}">
+                                <input name="extra_adult" type="text" class="form-control" min="0" max="9999999999" maxlength="10" value="{{ old('extra_adult', $hotelRate->extra_adult ?? '') }}">
                             </td>
                             <td width="5%">
                                 <button type="submit" class="btn btn-primary">

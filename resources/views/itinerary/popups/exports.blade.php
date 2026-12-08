@@ -1,7 +1,5 @@
 <style>
-    .popup-box {
-        max-width: 30%;
-    }
+   .popup-box { max-width: 30%; }
 </style>
 </div>
 <div class="modal-content">

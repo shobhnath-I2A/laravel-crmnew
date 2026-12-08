@@ -1,14 +1,8 @@
 <style>
-    .popup-box {
-        max-width: 40%;
-        margin-top: 5px;
-    }
+    .popup-box { max-width: 40%; margin-top: 5px; }
 </style>
 <div class="wrapper" style="margin-top:0px; padding:15px;">
-    <form action="{{ route('itineraries.store') }}"
-          method="POST"
-          id="itineraryForm"
-          class="custom-validation ajax-form">
+    <form action="{{ route('itineraries.store') }}" method="POST" id="itineraryForm" class="custom-validation ajax-form">
         @csrf
         <input type="hidden" name="queryId" value="{{ $queryId ?? 0 }}">
         <div class="container-fluid">
@@ -16,42 +10,25 @@
                 <div class="card-header bg-light">
                     <strong>Itinerary Information</strong>
                 </div>
-
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-12">
                             <label>Itinerary Name <span class="redmtext">*</span></label>
-                            <input name="name"
-                                   type="text"
-                                   class="form-control reqfield @error('name') is-invalid @enderror"
-                                   value="{{ old('name') }}"
-                                   required>
+                            <input name="name" type="text" class="form-control reqfield @error('name') is-invalid @enderror" value="{{ old('name') }}" required>
                             @error('name')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
                         </div>
-
                         <div class="col-md-6">
                             <label>Start Date <span class="redmtext">*</span></label>
-                            <input type="date"
-                                   name="start_date"
-                                   id="startDate"
-                                   value="{{ old('start_date') }}"
-                                   class="form-control reqfield"
-                                   required>
+                            <input type="date" name="start_date" id="startDate" value="{{ old('start_date') }}" class="form-control reqfield" required>
                             @error('start_date')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
                         </div>
-
                         <div class="col-md-6">
                             <label>End Date <span class="redmtext">*</span></label>
-                            <input type="date"
-                                   name="end_date"
-                                   id="endDate"
-                                   value="{{ old('end_date') }}"
-                                   class="form-control reqfield"
-                                   required>
+                            <input type="date" name="end_date" id="endDate" value="{{ old('end_date') }}" class="form-control reqfield" required>
                             @error('end_date')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
@@ -59,58 +36,38 @@
                     </div>
                 </div>
             </div>
-
             <div class="card shadow-sm mb-3">
                 <div class="card-header bg-light">
                     <strong>Travellers</strong>
                 </div>
-
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-3">
                             <label>Adult <span class="redmtext">*</span></label>
-                            <input type="number"
-                                   name="adult"
-                                   min="1"
-                                   value="{{ old('adult', 1) }}"
-                                   class="form-control reqfield"
-                                   required>
+                            <input type="number" name="adult" min="1" value="{{ old('adult', 1) }}" class="form-control reqfield" required>
                             @error('adult')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
                         </div>
-
                         <div class="col-md-3">
                             <label>Child</label>
-                            <input type="number"
-                                   name="child"
-                                   min="0"
-                                   value="{{ old('child', 0) }}"
-                                   class="form-control">
+                            <input type="number" name="child" min="0" value="{{ old('child', 0) }}" class="form-control">
                             @error('child')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
                         </div>
-
                         <div class="col-md-6">
                             <label>Destinations <span class="redmtext">*</span></label>
-                            <select name="destination_id[]"
-                                    id="destination"
-                                    multiple
-                                    class="form-control reqfield"
-                                    required>
+                            <select name="destination_id[]" id="destination" multiple class="form-control reqfield" required>
                                 @foreach ($destinationList as $id => $name)
-                                    <option value="{{ $id }}"
-                                        {{ in_array($id, old('destination_id', [])) ? 'selected' : '' }}>
+                                    <option value="{{ $id }}" {{ in_array($id, old('destination_id', [])) ? 'selected' : '' }}>
                                         {{ $name }}
                                     </option>
                                 @endforeach
                             </select>
-
                             @error('destination_id')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
-
                             @error('destination_id.*')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
@@ -118,25 +75,18 @@
                     </div>
                 </div>
             </div>
-
             <div class="card shadow-sm mb-3">
                 <div class="card-header bg-light">
                     <strong>Notes</strong>
                 </div>
-
                 <div class="card-body">
-                    <textarea name="notes"
-                              rows="2"
-                              class="form-control"
-                              placeholder="Notes">{{ old('notes') }}</textarea>
+                    <textarea name="notes" rows="2" class="form-control" placeholder="Notes">{{ old('notes') }}</textarea>
                 </div>
             </div>
-
             <div class="card shadow-sm mb-3">
                 <div class="card-header bg-light">
                     <strong>Website Settings</strong>
                 </div>
-
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-12">
@@ -162,32 +112,20 @@
                                 <option value="1" {{ old('show_website') == 1 ? 'selected' : '' }}>Yes</option>
                             </select>
                         </div>
-
                         <div class="col-md-6">
                             <label>Per Person Price <span class="redmtext">*</span></label>
-                            <input type="text"
-                                   name="website_cost"
-                                   value="{{ old('website_cost', 0) }}"
-                                   class="form-control reqfield"
-                                   required>
+                            <input type="text" name="website_cost" value="{{ old('website_cost', 0) }}" class="form-control reqfield" required>
                             @error('website_cost')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
                         </div>
-
                         <div class="col-md-6">
                             <label>Validity <span class="redmtext">*</span></label>
-                            <input type="text"
-                                   name="website_validity"
-                                   id="websiteValidity"
-                                   value="{{ old('website_validity') }}"
-                                   class="form-control reqfield"
-                                   required>
+                            <input type="text" name="website_validity" id="websiteValidity"  value="{{ old('website_validity') }}" class="form-control reqfield" required>
                             @error('website_validity')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
                         </div>
-
                         <div class="col-md-3">
                             <label>Popular</label>
                             <select name="show_in_popular" class="form-control">
@@ -195,7 +133,6 @@
                                 <option value="1" {{ old('show_in_popular') == 1 ? 'selected' : '' }}>Yes</option>
                             </select>
                         </div>
-
                         <div class="col-md-3">
                             <label>Special</label>
                             <select name="show_in_special" class="form-control">
@@ -206,33 +143,22 @@
                     </div>
                 </div>
             </div>
-
             <div class="card shadow-sm mb-3">
                 <div class="card-header bg-light">
                     <strong>About Package</strong>
                 </div>
-
                 <div class="card-body">
-                    <textarea name="about_package"
-                              rows="3"
-                              class="form-control">{{ old('about_package') }}</textarea>
+                    <textarea name="about_package" rows="3" class="form-control">{{ old('about_package') }}</textarea>
                 </div>
             </div>
-
             <div class="text-end mb-3">
-                <button type="button"
-                        class="btn btn-secondary btn-lg waves-effect waves-light btn-primary-gray valid"
-                        onclick="closeSidebar()">
+                <button type="button" class="btn btn-secondary btn-lg waves-effect waves-light btn-primary-gray valid" onclick="closeSidebar()">
                     Cancel
                 </button>
-
-                <button type="submit"
-                        class="btn btn-primary savingbutton"
-                        id="savingbutton">
+                <button type="submit" class="btn btn-primary savingbutton" id="savingbutton">
                     Save Itinerary
                 </button>
             </div>
-
         </div>
     </form>
 </div>

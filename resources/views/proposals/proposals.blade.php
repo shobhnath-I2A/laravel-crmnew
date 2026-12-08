@@ -441,26 +441,20 @@
                     },
 
                     success: function(response) {
-
                         $('#ajaxLoader').hide();
-
                         // Close modal
                         $('#acceptItineraryModal').modal('hide');
-
                         // Remove backdrop if it remains
                         $('.modal-backdrop').remove();
                         $('body').removeClass('modal-open');
                         $('body').css('padding-right', '');
-
                         // Show toast message
                         $('#toastMessage').html(
                             '<div class="toast-box">' + response.message + '</div>'
                         ).show();
-
                         setTimeout(function() {
                             $('#toastMessage').fadeOut();
                         }, 3000);
-
                         // Reload page
                         setTimeout(function() {
                             location.reload();
@@ -468,22 +462,14 @@
                     },
 
                     error: function(xhr) {
-
                         $('#ajaxLoader').hide();
-
                         if (xhr.status === 422) {
-
                             $('.validation-error').remove();
                             $('.is-invalid').removeClass('is-invalid');
-
                             let errors = xhr.responseJSON.errors;
-
                             $.each(errors, function(key, value) {
-
                                 let input = $('[name="' + key + '"]');
-
                                 input.addClass('is-invalid');
-
                                 input.after(
                                     '<div class="validation-error text-danger">' +
                                     value[0] +
@@ -492,7 +478,6 @@
                             });
 
                         } else {
-
                             alert(
                                 xhr.responseJSON?.message ||
                                 'Something went wrong'

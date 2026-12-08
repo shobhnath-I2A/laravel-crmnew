@@ -11,17 +11,14 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label>Hotel Name <span class="redmtext">*</span></label>
-                            <input type="text" name="name"
-                                class="form-control reqfield @error('name') is-invalid @enderror"
-                                value="{{ old('name') }}" required>
+                            <input type="text" name="name" class="form-control reqfield @error('name') is-invalid @enderror" value="{{ old('name') }}" required>
                             @error('name')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="col-md-6">
                             <label>Category</label>
-                            <select name="category"
-                                class="form-control reqfield @error('category') is-invalid @enderror">
+                            <select name="category" class="form-control reqfield @error('category') is-invalid @enderror">
                                 <option value="">Select</option>
                                 <option value="1" {{ old('category') == 1 ? 'selected' : '' }}>1 Star</option>
                                 <option value="2" {{ old('category') == 2 ? 'selected' : '' }}>2 Star</option>

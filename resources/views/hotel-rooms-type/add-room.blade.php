@@ -4,8 +4,7 @@
     }
 </style>
 <div class="wrapper" style="margin-top: 0px; padding:15px;">
-    <form class="custom-validation ajax-form" action="{{ route('room-type.store') }}" method="POST"
-        enctype="multipart/form-data">
+    <form class="custom-validation ajax-form" action="{{ route('room-type.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
         <div class="container-fluid">
             {{-- Hotel Info --}}
@@ -16,8 +15,7 @@
                         <select name="hotel_id" class="form-control reqfield @error('hotel_id') is-invalid @enderror" required>
                             <option value="">Select Hotel</option>
                             @foreach($hotels as $hotel)
-                                <option value="{{ $hotel->id }}"
-                                    {{ old('hotel_id') == $hotel->id ? 'selected' : '' }}>
+                                <option value="{{ $hotel->id }}"  {{ old('hotel_id') == $hotel->id ? 'selected' : '' }}>
                                     {{ $hotel->name }}
                                 </option>
                             @endforeach
@@ -28,9 +26,7 @@
                     </div>
                     <div class="col-md-12">
                         <label>Name <span class="redmtext">*</span></label>
-                        <input type="text" name="name"
-                            class="form-control reqfield @error('name') is-invalid @enderror"
-                            value="{{ old('name') }}" required>
+                        <input type="text" name="name" class="form-control reqfield @error('name') is-invalid @enderror" value="{{ old('name') }}" required>
                         @error('name')
                             <div class="text-danger">{{ $message }}</div>
                         @enderror
