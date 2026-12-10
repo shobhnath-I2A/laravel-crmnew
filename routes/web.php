@@ -44,6 +44,7 @@ use App\Services\MailService;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BillController;
 use App\Http\Controllers\NoteBookMasterController;
+use App\Http\Controllers\FlyerProjectController;
 
 Route::get('/shared-itinerary/{token}', [ShareItineraryController::class, 'publicShow'])
     ->middleware('throttle:60,1')
@@ -96,6 +97,15 @@ Route::middleware(['auth', 'verified', 'restrict.ip'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->middleware('auth')
         ->name('dashboard');
+
+    Route::get('/flyer-designer', [FlyerProjectController::class, 'designerIndex'])
+        ->name('flyer-designer.index');
+    Route::get('/flyer-designer/projects', [FlyerProjectController::class, 'designerProjects'])
+        ->name('flyer-designer.projects');
+    Route::post('/flyer-designer/projects', [FlyerProjectController::class, 'createDesignerProject'])
+        ->name('flyer-designer.projects.store');
+    Route::delete('/flyer-designer/projects/{flyerProject}', [FlyerProjectController::class, 'deleteDesignerProject'])
+        ->name('flyer-designer.projects.destroy');
 
     Route::get('itineraries/insert', [ItineraryController::class, 'insertItinerary'])
         ->name('itineraries.insert');
