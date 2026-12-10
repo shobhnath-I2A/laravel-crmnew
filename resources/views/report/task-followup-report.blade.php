@@ -1,81 +1,36 @@
 @extends('layouts.app')
 @section('content')
+</div>
 <div class=wrapper>
     <div class=container-fluid>
         <div class=main-content>
             <div class=page-content>
                 <div class=newboxheading>
                     <div class=newhead>Task's / Followup's Report<div class=newoptionmenu>
-                            <form action="" enctype=multipart/form-data>
+                            <form action="{{ route('task-followup-report') }}" method="GET">
                                 <table border=0 cellpadding=0 cellspacing=0>
                                     <tbody>
                                         <tr>
-                                            <td><input class="form-control hasDatepicker" id=startDate name=startDate
-                                                    readonly placeholder=From value=19-09-2026 style=width:130px></td>
-                                            <td style=padding-left:5px><input class="form-control hasDatepicker"
-                                                    id=endDate name=endDate readonly placeholder=From value=30-09-2026
-                                                    style=width:130px></td>
-                                            <td style=padding-left:5px><input name=keyword class=form-control
-                                                    placeholder="Search by name, email, mobile" style=width:150px>
-                                                <input name=page type=hidden><input name=ga type=hidden
-                                                    value=todoreport>
+                                            <td>
+                                                <input type="date" class="form-control hasDatepicker" id="startDate" name="startDate" placeholder=From value="{{ request('startDate') }}" style=width:130px>
                                             </td>
-                                            <td style=padding-left:5px><select name=searchusers class=form-control
-                                                    style=width:130px>
+                                            <td style=padding-left:5px>
+                                                <input type="date" class="form-control hasDatepicker" id="endDate" name="endDate"  placeholder=To value="{{ request('endDate') }}" style=width:130px>
+                                            </td>
+                                            <td style=padding-left:5px>
+                                                <input name=keyword class=form-control value="{{ request('keyword') }}" placeholder="Search by name, email, mobile" style=width:150px>
+                                            </td>
+                                            <td style=padding-left:5px><select name=searchusers class=form-control style=width:130px>
                                                     <option value="">All Users</option>
-                                                    <option value=4021>Zuhair Abbas </option>
-                                                    <option value=4070>Yuvraj Singh</option>
-                                                    <option value=4061>Yatin y</option>
-                                                    <option value=4053>Yashika Sharma</option>
-                                                    <option value=4025>vivek kumar</option>
-                                                    <option value=4077>Vinay singh</option>
-                                                    <option value=4080>vidur vs</option>
-                                                    <option value=4020>Vaasu Arora </option>
-                                                    <option value=4018>umesh singh</option>
-                                                    <option value=4045>Tannu T</option>
-                                                    <option value=4015>Swapnil Sinha</option>
-                                                    <option value=4046>Suraj Sahu</option>
-                                                    <option value=4050>Sunil S</option>
-                                                    <option value=4012>Sujeet Kumar</option>
-                                                    <option value=4048>Suchita Massey</option>
-                                                    <option value=4022>Shivani Sharma</option>
-                                                    <option value=4016>Saurabh Rai</option>
-                                                    <option value=4017>Sajad Khan</option>
-                                                    <option value=4044>Sachin Singh Maher</option>
-                                                    <option value=4013>Sachin Kumar</option>
-                                                    <option value=4023>Radha R</option>
-                                                    <option value=4030>Prashant Kumar Sharma</option>
-                                                    <option value=4043>Prashant Sharma</option>
-                                                    <option value=4040>Pintu Kumar</option>
-                                                    <option value=4052>Noman Ahmed </option>
-                                                    <option value=4014>Nishant Kumar</option>
-                                                    <option value=4054>Neha Singh </option>
-                                                    <option value=4029>Mohsin Hussain</option>
-                                                    <option value=4073>Mohd Arsh Khan</option>
-                                                    <option value=4076>MIS i2a</option>
-                                                    <option value=4071>Khushi Gupta</option>
-                                                    <option value=4051>Kavita Shahi</option>
-                                                    <option value=4075>Jennifer Chanu</option>
-                                                    <option value=4026>Jake AS</option>
-                                                    <option value=1>i2a Technologies</option>
-                                                    <option value=4038>Honey hm</option>
-                                                    <option value=4027>Harshita Singh</option>
-                                                    <option value=4019>Gokul K</option>
-                                                    <option value=4049>Ekta Shrestha</option>
-                                                    <option value=4028>Daud Khan</option>
-                                                    <option value=4024>Ayush Pandey</option>
-                                                    <option value=4055>Ayush Gupta</option>
-                                                    <option value=4072>Anjana Thakur</option>
-                                                    <option value=4047>Anjali A</option>
-                                                    <option value=4068>Alok Kumar</option>
-                                                    <option value=4057>Akshay Chikara</option>
-                                                    <option value=4069>Akash Shrestha</option>
-                                                    <option value=4074>Adarsh Ojha</option>
+                                                    @foreach ($users as $user)
+                                                        <option value="{{ $user->id }}" @selected(request('searchusers') == $user->id)>
+                                                            {{ $user->name }}
+                                                        </option>
+                                                    @endforeach
                                                 </select></td>
-                                            <td style=padding-left:5px><button type=submit
-                                                    class="btn btn-secondary btn-lg waves-effect waves-light"
-                                                    style="padding:6px 10px"><i class="fa fa-search" aria-hidden=true></i>
-                                                    Search</button></td>
+                                            <td style=padding-left:5px>
+                                                <button type=submit class="btn btn-secondary btn-lg waves-effect waves-light" style="padding:6px 10px"><i class="fa fa-search" aria-hidden=true></i> Search</button>
+                                            </td>
                                             <td>&nbsp;</td>
                                         </tr>
                                     </tbody>
@@ -94,22 +49,19 @@
                                             <tr>
                                                 <td width=33% align=left valign=top>
                                                     <div class=statusbox style=background-color:#655be6>
-                                                        <div style=margin-bottom:0;font-size:30px;line-height:38px>0
-                                                        </div>
+                                                        <div style=margin-bottom:0;font-size:30px;line-height:38px>{{ number_format($scheduledTasks) }} </div>
                                                         Scheduled
                                                     </div>
                                                 </td>
                                                 <td width=33% align=left valign=top>
                                                     <div class=statusbox style=background-color:#0cb5b5>
-                                                        <div style=margin-bottom:0;font-size:30px;line-height:38px>0
-                                                        </div>
+                                                        <div style=margin-bottom:0;font-size:30px;line-height:38px>{{ number_format($doneTasks) }} </div>
                                                         Done
                                                     </div>
                                                 </td>
                                                 <td width=33% align=left valign=top>
                                                     <div class=statusbox style=background-color:#e45555;margin-right:0>
-                                                        <div style=margin-bottom:0;font-size:30px;line-height:38px>0
-                                                        </div>
+                                                        <div style=margin-bottom:0;font-size:30px;line-height:38px>{{ number_format($pendingTasks) }} </div>
                                                         Pending
                                                     </div>
                                                 </td>
@@ -130,9 +82,61 @@
                                         </tr>
                                     </thead>
                                     <tbody>
+                                        @foreach ($tasks as $task)
+                                            @php
+                                                $query = $task->queryData;
+                                                $assignee = $task->assignedUser ?? $query?->assignedUser;
+                                            @endphp
+                                            <tr>
+                                                <td align=center>
+                                                    @if ($task->status == 0)
+                                                        <i class="fa fa-clock-o text-danger" aria-hidden=true></i>
+                                                    @else
+                                                        <i class="fa fa-check-circle text-success" aria-hidden=true></i>
+                                                    @endif
+                                                </td>
+                                                <td>
+                                                    {{ $query->name ?? '-' }}
+                                                    @if ($query?->email)
+                                                        <br><small>{{ $query->email }}</small>
+                                                    @endif
+                                                </td>
+                                                <td>
+                                                    @if ($query)
+                                                        <a href="{{ route('queries.show', ['id' => $query->id, 'tab' => 'followups']) }}">
+                                                            #{{ $query->id }}
+                                                        </a>
+                                                    @else
+                                                        -
+                                                    @endif
+                                                </td>
+                                                <td>
+                                                    {{ $task->details ?: ($task->taskType ?: '-') }}
+                                                </td>
+                                                <td>
+                                                    {{ $task->reminderDate ? $task->reminderDate->format('d/m/Y h:i A') : 'No reminder' }}
+                                                </td>
+                                                <td>
+                                                    @if ($task->status == 1)
+                                                        <span class="badge badge-success">Done</span>
+                                                    @elseif ($task->reminderDate && $task->reminderDate->isPast())
+                                                        <span class="badge badge-danger">Overdue</span>
+                                                    @else
+                                                        <span class="badge badge-secondary">Pending</span>
+                                                    @endif
+                                                </td>
+                                                <td>{{ $assignee?->name ?? 'Unassigned' }}</td>
+                                            </tr>
+                                        @endforeach
                                     </tbody>
                                 </table>
-                                <div style="text-align:center;padding:40px 0;font-size:14px;color:#999">No Data </div>
+                                @if ($tasks->isEmpty())
+                                    <div style="text-align:center;padding:40px 0;font-size:14px;color:#999">No Data</div>
+                                @else
+                                    <div class="mt-3" style="padding:10px;">
+                                        {{ $tasks->links() }}
+                                    </div>
+                                @endif
                             </div>
                         </div>
                     </div>

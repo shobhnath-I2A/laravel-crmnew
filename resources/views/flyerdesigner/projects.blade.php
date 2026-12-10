@@ -58,8 +58,7 @@
                                     <form action="{{ route('flyer-designer.projects.destroy', $project) }}" method="POST" style="display:inline;">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-danger btn-sm"
-                                            onclick="return confirm('Are you sure you want to delete this project?');">
+                                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this project?');">
                                             <i class="fa fa-trash" aria-hidden="true"></i>
                                         </button>
                                     </form>
@@ -68,7 +67,6 @@
                         @endforeach
                     </tbody>
                 </table>
-
                 <div class="mt-3 pageingouter">
                     <div style="float:left;font-size:13px;padding:7px 11px;border:1px solid #ededed;background:#fff;">
                         Total Records: <strong>{{ $projects->total() }}</strong>

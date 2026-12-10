@@ -29,6 +29,8 @@ class Itinerary extends Model
 
     protected $casts = [
         'public_share_enabled' => 'boolean',
+        'start_date' => 'date',
+        'end_date' => 'date',
     ];
 
     protected $hidden = [
