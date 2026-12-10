@@ -75,8 +75,7 @@ class DashboardController extends Controller
         $greeting = $hour < 12
             ? 'Good Morning'
             : ($hour < 17 ? 'Good Afternoon' : 'Good Evening');
-// dd($monthlyCounts, $monthlyChart);
-
+        // dd($monthlyCounts, $monthlyChart);
 
         $statusChart = QueryStatus::query()
             ->orderBy('sort_order')
