@@ -77,7 +77,7 @@
                      </div>
                      <div class="col-lg-3">
                         <div class="form-group input-group" style="position:relative;">
-                            <label for="validationCustom02">Assign To</label> i2a Technologies
+                            <label for="validationCustom02"> Assign To</label> {{ $query->assignedUser->name ?? '' }}
                         </div>
                      </div>
                      <div class="col-lg-12" style="display:none;">
@@ -206,7 +206,7 @@
          {{ $query->destination ?? '' }} ddd
         <div class="row" id="nosug">
             <div class="col-lg-12"style="padding: 0px 20px; margin-bottom: 0px;">
-                <h4 class="mt-3 header-title" style="position:relative; margin-top:10px !important;">Singapore Package Suggestion </h4>
+                <h4 class="mt-3 header-title" style="position:relative; margin-top:10px !important;"> {{ $query->destinationCity->name ?? '' }} Package Suggestion </h4>
                 <div class="card" style="margin-bottom:5px; padding:10px;">
                     <table class="table table-hover mb-0"style=" font-size:13px;">
                         <thead>

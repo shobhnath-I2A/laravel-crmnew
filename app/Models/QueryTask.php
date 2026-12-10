@@ -30,6 +30,11 @@ class QueryTask extends Model
         return $this->belongsTo(\App\Models\Query::class, 'queryId', 'id');
     }
 
+   public function assignedUser()
+   {
+       return $this->belongsTo(User::class, 'assignTo');
+   }
+
     public function scopePending($query)
     {
         return $query->where('status', 0);

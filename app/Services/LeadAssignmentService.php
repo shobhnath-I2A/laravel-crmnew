@@ -14,19 +14,15 @@ class LeadAssignmentService
     public function autoAssign(Lead $lead): ?User
     {
         $settings = AssignmentSetting::first();
-
         if (!$settings || !$settings->auto_assignment_enabled) {
             return null;
         }
-
         $destination = strtolower(trim((string)($lead->to_city ?: $lead->from_city ?: '')));
         if ($destination === '') {
             return null;
         }
-
         $now = Carbon::now();
         $today = $now->toDateString();
-
         for ($priority = 1; $priority <= 3; $priority++) {
             $rosters = AgentRoster::with('user')
                 ->where('roster_date', $today)
@@ -35,22 +31,17 @@ class LeadAssignmentService
                 ->get();
 
             $candidates = collect();
-
             foreach ($rosters as $roster) {
                 if (!$roster->user) {
                     continue;
                 }
-
                 $user = $roster->user;
-
                 if (!$this->inShift($roster, $now)) {
                     continue;
                 }
-
                 if (!$user->destinations()->whereRaw('LOWER(destination_name)=?', [$destination])->exists()) {
                     continue;
                 }
-
                 $todayCount = LeadAssignment::where('user_id', $user->id)
                     ->whereDate('assigned_at', $today)
                     ->count();

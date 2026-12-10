@@ -10,27 +10,17 @@
                             <div class="newoptionmenu">
                                 <div>
                                     <a onclick="openSidebar('Edit Query','{{ route('queries.edit', $query->id) }}')">
-                                        <button type="button"
-                                            class="btn btn-secondary btn-lg waves-effect waves-light btn-primary-gray"
-                                            style="margin-bottom:10px;">
-                                            <i class="fa fa-pencil" aria-hidden="true"></i> &nbsp;Edit</button>
+                                       <button type="button" class="btn btn-secondary btn-lg waves-effect waves-light btn-primary-gray" style="margin-bottom:10px;"> <i class="fa fa-pencil" aria-hidden="true"></i> &nbsp;Edit</button>
                                     </a>
                                 </div>
                                 <div>
                                     <a href="{{ route('queries.show',['id'=>$query->id,'tab'=>'followups']) }}">
-                                        <button type="button"
-                                            class="btn btn-secondary btn-lg waves-effect waves-light btn-primary-gray"
-                                            style="margin-bottom:10px;">
-                                            <i class="fa fa-calendar-check-o" aria-hidden="true"></i>
-                                            &nbsp;Task</button>
+                                      <button type="button" class="btn btn-secondary btn-lg waves-effect waves-light btn-primary-gray" style="margin-bottom:10px;"> <i class="fa fa-calendar-check-o" aria-hidden="true"></i> &nbsp;Task</button>
                                     </a>
                                 </div>
                                 <div>
                                     <a href="{{ route('queries.show',['id'=>$query->id,'tab'=>'mails']) }}">
-                                        <button type="button"
-                                            class="btn btn-secondary btn-lg waves-effect waves-light btn-primary-gray"
-                                            style="margin-bottom:10px;">
-                                            <i class="fa fa-envelope-o" aria-hidden="true"></i> &nbsp;Email</button>
+                                       <button type="button" class="btn btn-secondary btn-lg waves-effect waves-light btn-primary-gray" style="margin-bottom:10px;"> <i class="fa fa-envelope-o" aria-hidden="true"></i> &nbsp;Email</button>
                                     </a>
                                 </div>
                                 <div>

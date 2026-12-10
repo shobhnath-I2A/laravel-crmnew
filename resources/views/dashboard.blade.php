@@ -13,8 +13,7 @@
                             <div class="card-body" style="padding: 16px;">
                                 <h2 class="morningh2">{{ $greeting }}</h2>
                                 <div style="font-size:14px; font-weight:600;">{{ Auth::user()->name ?? '' }}</div>
-                                <div
-                                    style="position: absolute; right: 10px; top: 20px; text-align: center; line-height: 18px; font-size: 12px; color: #fff; font-weight: 700; text-transform: uppercase; width: 32%;">
+                                <div style="position: absolute; right: 10px; top: 20px; text-align: center; line-height: 18px; font-size: 12px; color: #fff; font-weight: 700; text-transform: uppercase; width: 32%;">
                                     <span style="font-size:22px; font-weight:600;">{{ now()->format('d') }}</span>
                                     <div style="text-align:center;">{{ now()->format('D, F Y') }}</div>
                                 </div>
@@ -59,8 +58,7 @@
                                                 <table width="100%" border="0" cellpadding="0" cellspacing="0">
                                                     <tr>
                                                         <td colspan="2" align="center" bgcolor="#f5e0ee">
-                                                            <img src="{{ asset('assets/images/icons8-open-envelope-80.png') }}"
-                                                                width="20" />
+                                                            <img src="{{ asset('assets/images/icons8-open-envelope-80.png') }}" width="20" />
                                                         </td>
                                                         <td width="75%">Send Email </td>
                                                     </tr>
@@ -88,12 +86,10 @@
                     </div>
                     <div class="col-xl-6">
                         <div class="card">
-                            <a href="{{ route('queries.index') }}"
-                                style="color:#000;">
+                            <a href="{{ route('queries.index') }}" style="color:#000;">
                                 <div class="card-body">
                                     <div class="cardsmheading">Today's Queries</div>
-                                    <div class="cardnumberbig">0 <i class="fa fa-external-link" aria-hidden="true"
-                                            style="background-color:#5eaafd33; color:#3892ca;"></i></div>
+                                    <div class="cardnumberbig">0 <i class="fa fa-external-link" aria-hidden="true" style="background-color:#5eaafd33; color:#3892ca;"></i></div>
                                 </div>
                             </a>
                         </div>
@@ -104,9 +100,7 @@
                                 style="color:#000;">
                                 <div class="card-body">
                                     <div class="cardsmheading">Total Queries</div>
-                                    <div class="cardnumberbig">
-                                        {{ $totalQueries ?? 0 }} <i class="fa fa-external-link" aria-hidden="true"
-                                            style="background-color:#a0a0a033; color:#6e6e6e;"></i></div>
+                                    <div class="cardnumberbig"> {{ $totalQueries ?? 0 }} <i class="fa fa-external-link" aria-hidden="true" style="background-color:#a0a0a033; color:#6e6e6e;"></i></div>
                                 </div>
                             </a>
                         </div>
@@ -118,8 +112,7 @@
                                 <div class="card-body">
                                     <div class="cardsmheading">Proposal Sent</div>
                                     <div class="cardnumberbig">
-                                        {{ $proposalSent ?? 0 }} <i class="fa fa-external-link" aria-hidden="true"
-                                            style="background-color:#cc00a917; color:#cc00a9;"></i>
+                                        {{ $proposalSent ?? 0 }} <i class="fa fa-external-link" aria-hidden="true" style="background-color:#cc00a917; color:#cc00a9;"></i>
                                     </div>
                                 </div>
                             </a>
@@ -127,13 +120,11 @@
                     </div>
                     <div class="col-xl-6">
                         <div class="card">
-                            <a href="{{ route('queries.index') }}?statusId=9"
-                                style="color:#000;">
+                           <a href="{{ route('queries.index') }}?statusId=9" style="color:#000;">
                                 <div class="card-body">
                                     <div class="cardsmheading">Total Pro. Conf</div>
                                     <div class="cardnumberbig">
-                                        {{ $totalProConf ?? 0 }} <i class="fa fa-external-link" aria-hidden="true"
-                                            style="background-color:#389aca33; color:#389aca;"></i>
+                                        {{ $totalProConf ?? 0 }} <i class="fa fa-external-link" aria-hidden="true"  style="background-color:#389aca33; color:#389aca;"></i>
                                     </div>
                                 </div>
                             </a>
@@ -158,8 +149,7 @@
                                 <div class="card-body">
                                     <div class="cardsmheading">Total Lost</div>
                                     <div class="cardnumberbig">
-                                        {{ $totalLost ?? 0 }} <i class="fa fa-external-link" aria-hidden="true"
-                                            style="background-color:#f9392f21; color:#f9392f;"></i>
+                                        {{ $totalLost ?? 0 }} <i class="fa fa-external-link" aria-hidden="true" style="background-color:#f9392f21; color:#f9392f;"></i>
                                     </div>
                                 </div>
                             </a>
@@ -168,15 +158,11 @@
                     <div class="col-xl-12">
                         <div class="card">
                             <div class="card-body" style="height:375px;">
-                                <p class="text-muted font-weight-medium mt-1 mb-2 dashheader">
-                                    This Year Queries
-                                </p>
-
+                               <p class="text-muted font-weight-medium mt-1 mb-2 dashheader"> This Year Queries </p>
                                 <div id="chartdiv" style="width:100%; height:310px;"></div>
                             </div>
                         </div>
                     </div>
-
                     <script>
                         function initializeYearQueriesChart() {
                             if (
@@ -191,7 +177,6 @@
                                 if (typeof am4themes_animated !== 'undefined') {
                                     am4core.useTheme(am4themes_animated);
                                 }
-
                                 var chart = am4core.create(
                                     'chartdiv',
                                     am4charts.XYChart3D
@@ -258,18 +243,27 @@
                                 <p class="text-muted font-weight-medium mt-1 mb-2 dashheader">Task / Followup's</p>
                                 <div style="height:281px; overflow:auto;">
                                     <div class="taskfollowuplist">
-                                        <div class="tasklist">
-                                            <div class="heading"><a href="display.html?ga=query&view=1&id=127473&c=3"
-                                                    target="_blank" style="color:#000000;">
-                                                    <i class="fa fa-phone-square" aria-hidden="true"></i>
-                                                    &nbsp;127473 - testing</a></div>
-                                            <div class="subline"><span
-                                                    style="margin-bottom:5px; font-size:12px; color:#FF0000;"><i
-                                                        class="fa fa-clock-o" aria-hidden="true"></i>
-                                                    24/09/2025-01:00 PM </span> - shobhnath upaer
-                                                <span class="badge badge-danger">Pending</span>
+                                        @forelse ($pendingFollowups as $task)
+                                            <div class="tasklist">
+                                                <div class="heading">
+                                                    <a href="{{ route('queries.show', ['id' => $task->queryId, 'tab' => 'followups']) }}"
+                                                        style="color:#000000;">
+                                                        <i class="fa fa-phone-square" aria-hidden="true"></i>
+                                                        &nbsp;{{ $task->queryId }} - {{ $task->details ?: $task->taskType ?: 'Follow-up' }}
+                                                    </a>
+                                                </div>
+                                                <div class="subline">
+                                                    <span style="margin-bottom:5px; font-size:12px; color:#FF0000;">
+                                                        <i class="fa fa-clock-o" aria-hidden="true"></i>
+                                                        {{ $task->reminderDate ? $task->reminderDate->format('d/m/Y-h:i A') : 'No reminder set' }}
+                                                    </span>
+                                                    - {{ $task->assignedUser?->name ?? 'Unassigned' }}
+                                                    <span class="badge badge-danger">Pending</span>
+                                                </div>
                                             </div>
-                                        </div>
+                                        @empty
+                                            <div class="text-center text-muted">No pending follow-ups.</div>
+                                        @endforelse
                                     </div>
                                 </div>
                             </div>
@@ -290,138 +284,43 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <tr style="font-size:12px;">
-                                                <td align="left" valign="top"><a
-                                                        href="display.html?ga=query&view=1&id=110106" target="_blank"
-                                                        style="color: #2b99e7 !important;">#110106</a><br />Nasim
-                                                    Akhtar </td>
-                                                <td align="left" valign="top" style="    font-size: 14px;">
-                                                    &#8377;
-                                                    115400</td>
-                                                <td align="left" valign="top"> <span
-                                                        class="badge badge-danger">Overdue</span> </td>
-                                            </tr>
-                                            <tr style="font-size:12px;">
-                                                <td align="left" valign="top"><a
-                                                        href="display.html?ga=query&view=1&id=125881" target="_blank"
-                                                        style="color: #2b99e7 !important;">#125881</a><br />Pranab
-                                                </td>
-                                                <td align="left" valign="top" style="    font-size: 14px;">
-                                                    &#8377;
-                                                    85000</td>
-                                                <td align="left" valign="top"> <span
-                                                        class="badge badge-danger">Overdue</span> </td>
-                                            </tr>
-                                            <tr style="font-size:12px;">
-                                                <td align="left" valign="top"><a
-                                                        href="display.html?ga=query&view=1&id=125881" target="_blank"
-                                                        style="color: #2b99e7 !important;">#125881</a><br />Pranab
-                                                </td>
-                                                <td align="left" valign="top" style="    font-size: 14px;">
-                                                    &#8377;
-                                                    93200</td>
-                                                <td align="left" valign="top"> <span
-                                                        class="badge badge-danger">Overdue</span> </td>
-                                            </tr>
-                                            <tr style="font-size:12px;">
-                                                <td align="left" valign="top"><a
-                                                        href="display.html?ga=query&view=1&id=126855" target="_blank"
-                                                        style="color: #2b99e7 !important;">#126855</a><br />Saswati
-                                                    datta </td>
-                                                <td align="left" valign="top" style="    font-size: 14px;">
-                                                    &#8377;
-                                                    40000</td>
-                                                <td align="left" valign="top"> <span
-                                                        class="badge badge-danger">Overdue</span> </td>
-                                            </tr>
-                                            <tr style="font-size:12px;">
-                                                <td align="left" valign="top"><a
-                                                        href="display.html?ga=query&view=1&id=126870" target="_blank"
-                                                        style="color: #2b99e7 !important;">#126870</a><br />Kohli
-                                                </td>
-                                                <td align="left" valign="top" style="    font-size: 14px;">
-                                                    &#8377;
-                                                    15000</td>
-                                                <td align="left" valign="top"> <span
-                                                        class="badge badge-danger">Overdue</span> </td>
-                                            </tr>
-                                            <tr style="font-size:12px;">
-                                                <td align="left" valign="top"><a
-                                                        href="display.html?ga=query&view=1&id=126794" target="_blank"
-                                                        style="color: #2b99e7 !important;">#126794</a><br />Juspreet
-                                                    Oberoi </td>
-                                                <td align="left" valign="top" style="    font-size: 14px;">
-                                                    &#8377;
-                                                    28600</td>
-                                                <td align="left" valign="top"> <span
-                                                        class="badge badge-danger">Overdue</span> </td>
-                                            </tr>
-                                            <tr style="font-size:12px;">
-                                                <td align="left" valign="top"><a
-                                                        href="display.html?ga=query&view=1&id=127257" target="_blank"
-                                                        style="color: #2b99e7 !important;">#127257</a><br />Nandu
-                                                    Sai </td>
-                                                <td align="left" valign="top" style="    font-size: 14px;">
-                                                    &#8377;
-                                                    30000</td>
-                                                <td align="left" valign="top"> <span
-                                                        class="badge badge-danger">Overdue</span> </td>
-                                            </tr>
-                                            <tr style="font-size:12px;">
-                                                <td align="left" valign="top"><a
-                                                        href="display.html?ga=query&view=1&id=123636" target="_blank"
-                                                        style="color: #2b99e7 !important;">#123636</a><br />JVN
-                                                    Venyas </td>
-                                                <td align="left" valign="top" style="    font-size: 14px;">
-                                                    &#8377;
-                                                    24750</td>
-                                                <td align="left" valign="top"> <span
-                                                        class="badge badge-danger">Overdue</span> </td>
-                                            </tr>
-                                            <tr style="font-size:12px;">
-                                                <td align="left" valign="top"><a
-                                                        href="display.html?ga=query&view=1&id=127257" target="_blank"
-                                                        style="color: #2b99e7 !important;">#127257</a><br />Nandu
-                                                    Sai </td>
-                                                <td align="left" valign="top" style="    font-size: 14px;">
-                                                    &#8377;
-                                                    13000</td>
-                                                <td align="left" valign="top"> <span
-                                                        class="badge badge-danger">Overdue</span> </td>
-                                            </tr>
-                                            <tr style="font-size:12px;">
-                                                <td align="left" valign="top"><a
-                                                        href="display.html?ga=query&view=1&id=126855" target="_blank"
-                                                        style="color: #2b99e7 !important;">#126855</a><br />Saswati
-                                                    datta </td>
-                                                <td align="left" valign="top" style="    font-size: 14px;">
-                                                    &#8377;
-                                                    30000</td>
-                                                <td align="left" valign="top"> <span
-                                                        class="badge badge-danger">Overdue</span> </td>
-                                            </tr>
-                                            <tr style="font-size:12px;">
-                                                <td align="left" valign="top"><a
-                                                        href="display.html?ga=query&view=1&id=126855" target="_blank"
-                                                        style="color: #2b99e7 !important;">#126855</a><br />Saswati
-                                                    datta </td>
-                                                <td align="left" valign="top" style="    font-size: 14px;">
-                                                    &#8377;
-                                                    30000</td>
-                                                <td align="left" valign="top"> <span
-                                                        class="badge badge-danger">Overdue</span> </td>
-                                            </tr>
-                                            <tr style="font-size:12px;">
-                                                <td align="left" valign="top"><a
-                                                        href="display.html?ga=query&view=1&id=123636" target="_blank"
-                                                        style="color: #2b99e7 !important;">#123636</a><br />JVN
-                                                    Venyas </td>
-                                                <td align="left" valign="top" style="    font-size: 14px;">
-                                                    &#8377;
-                                                    24750</td>
-                                                <td align="left" valign="top"> <span
-                                                        class="badge badge-danger">Overdue</span> </td>
-                                            </tr>
+                                            @forelse ($paymentCollection as $schedule)
+                                                @php
+                                                    $dueDate = $schedule->due_on;
+                                                    $isOverdue = $dueDate->lt(today());
+                                                    $isDueToday = $dueDate->isToday();
+                                                    $currency = $schedule->invoice->currency;
+                                                    $currencySymbol = [
+                                                        'INR' => '₹',
+                                                        'USD' => '$',
+                                                        'EUR' => '€',
+                                                        'GBP' => '£',
+                                                    ][$currency] ?? $currency;
+                                                @endphp
+                                                <tr style="font-size:12px;">
+                                                    <td align="left" valign="top">
+                                                        <a href="{{ route('queries.show', $schedule->query_id) }}"
+                                                            style="color: #2b99e7 !important;">#{{ $schedule->query_id }}</a>
+                                                        <br />{{ $schedule->creator ? trim($schedule->creator->name . ' ' . $schedule->creator->last_name) : 'N/A' }}<br />{{ $dueDate->format('d/m/Y') }}
+                                                    </td>
+                                                    <td align="left" valign="top" style="font-size:14px;">
+                                                        {{ $currencySymbol }} {{ number_format($schedule->amount_minor / 100, 2) }}
+                                                    </td>
+                                                    <td align="left" valign="top">
+                                                        @if ($isOverdue)
+                                                            <span class="badge badge-danger">Overdue</span>
+                                                        @elseif ($isDueToday)
+                                                            <span class="badge badge-warning">Due Today</span>
+                                                        @else
+                                                            <span class="badge badge-secondary">Scheduled</span>
+                                                        @endif
+                                                    </td>
+                                                </tr>
+                                            @empty
+                                                <tr>
+                                                    <td colspan="3" class="text-center text-muted">No pending payments.</td>
+                                                </tr>
+                                            @endforelse
                                         </tbody>
                                     </table>
                                 </div>
@@ -510,9 +409,9 @@
                                     </div>
                                 </div>
                                 <div style=" margin-top:10px;">
-                                    <a href="display.html?ga=travelreport"><button type="button"
-                                            class="btn btn-primary btn-lg" style=" width:100%;">View All
-                                            Tours</button></a>
+                                    <a href="display.html?ga=travelreport">
+                                       <button type="button" class="btn btn-primary btn-lg" style=" width:100%;">View All Tours</button>
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -561,8 +460,7 @@
                     <div class="card-body">
                         <p class="text-muted font-weight-medium mt-1 mb-2 dashheader">SALES REPS</p>
                         <div style="height:320px; overflow:auto;">
-                            <table width="100%" border="0" cellpadding="0" cellspacing="0"
-                                style=" font-size:12px;">
+                            <table width="100%" border="0" cellpadding="0" cellspacing="0" style=" font-size:12px;">
                                 <tr>
                                     <td align="left" style="padding:5px; border-bottom:1px solid #ddd;">
                                         <strong>Name</strong>
@@ -571,145 +469,29 @@
                                         style="padding:5px;  border-bottom:1px solid #ddd;">
                                         <strong>Assigned</strong>
                                     </td>
-                                    <td align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;"><strong>Confirmed
-                                        </strong></td>
+                                    <td align="center" bgcolor="#E8FFF1" style="padding:5px;  border-bottom:1px solid #ddd;"><strong>Confirmed </strong></td>
                                 </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        1. Anjali A</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">1802</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">17</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        2. Sunil S</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">1587</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">24</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        3. Akash Shrestha</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">1132</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">7</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        4. Khushi Gupta</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">875</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">2</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        5. Suchita Massey</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">801</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">7</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        6. Sachin Kumar</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">694</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">29</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        7. Anjana Thakur</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">666</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">11</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        8. Shivani Sharma</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">567</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">7</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        9. Swapnil Sinha</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">488</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">21</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        10. Yashika Sharma</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">399</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">3</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        11. Gokul K</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">330</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">9</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        12. Kavita Shahi</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">327</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">1</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        13. Adarsh Ojha</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">258</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">0</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        14. Ayush Pandey</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">217</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">2</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        15. Prashant Sharma</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">216</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">2</td>
-                                </tr>
+                                @forelse ($topSalesReps as $salesRep)
+                                    <tr>
+                                        <td width="72%" align="left" style="padding:5px; border-bottom:1px solid #ddd;">
+                                            {{ $loop->iteration }}. {{ $salesRep->name }}
+                                        </td>
+                                        <td width="28%" align="center" bgcolor="#F3F3F3"
+                                            style="padding:5px; border-bottom:1px solid #ddd;">
+                                            {{ number_format((int) $salesRep->assigned_queries) }}
+                                        </td>
+                                        <td width="28%" align="center" bgcolor="#E8FFF1"
+                                            style="padding:5px; border-bottom:1px solid #ddd;">
+                                            {{ number_format((int) $salesRep->confirmed_queries) }}
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="3" class="text-center text-muted" style="padding:10px;">
+                                            No assigned queries found.
+                                        </td>
+                                    </tr>
+                                @endforelse
                             </table>
                         </div>
                     </div>
@@ -733,141 +515,27 @@
                                         style="padding:5px;  border-bottom:1px solid #ddd;"><strong>Confirmed
                                         </strong></td>
                                 </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        1. Agent</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">7633</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">95</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        2. Facebook</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">3834</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">6</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        3. Advertisment</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">270</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">19</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        4. Website</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">110</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">0</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        5. Referral</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">97</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">31</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        6. Instagram</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">31</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">0</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        7. WhatsApp</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">6</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">0</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        8. Others</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">4</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">0</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        9. Google</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">4</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">0</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        10. Walk-In</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">3</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">1</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        11. Travel Triangle</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">2</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">0</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        12. Chat</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">2</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">0</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        13. PPC</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">1</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">0</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        14. Online</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">1</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">0</td>
-                                </tr>
-                                <tr>
-                                    <td width="72%" align="left"
-                                        style="padding:5px; border-bottom:1px solid #ddd;">
-                                        15. Hello Travel</td>
-                                    <td width="28%" align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">1</td>
-                                    <td width="28%" align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;">0</td>
-                                </tr>
+                                @forelse ($topLeadSources as $leadSource)
+                                    <tr>
+                                        <td width="72%" align="left" style="padding:5px; border-bottom:1px solid #ddd;">
+                                            {{ $loop->iteration }}. {{ $leadSource->source_name }}
+                                        </td>
+                                        <td width="28%" align="center" bgcolor="#F3F3F3"
+                                            style="padding:5px; border-bottom:1px solid #ddd;">
+                                            {{ number_format((int) $leadSource->total_queries) }}
+                                        </td>
+                                        <td width="28%" align="center" bgcolor="#E8FFF1"
+                                            style="padding:5px; border-bottom:1px solid #ddd;">
+                                            {{ number_format((int) $leadSource->confirmed_queries) }}
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="3" class="text-center text-muted" style="padding:10px;">
+                                            No lead source data available.
+                                        </td>
+                                    </tr>
+                                @endforelse
                             </table>
                         </div>
                     </div>
@@ -887,6 +555,32 @@
                                 <option value="month">This Month</option>
                             </select>
                         </div>
+                        @php
+                            $formatFinanceTotals = static function ($totals) {
+                                $symbols = [
+                                    'INR' => '₹',
+                                    'USD' => '$',
+                                    'EUR' => '€',
+                                    'GBP' => '£',
+                                    'AED' => 'AED ',
+                                    'NZD' => 'NZD ',
+                                    'CAD' => 'CA$ ',
+                                    'AUD' => 'A$ ',
+                                ];
+
+                                if (empty($totals)) {
+                                    $totals = ['INR' => 0];
+                                }
+
+                                return collect($totals)
+                                    ->map(function ($amountMinor, $currency) use ($symbols) {
+                                        $symbol = $symbols[$currency] ?? ($currency . ' ');
+
+                                        return $symbol . number_format($amountMinor / 100, 2);
+                                    })
+                                    ->implode(' / ');
+                            };
+                        @endphp
                         <div id="dayReport">
                             <div id="reportContent">
                                 <div
@@ -895,7 +589,8 @@
                                         <tr>
                                             <td><strong>Today Sales</strong></td>
                                             <td width="40%" align="right" style="font-weight:800;">
-                                                &#8377; 0 </td>
+                                                {{ $formatFinanceTotals($todaySales) }}
+                                            </td>
                                         </tr>
                                     </table>
                                 </div>
@@ -905,7 +600,8 @@
                                         <tr>
                                             <td><strong>Today Collections</strong></td>
                                             <td width="40%" align="right" style="font-weight:800;">
-                                                &#8377; 0 </td>
+                                                {{ $formatFinanceTotals($todayCollections) }}
+                                            </td>
                                         </tr>
                                     </table>
                                 </div>
@@ -920,7 +616,7 @@
                                     <tr>
                                         <td><strong>This Month Sales</strong></td>
                                         <td width="40%" align="right" style="font-weight:800;">
-                                            INR10,500
+                                            {{ $formatFinanceTotals($monthSales) }}
                                         </td>
                                     </tr>
                                 </table>
@@ -932,7 +628,8 @@
                                     <tr>
                                         <td><strong>This&nbsp;Month&nbsp;Expense</strong></td>
                                         <td width="40%" align="right" style="font-weight:800;">
-                                            0 </td>
+                                            {{ $formatFinanceTotals($monthExpenses) }}
+                                        </td>
                                     </tr>
                                 </table>
                             </div>
@@ -943,7 +640,7 @@
                                     <tr>
                                         <td><strong>This&nbsp;Month&nbsp;Collections</strong></td>
                                         <td width="40%" align="right" style="font-weight:800;">
-                                            INR12,000,000
+                                            {{ $formatFinanceTotals($monthCollections) }}
                                         </td>
                                     </tr>
                                 </table>
@@ -955,7 +652,7 @@
                                 <tr>
                                     <td><strong>Total&nbsp;Pending&nbsp;Collection</strong></td>
                                     <td width="40%" align="right" style="font-weight:800;">
-                                        INR-11,987,850
+                                        {{ $formatFinanceTotals($pendingCollections) }}
                                     </td>
                                 </tr>
                             </table>
@@ -966,7 +663,7 @@
                                 <tr>
                                     <td><strong>Total&nbsp;Supplier&nbsp;Pending </strong></td>
                                     <td width="40%" align="right" style="font-weight:800;">
-                                        INR31,367,814
+                                        {{ $formatFinanceTotals($supplierPending) }}
                                     </td>
                                 </tr>
                             </table>
@@ -978,18 +675,18 @@
                                     <div
                                         style="padding: 15px 0px; text-align: center; border: 1px solid #ddd; border-radius: 5px; margin-top: 8px; background-color: #f9f9f9;">
                                         <div style="font-size:20px; font-weight:700;">
-                                            INR10,500
+                                            {{ $formatFinanceTotals($yearSales) }}
                                         </div>
-                                        <div style="font-size:12px; font-weight:600;">2026 Sales</div>
+                                        <div style="font-size:12px; font-weight:600;">{{ $reportYear }} Sales</div>
                                     </div>
                                 </td>
                                 <td width="50%" style="padding-left:3px;">
                                     <div
                                         style="padding: 15px 0px; text-align: center; border: 1px solid #ddd; border-radius: 5px; margin-top: 8px; background-color: #f9f9f9;">
                                         <div style="font-size:20px; font-weight:700;">
-                                            INR12,000,000
+                                            {{ $formatFinanceTotals($yearCollections) }}
                                         </div>
-                                        <div style="font-size:12px; font-weight:600;">2026 Collections</div>
+                                        <div style="font-size:12px; font-weight:600;">{{ $reportYear }} Collections</div>
                                     </div>
                                 </td>
                             </tr>
@@ -997,6 +694,23 @@
                     </div>
                 </div>
             </div>
+            <script>
+                (function () {
+                    var reportType = document.getElementById('reportType');
+                    var dayReport = document.getElementById('dayReport');
+                    var monthReport = document.getElementById('monthReport');
+
+                    if (!reportType || !dayReport || !monthReport) {
+                        return;
+                    }
+
+                    reportType.addEventListener('change', function () {
+                        var showMonth = reportType.value === 'month';
+                        dayReport.style.display = showMonth ? 'none' : '';
+                        monthReport.style.display = showMonth ? '' : 'none';
+                    });
+                })();
+            </script>
         </div>
         <!-- end container-fluid -->
     </div>

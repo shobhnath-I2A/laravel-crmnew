@@ -289,10 +289,10 @@
                                         02/08/2025</div>
                                 </td>
                                 <td width="1%" valign="middle">
-                                        <a target="actoinfrm"onclick="$('.savingbutton109019').attr('disabled','true');$('.savingbutton109019').text('Inserting...');"href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=109019">
-                                            <button type="button" class="btn btn-info btn-lg waves-effect waves-light savingbutton109019" id="savingbutton" style="font-size: 14px; padding: 5px 10px;"><i class="fa fa-plus" aria-hidden="true"></i> Select </button>
-                                        </a>
-                                    </td>
+                                    <a target="actoinfrm"onclick="$('.savingbutton109019').attr('disabled','true');$('.savingbutton109019').text('Inserting...');"href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=109019">
+                                        <button type="button" class="btn btn-info btn-lg waves-effect waves-light savingbutton109019" id="savingbutton" style="font-size: 14px; padding: 5px 10px;"><i class="fa fa-plus" aria-hidden="true"></i> Select </button>
+                                    </a>
+                                </td>
                             </tr>
                             <tr>
                                 <td width="1%" valign="middle">
@@ -312,229 +312,100 @@
                             </tr>
                             <tr>
                                 <td width="1%" valign="middle">
-                                    <a
-                                        href="display.html?ga=itineraries&amp;view=1&amp;id=108930"
-                                        target="_blank"><img
-                                            src=""
-                                            style="width:64px; height:46px;  "></a>
+                                    <a href="display.html?ga=itineraries&amp;view=1&amp;id=108930" target="_blank"><img src="" style="width:64px; height:46px;  "></a>
                                 </td>
-                                <td valign="middle"><a target="_blank"
-                                        href="display.html?ga=itineraries&amp;view=1&amp;id=108930"
-                                        style="color: #000; font-weight: 600;">Mr.
-                                        Jitendra Talwar trail to Singapore
-                                        for 5N/6D <div
-                                            style="color:#999999; font-size:11px; margin-top:2px;">
-                                            ID: 108930 - Singapore </div>
-                                        </a></td>
+                                <td valign="middle">
+                                   <a target="_blank" href="display.html?ga=itineraries&amp;view=1&amp;id=108930" style="color: #000; font-weight: 600;">Mr. Jitendra Talwar trail to Singapore for 5N/6D <div style="color:#999999; font-size:11px; margin-top:2px;"> ID: 108930 - Singapore </div> </a>
+                                </td>
                                 <td valign="middle">₹ 266,960 </td>
                                 <td valign="middle">
-                                    <div
-                                        style="margin-bottom:0px; font-weight:600;">
-                                        Akash</div>
-                                    <div
-                                        style=" font-weight:600; font-size:11px; color:#999999;">
-                                        30/07/2025</div>
+                                   <div style=" font-weight:600; font-size:11px; color:#999999;"> 30/07/2025</div>
                                 </td>
-                                <td width="1%" valign="middle"><a
-                                        target="actoinfrm"
-                                        onclick="$('.savingbutton108930').attr('disabled','true');$('.savingbutton108930').text('Inserting...');"
-                                        href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=108930">
-                                        <button type="button"
-                                            class="btn btn-info btn-lg waves-effect waves-light savingbutton108930"
-                                            id="savingbutton"
-                                            style="font-size: 14px; padding: 5px 10px;"><i
-                                                class="fa fa-plus"
-                                                aria-hidden="true"></i>
-                                            Select </button></a></td>
+                                <td width="1%" valign="middle">
+                                   <a target="actoinfrm" onclick="$('.savingbutton108930').attr('disabled','true');$('.savingbutton108930').text('Inserting...');" href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=108930"> <button type="button" class="btn btn-info btn-lg waves-effect waves-light savingbutton108930" id="savingbutton" style="font-size: 14px; padding: 5px 10px;"><i class="fa fa-plus" aria-hidden="true"></i> Select </button></a>
+                                </td>
                             </tr>
                             <tr>
-                                <td width="1%" valign="middle"><a
-                                        href="display.html?ga=itineraries&amp;view=1&amp;id=108929"
-                                        target="_blank"><img
-                                            src=""
-                                            style="width:64px; height:46px;  "></a>
+                                <td width="1%" valign="middle">
+                                    <a href="display.html?ga=itineraries&amp;view=1&amp;id=108929" target="_blank"><img src="" style="width:64px; height:46px;  "></a>
                                 </td>
-                                <td valign="middle"><a target="_blank"
-                                        href="display.html?ga=itineraries&amp;view=1&amp;id=108929"
-                                        style="color: #000; font-weight: 600;">Mr.
-                                        RAMESH PERIWAL trail to Singapore
-                                        for 6N / 7D <div
-                                            style="color:#999999; font-size:11px; margin-top:2px;">
-                                            ID: 108929 - Singapore </div>
-                                        </a></td>
+                                <td valign="middle">
+                                    <a target="_blank" href="display.html?ga=itineraries&amp;view=1&amp;id=108929" style="color: #000; font-weight: 600;">Mr. RAMESH PERIWAL trail to Singapore for 6N / 7D <div style="color:#999999; font-size:11px; margin-top:2px;"> ID: 108929 - Singapore </div> </a>
+                                </td>
                                 <td valign="middle">₹ 435,525 </td>
                                 <td valign="middle">
-                                    <div
-                                        style="margin-bottom:0px; font-weight:600;">
-                                        Akash</div>
-                                    <div
-                                        style=" font-weight:600; font-size:11px; color:#999999;">
-                                        30/07/2025</div>
+                                  <div style="margin-bottom:0px; font-weight:600;"> Akash</div>
+                                    <div style=" font-weight:600; font-size:11px; color:#999999;"> 30/07/2025</div>
                                 </td>
-                                <td width="1%" valign="middle"><a
-                                        target="actoinfrm"
-                                        onclick="$('.savingbutton108929').attr('disabled','true');$('.savingbutton108929').text('Inserting...');"
-                                        href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=108929">
-                                        <button type="button"
-                                            class="btn btn-info btn-lg waves-effect waves-light savingbutton108929"
-                                            id="savingbutton"
-                                            style="font-size: 14px; padding: 5px 10px;"><i
-                                                class="fa fa-plus"
-                                                aria-hidden="true"></i>
-                                            Select </button></a></td>
-                            </tr>
-
-                            <tr>
-                                <td width="1%" valign="middle"><a
-                                        href="display.html?ga=itineraries&amp;view=1&amp;id=108928"
-                                        target="_blank"><img
-                                            src=""
-                                            style="width:64px; height:46px;  "></a>
+                                <td width="1%" valign="middle">
+                                    <a target="actoinfrm" onclick="$('.savingbutton108929').attr('disabled','true');$('.savingbutton108929').text('Inserting...');" href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=108929"> <button type="button" class="btn btn-info btn-lg waves-effect waves-light savingbutton108929" id="savingbutton" style="font-size: 14px; padding: 5px 10px;"><i class="fa fa-plus" aria-hidden="true"></i> Select </button></a>
                                 </td>
-                                <td valign="middle"><a target="_blank"
-                                        href="display.html?ga=itineraries&amp;view=1&amp;id=108928"
-                                        style="color: #000; font-weight: 600;">Mr.
-                                        Sivaramaiah 's Trip to
-                                        Singapore,Malaysia For 6N/7D <div
-                                            style="color:#999999; font-size:11px; margin-top:2px;">
-                                            ID: 108928 - Singapore </div>
-                                        </a></td>
-                                <td valign="middle">₹ 316,140 </td>
-                                <td valign="middle">
-                                    <div
-                                        style="margin-bottom:0px; font-weight:600;">
-                                        Akash</div>
-                                    <div
-                                        style=" font-weight:600; font-size:11px; color:#999999;">
-                                        30/07/2025</div>
-                                </td>
-                                <td width="1%" valign="middle"><a
-                                        target="actoinfrm"
-                                        onclick="$('.savingbutton108928').attr('disabled','true');$('.savingbutton108928').text('Inserting...');"
-                                        href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=108928">
-                                        <button type="button"
-                                            class="btn btn-info btn-lg waves-effect waves-light savingbutton108928"
-                                            id="savingbutton"
-                                            style="font-size: 14px; padding: 5px 10px;"><i
-                                                class="fa fa-plus"
-                                                aria-hidden="true"></i>
-                                            Select </button></a></td>
-                            </tr>
-
-
-
-                            <tr>
-                                <td width="1%" valign="middle"><a
-                                        href="display.html?ga=itineraries&amp;view=1&amp;id=108912"
-                                        target="_blank"><img
-                                            src=""
-                                            style="width:64px; height:46px;  "></a>
-                                </td>
-                                <td valign="middle"><a target="_blank"
-                                        href="display.html?ga=itineraries&amp;view=1&amp;id=108912"
-                                        style="color: #000; font-weight: 600;">Mr.
-                                        Sivaramaiah 's Trip to
-                                        Singapore,Malaysia For 6N/7D <div
-                                            style="color:#999999; font-size:11px; margin-top:2px;">
-                                            ID: 108912 - Singapore </div>
-                                        </a></td>
-                                <td valign="middle">₹ 316,140 </td>
-                                <td valign="middle">
-                                    <div
-                                        style="margin-bottom:0px; font-weight:600;">
-                                        Sunil</div>
-                                    <div
-                                        style=" font-weight:600; font-size:11px; color:#999999;">
-                                        30/07/2025</div>
-                                </td>
-                                <td width="1%" valign="middle"><a
-                                        target="actoinfrm"
-                                        onclick="$('.savingbutton108912').attr('disabled','true');$('.savingbutton108912').text('Inserting...');"
-                                        href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=108912">
-                                        <button type="button"
-                                            class="btn btn-info btn-lg waves-effect waves-light savingbutton108912"
-                                            id="savingbutton"
-                                            style="font-size: 14px; padding: 5px 10px;"><i
-                                                class="fa fa-plus"
-                                                aria-hidden="true"></i>
-                                            Select </button></a></td>
-                            </tr>
-
-
-
-                            <tr>
-                                <td width="1%" valign="middle"><a
-                                        href="display.html?ga=itineraries&amp;view=1&amp;id=108911"
-                                        target="_blank"><img
-                                            src=""
-                                            style="width:64px; height:46px;  "></a>
-                                </td>
-                                <td valign="middle"><a target="_blank"
-                                        href="display.html?ga=itineraries&amp;view=1&amp;id=108911"
-                                        style="color: #000; font-weight: 600;">Mr.
-                                        NAZAR 's Trip to Singapore,Malaysia
-                                        For 6N/7D <div
-                                            style="color:#999999; font-size:11px; margin-top:2px;">
-                                            ID: 108911 - Singapore </div>
-                                        </a></td>
-                                <td valign="middle">₹ 133,400 </td>
-                                <td valign="middle">
-                                    <div
-                                        style="margin-bottom:0px; font-weight:600;">
-                                        Sunil</div>
-                                    <div
-                                        style=" font-weight:600; font-size:11px; color:#999999;">
-                                        30/07/2025</div>
-                                </td>
-                                <td width="1%" valign="middle"><a
-                                        target="actoinfrm"
-                                        onclick="$('.savingbutton108911').attr('disabled','true');$('.savingbutton108911').text('Inserting...');"
-                                        href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=108911">
-                                        <button type="button"
-                                            class="btn btn-info btn-lg waves-effect waves-light savingbutton108911"
-                                            id="savingbutton"
-                                            style="font-size: 14px; padding: 5px 10px;"><i
-                                                class="fa fa-plus"
-                                                aria-hidden="true"></i>
-                                            Select </button></a></td>
                             </tr>
 
                             <tr>
                                 <td width="1%" valign="middle">
-                                    <a
-                                        href="display.html?ga=itineraries&amp;view=1&amp;id=108908"
-                                        target="_blank"><img
-                                            src=""
-                                            style="width:64px; height:46px;  "></a>
+                                   <a href="display.html?ga=itineraries&amp;view=1&amp;id=108928" target="_blank"><img src="" style="width:64px; height:46px;  ">
+                                </a>
                                 </td>
-                                <td valign="middle"><a target="_blank"
-                                        href="display.html?ga=itineraries&amp;view=1&amp;id=108908"
-                                        style="color: #000; font-weight: 600;">Mr.
-                                        Sivaramaiah Trail's To Singapore for
-                                        4N / 5D <div
-                                            style="color:#999999; font-size:11px; margin-top:2px;">
-                                            ID: 108908 - Singapore </div>
-                                        </a></td>
+                                <td valign="middle">
+                                    <a target="_blank" href="display.html?ga=itineraries&amp;view=1&amp;id=108928" style="color: #000; font-weight: 600;">Mr. Sivaramaiah 's Trip to Singapore,Malaysia For 6N/7D <div style="color:#999999; font-size:11px; margin-top:2px;"> ID: 108928 - Singapore </div> </a>
+                                </td>
+                                <td valign="middle">₹ 316,140 </td>
+                                <td valign="middle">
+                                   <div style="margin-bottom:0px; font-weight:600;"> Akash</div>
+                                   <div style=" font-weight:600; font-size:11px; color:#999999;"> 30/07/2025</div>
+                                </td>
+                                <td width="1%" valign="middle">
+                                    <a target="actoinfrm" onclick="$('.savingbutton108928').attr('disabled','true');$('.savingbutton108928').text('Inserting...');" href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=108928"> <button type="button" class="btn btn-info btn-lg waves-effect waves-light savingbutton108928" id="savingbutton" style="font-size: 14px; padding: 5px 10px;"><i class="fa fa-plus" aria-hidden="true"></i> Select </button></a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="1%" valign="middle">
+                                  <a href="display.html?ga=itineraries&amp;view=1&amp;id=108912" target="_blank"><img src="" style="width:64px; height:46px;  "></a>
+                                </td>
+                                <td valign="middle">
+                                   <a target="_blank" href="display.html?ga=itineraries&amp;view=1&amp;id=108912" style="color: #000; font-weight: 600;">Mr. Sivaramaiah 's Trip to Singapore,Malaysia For 6N/7D <div style="color:#999999; font-size:11px; margin-top:2px;"> ID: 108912 - Singapore </div> </a>
+                                </td>
+                                <td valign="middle">₹ 316,140 </td>
+                                <td valign="middle">
+                                   <div style="margin-bottom:0px; font-weight:600;"> Sunil</div>
+                                    <div style=" font-weight:600; font-size:11px; color:#999999;"> 30/07/2025</div>
+                                </td>
+                                <td width="1%" valign="middle">
+                                    <a target="actoinfrm" onclick="$('.savingbutton108912').attr('disabled','true');$('.savingbutton108912').text('Inserting...');" href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=108912"> <button type="button" class="btn btn-info btn-lg waves-effect waves-light savingbutton108912" id="savingbutton" style="font-size: 14px; padding: 5px 10px;"><i class="fa fa-plus" aria-hidden="true"></i> Select </button></a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="1%" valign="middle">
+                                    <a href="display.html?ga=itineraries&amp;view=1&amp;id=108911" target="_blank"><img src="" style="width:64px; height:46px;  "></a>
+                                </td>
+                                <td valign="middle">
+                                    <a target="_blank" href="display.html?ga=itineraries&amp;view=1&amp;id=108911" style="color: #000; font-weight: 600;">Mr. NAZAR 's Trip to Singapore,Malaysia For 6N/7D <div style="color:#999999; font-size:11px; margin-top:2px;"> ID: 108911 - Singapore </div> </a>
+                                </td>
+                                <td valign="middle">₹ 133,400 </td>
+                                <td valign="middle">
+                                  <div style="margin-bottom:0px; font-weight:600;"> Sunil</div>
+                                   <div style=" font-weight:600; font-size:11px; color:#999999;"> 30/07/2025</div>
+                                </td>
+                                <td width="1%" valign="middle">
+                                    <a target="actoinfrm" onclick="$('.savingbutton108911').attr('disabled','true');$('.savingbutton108911').text('Inserting...');" href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=108911"> <button type="button" class="btn btn-info btn-lg waves-effect waves-light savingbutton108911" id="savingbutton" style="font-size: 14px; padding: 5px 10px;"><i class="fa fa-plus" aria-hidden="true"></i> Select </button></a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="1%" valign="middle">
+                                    <a href="display.html?ga=itineraries&amp;view=1&amp;id=108908" target="_blank"><img src="" style="width:64px; height:46px;  "></a>
+                                </td>
+                                <td valign="middle">
+                                   <a target="_blank" href="display.html?ga=itineraries&amp;view=1&amp;id=108908" style="color: #000; font-weight: 600;">Mr. Sivaramaiah Trail's To Singapore for 4N / 5D <div style="color:#999999; font-size:11px; margin-top:2px;"> ID: 108908 - Singapore </div> </a>
+                                </td>
                                 <td valign="middle">₹ 242,880 </td>
                                 <td valign="middle">
-                                    <div
-                                        style="margin-bottom:0px; font-weight:600;">
-                                        Sunil</div>
-                                    <div
-                                        style=" font-weight:600; font-size:11px; color:#999999;">
-                                        30/07/2025</div>
+                                   <div style="margin-bottom:0px; font-weight:600;"> Sunil</div>
+                                   <div style=" font-weight:600; font-size:11px; color:#999999;"> 30/07/2025</div>
                                 </td>
-                                <td width="1%" valign="middle"><a
-                                        target="actoinfrm"
-                                        onclick="$('.savingbutton108908').attr('disabled','true');$('.savingbutton108908').text('Inserting...');"
-                                        href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=108908">
-                                        <button type="button"
-                                            class="btn btn-info btn-lg waves-effect waves-light savingbutton108908"
-                                            id="savingbutton"
-                                            style="font-size: 14px; padding: 5px 10px;"><i
-                                                class="fa fa-plus"
-                                                aria-hidden="true"></i>
-                                            Select </button></a></td>
+                                <td width="1%" valign="middle">
+                                  <a target="actoinfrm" onclick="$('.savingbutton108908').attr('disabled','true');$('.savingbutton108908').text('Inserting...');" href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=108908"> <button type="button" class="btn btn-info btn-lg waves-effect waves-light savingbutton108908" id="savingbutton" style="font-size: 14px; padding: 5px 10px;"><i class="fa fa-plus" aria-hidden="true"></i> Select </button></a>
+                                </td>
                             </tr>
                         </tbody>
                     </table>

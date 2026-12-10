@@ -64,9 +64,13 @@ class Query extends Model
         return $this->belongsTo(QueryStatus::class, 'statusId')->orderBy('sort_order', 'asc');
     }
     public function guests()
-{
-    return $this->hasMany(QueryGuest::class);
-}
+    {
+        return $this->hasMany(QueryGuest::class);
+    }
+    public function assignedUser()
+    {
+        return $this->belongsTo(User::class, 'assignTo');
+    }
 
     public function notes() { return $this->hasMany(QueryNote::class)->latest('id'); }
     public function history() { return $this->hasMany(QueryLog::class)->latest('id'); }
