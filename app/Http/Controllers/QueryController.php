@@ -484,6 +484,7 @@ class QueryController extends Controller
                 ->get();
 
             $suppliers = collect();
+            $supplierDayItems = collect();
             $postSaleItems = collect();
             $billingPrice = null;
             $billingCurrency = 'INR';
@@ -492,9 +493,26 @@ class QueryController extends Controller
             $paymentGatewayScheduleIds = [];
 
             if ($tab === 'suppliers-communication') {
+                $query->loadMissing('destinationCity');
                 $suppliers = Supplier::with('destination')
                     ->where('status', 1)
                     ->latest()
+                    ->get();
+                $supplierDayItems = PackageDayItem::with([
+                    'destination',
+                    'hotelDetail.hotel',
+                    'flightDetail',
+                    'activity',
+                    'transportationMaster',
+                ])
+                    ->whereHas('package.itinerary', function ($q) use ($query) {
+                        $q->where('queryId', $query->id);
+                    })
+                    ->where('status', 1)
+                    ->whereNotNull('type')
+                    ->whereNotIn('type', ['daydetail', 'null', ''])
+                    ->orderBy('day')
+                    ->orderBy('day_order')
                     ->get();
             }
 
@@ -580,6 +598,7 @@ class QueryController extends Controller
                 'query',
                 'tab',
                 'suppliers',
+                'supplierDayItems',
                 'postSaleItems',
                 'status',
                 'statuses',

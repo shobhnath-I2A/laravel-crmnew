@@ -172,27 +172,27 @@
                             <ul class="submenu" style="left:46px;top: -80px;">
                                 <div>
                                     <li>
-                                        <a href="display.html?ga=maketing-dashboard">
+                                        <a href="{{ route('marketing-dashboard') }}">
                                             <i class="fa fa-dot-circle-o" aria-hidden="true"></i> Maketing Dashboard
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="display.html?ga=clients-group">
+                                        <a href="{{ route('client-group')}}">
                                             <i class="fa fa-dot-circle-o" aria-hidden="true"></i> Clients Group
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="display.html?ga=mailing-templates">
+                                        <a href="{{ route('mail-template')}}">
                                             <i class="fa fa-dot-circle-o"aria-hidden="true"></i> Email Templates
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="display.html?ga=campaigns">
+                                        <a href="{{ route('campaigns')}}">
                                             <i class="fa fa-dot-circle-o" aria-hidden="true"></i> Campaigns
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="display.html?ga=landingpages">
+                                        <a href="{{ route('landing-page.index') }}">
                                             <i class="fa fa-dot-circle-o" aria-hidden="true"></i> Landing Pages
                                         </a>
                                     </li>

@@ -73,4 +73,13 @@ class Itinerary extends Model
     {
         return $this->getRelationValue('destinations');
     }
+    public function landingPages()
+    {
+        return $this->belongsToMany(
+            LandingPage::class,
+            'landing_page_packages',
+            'itinerary_id',
+            'landing_page_id'
+        )->withTimestamps();
+    }
 }

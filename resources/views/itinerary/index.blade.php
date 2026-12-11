@@ -77,7 +77,7 @@
                                                         </button>
                                                         <div class="dropdown-menu" style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(1808px, 87px, 0px);" x-placement="bottom-start">
                                                             <div class="leg">ACTIONS</div>
-                                                            <a class="dropdown-item" style="cursor:pointer;" onclick="openSidebar('Edit Query','{{ route('itineraries.edit',$iti->id) }}')" >Edit Itinerary</a>
+                                                            <a class="dropdown-item" style="cursor:pointer;" onclick="openSidebar('Edit Itinerary','{{ route('itineraries.edit',$iti->id) }}')" >Edit Itinerary</a>
                                                             <a href="#" onclick="duplicatePackage('109134');" class="dropdown-item">Duplicate</a>
                                                         </div>
                                                     </div>

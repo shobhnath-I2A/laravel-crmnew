@@ -1,4 +1,11 @@
 <div class="wrapper" style="margin-top: 0px; padding:15px;">
+    @php
+        $startDate = $itinerary->start_date?->format('Y-m-d') ?? '';
+        $endDate = $itinerary->end_date?->format('Y-m-d') ?? '';
+        $websiteValidity = $itinerary->website_validity
+            ? \Illuminate\Support\Carbon::parse($itinerary->website_validity)->format('Y-m-d')
+            : '';
+    @endphp
     <form action="{{ isset($itinerary) ? route('itineraries.update', $itinerary->id) : route('queries.store') }}"
         method="POST" id="itineraryForm" class="custom-validation ajax-form">
         @csrf
@@ -21,14 +28,14 @@
                         </div>
                         <div class="col-md-6">
                             <label>Start Date <span class="redmtext">*</span></label>
-                            <input type="date" name="start_date" id="startDate" value="{{ old('start_date', $itinerary->start_date ?? '') }}" class="form-control reqfield" required>
+                            <input type="date" name="start_date" id="startDate" value="{{ old('start_date', $startDate) }}" class="form-control reqfield" required>
                             @error('start_date')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="col-md-6">
                             <label>End Date <span class="redmtext">*</span></label>
-                            <input type="date" name="end_date" id="endDate" value="{{ old('end_date', $itinerary->end_date ?? '') }}" class="form-control reqfield"  required>
+                            <input type="date" name="end_date" id="endDate" value="{{ old('end_date', $endDate) }}" class="form-control reqfield" required>
                             @error('end_date')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
@@ -111,7 +118,7 @@
                         </div>
                         <div class="col-md-6">
                             <label>Validity <span class="redmtext">*</span></label>
-                            <input type="date" name="website_validity" id="websiteValidity" value="{{ old('website_validity', $itinerary->website_validity) }}" class="form-control reqfield" required>
+                            <input type="date" name="website_validity" id="websiteValidity" value="{{ old('website_validity', $websiteValidity) }}" class="form-control reqfield" required>
                             @error('website_validity')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror

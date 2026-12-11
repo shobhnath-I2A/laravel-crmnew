@@ -45,7 +45,7 @@
                     <h1>{{ $itinerary->name }}</h1>
                     <div>
                         {{ $startDate->format('d M Y') }} – {{ $endDate->format('d M Y') }}
-                        @if ($itinerary->queryData?->name)
+                        @if (!($landingPagePreview ?? false) && $itinerary->queryData?->name)
                             <span>&nbsp;|&nbsp; {{ $itinerary->queryData->name }}</span>
                         @endif
                     </div>

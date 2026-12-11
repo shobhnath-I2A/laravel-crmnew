@@ -3,10 +3,13 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
 use App\Models\EmailLog;
 use App\Models\Query;
+use App\Models\Supplier;
 use App\Services\MailService;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\ValidationException;
 
 class QueryMailController extends Controller
 {
@@ -99,6 +102,100 @@ class QueryMailController extends Controller
             return back()->with('error', $e->getMessage());
         }
     }
+
+    public function sendSupplierCommunication(Request $request, int $queryId): RedirectResponse
+    {
+        $validated = $request->validate([
+            'supplier_ids' => ['required', 'array', 'min:1'],
+            'supplier_ids.*' => ['required', 'integer', 'distinct', 'exists:suppliers,id'],
+            'ccmail' => ['nullable', 'string', 'max:2048'],
+            'subject' => ['required', 'string', 'max:255'],
+            'EmailDetails' => ['required', 'string', 'max:200000'],
+        ]);
+
+        $query = Query::findOrFail($queryId);
+        $supplierIds = array_map('intval', $validated['supplier_ids']);
+        $suppliers = Supplier::query()
+            ->where('status', 1)
+            ->whereIn('id', $supplierIds)
+            ->get();
+
+        if ($suppliers->count() !== count($supplierIds)) {
+            throw ValidationException::withMessages([
+                'supplier_ids' => 'Select active suppliers only.',
+            ]);
+        }
+
+        if ($suppliers->contains(fn (Supplier $supplier) => ! filter_var($supplier->email, FILTER_VALIDATE_EMAIL))) {
+            throw ValidationException::withMessages([
+                'supplier_ids' => 'Every selected supplier must have a valid email address.',
+            ]);
+        }
+
+        $ccEmails = collect(explode(',', $validated['ccmail'] ?? ''))
+            ->map(fn (string $email) => trim($email))
+            ->filter()
+            ->values();
+
+        if ($ccEmails->contains(fn (string $email) => ! filter_var($email, FILTER_VALIDATE_EMAIL))) {
+            throw ValidationException::withMessages([
+                'ccmail' => 'Enter valid CC email addresses separated by commas.',
+            ]);
+        }
+
+        $cc = $ccEmails->isNotEmpty() ? $ccEmails->implode(',') : null;
+        $sentCount = 0;
+        $failedCount = 0;
+
+        foreach ($suppliers as $supplier) {
+            $emailLog = EmailLog::create([
+                'query_id' => $query->id,
+                'from_email' => config('mail.from.address'),
+                'to_email' => $supplier->email,
+                'cc' => $cc,
+                'subject' => $validated['subject'],
+                'message' => $validated['EmailDetails'],
+                'status' => 'pending',
+                'created_by' => auth()->id(),
+            ]);
+
+            if (! MailService::sendMail(
+                $supplier->email,
+                $validated['subject'],
+                $validated['EmailDetails'],
+                $cc
+            )) {
+                $emailLog->update([
+                    'status' => 'failed',
+                    'error_message' => 'MailService returned false.',
+                ]);
+                $failedCount++;
+                continue;
+            }
+
+            $emailLog->update([
+                'from_email' => config('mail.from.address'),
+                'status' => 'sent',
+            ]);
+            $sentCount++;
+        }
+
+        $redirect = redirect()->route('queries.show', [
+            'id' => $query->id,
+            'tab' => 'suppliers-communication',
+        ]);
+
+        if ($sentCount > 0) {
+            $redirect->with('success', "Supplier email sent to {$sentCount} supplier(s).");
+        }
+
+        if ($failedCount > 0) {
+            $redirect->with('error', "Email sending failed for {$failedCount} supplier(s).");
+        }
+
+        return $redirect;
+    }
+
     // public function store(Request $request)
     // {
     //     // dd($request->all());

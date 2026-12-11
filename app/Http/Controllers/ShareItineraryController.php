@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AppSetting;
 use App\Models\Itinerary;
+use App\Models\LandingPage;
 use App\Models\PackageComment;
 use App\Models\PackageDayItem;
 use App\Services\ItineraryPricingService;
@@ -81,6 +82,30 @@ class ShareItineraryController extends Controller
             ->firstOrFail();
 
         $showPrice = hash_equals((string) $itinerary->public_share_price_token, $token);
+        return $this->renderPublicItinerary($itinerary, $showPrice);
+    }
+
+    public function publicLandingPagePreview(string $slug, int $itineraryId)
+    {
+        $landingPage = LandingPage::query()
+            ->where('slug', $slug)
+            ->where('status', true)
+            ->firstOrFail();
+
+        $itinerary = $landingPage->packages()
+            ->with(['destinations', 'packageTheme', 'packages', 'addedBy'])
+            ->findOrFail($itineraryId);
+        $itinerary->setRelation('queryData', null);
+
+        return $this->renderPublicItinerary($itinerary, true, true);
+    }
+
+    private function renderPublicItinerary(
+        Itinerary $itinerary,
+        bool $showPrice,
+        bool $landingPagePreview = false
+    ) {
+        $itinerary->loadMissing(['queryData', 'destinations', 'packageTheme', 'packages', 'addedBy']);
         $package = $itinerary->packages->sortByDesc('id')->first();
         $packageIds = $itinerary->packages->pluck('id');
         $pricingItems = PackageDayItem::with(['hotels', 'hotelDetail', 'price'])
@@ -125,12 +150,16 @@ class ShareItineraryController extends Controller
         $organisationSettings = AppSetting::where('country_code', $countryCode)
             ->where('group_name', 'organisation')
             ->pluck('value', 'key_name');
-        $packageComments = $package
+        $packageComments = $package && !$landingPagePreview
             ? PackageComment::where('packageid', $package->id)->latest()->get()
             : collect();
         $isPublic = true;
 
-        return view('itinerary.final-itinerary', compact(
+        $view = $landingPagePreview
+            ? 'marketing.public-package-preview'
+            : 'itinerary.final-itinerary';
+
+        return view($view, compact(
             'itinerary',
             'package',
             'dayItems',
@@ -140,7 +169,8 @@ class ShareItineraryController extends Controller
             'selectedPriceOption',
             'packageTotal',
             'showPrice',
-            'isPublic'
+            'isPublic',
+            'landingPagePreview'
         ));
     }
 

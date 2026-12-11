@@ -299,8 +299,7 @@
                                                 @endphp
                                                 <tr style="font-size:12px;">
                                                     <td align="left" valign="top">
-                                                        <a href="{{ route('queries.show', $schedule->query_id) }}"
-                                                            style="color: #2b99e7 !important;">#{{ $schedule->query_id }}</a>
+                                                        <a href="{{ route('queries.show', $schedule->query_id) }}?tab=billing" style="color: #2b99e7 !important;">#{{ $schedule->query_id }}</a>
                                                         <br />{{ $schedule->creator ? trim($schedule->creator->name . ' ' . $schedule->creator->last_name) : 'N/A' }}<br />{{ $dueDate->format('d/m/Y') }}
                                                     </td>
                                                     <td align="left" valign="top" style="font-size:14px;">

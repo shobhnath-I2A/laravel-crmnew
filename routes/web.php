@@ -45,6 +45,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BillController;
 use App\Http\Controllers\NoteBookMasterController;
 use App\Http\Controllers\FlyerProjectController;
+use App\Http\Controllers\CampaignController;
+use App\Http\Controllers\ClientGroupController;
+use App\Http\Controllers\MarketingDashboardController;
+use App\Http\Controllers\EmailTemplateController;
+use App\Http\Controllers\LandingPageController;
 
 Route::get('/shared-itinerary/{token}', [ShareItineraryController::class, 'publicShow'])
     ->middleware('throttle:60,1')
@@ -97,6 +102,14 @@ Route::middleware(['auth', 'verified', 'restrict.ip'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->middleware('auth')
         ->name('dashboard');
+    Route::get('/marketing-dashboard', [MarketingDashboardController::class, 'index'])
+        ->name('marketing-dashboard');
+    Route::get('campaigns', [CampaignController::class,'index'])->name('campaigns');
+    Route::get('/client-group', [ClientGroupController::class, 'index'])->name('client-group');
+    Route::get('/mail-template', [EmailTemplateController::class, 'index'])->name('mail-template');
+    Route::resource('landing-page', LandingPageController::class)
+        ->only(['index', 'create', 'store', 'edit', 'update']);
+
 
     Route::get('/flyer-designer', [FlyerProjectController::class, 'designerIndex'])
         ->name('flyer-designer.index');
@@ -157,6 +170,10 @@ Route::middleware(['auth', 'verified', 'restrict.ip'])->group(function () {
         ->name('queries.assign-user');
     Route::post('/queries/bulk-assign-user', [QueryController::class, 'bulkAssignUser'])
         ->name('queries.bulk-assign-user');
+    Route::post('/queries/{queryId}/supplier-communication', [QueryMailController::class, 'sendSupplierCommunication'])
+        ->middleware('module.permission:Supplier,add')
+        ->middleware('throttle:10,1')
+        ->name('queries.supplier-communication.send');
     Route::post('/query/add-note', [QueryController::class, 'addNote'])
         ->name('query.addNote');
 
@@ -261,7 +278,6 @@ Route::middleware(['auth', 'verified', 'restrict.ip'])->group(function () {
         ->name('weather-setting.refresh');
 
     Route::resource('currency-exchange', CurrencyExchangeMasterController::class);
-
     // Route::get('itinerary-pdf/{id}', [ItineraryPdf::class, 'create']) ->name('itinerary-pdf.create');
     // Route::get('itinerary-pdf/{id}', [ItineraryPdf::class, 'show']) ->name('itinerary-pdf.show');
 
@@ -348,6 +364,14 @@ Route::middleware(['auth', 'verified', 'restrict.ip'])->group(function () {
         return 'sent';
     });
 });
+
+Route::get('/landing-page/{slug}', [LandingPageController::class, 'showPublic'])
+    ->name('landing-page.public');
+Route::get('/landing-page/{slug}/packages/{itineraryId}/preview', [ShareItineraryController::class, 'publicLandingPagePreview'])
+    ->name('landing-page.package-preview');
+Route::post('/landing-page/{slug}/enquiries', [LandingPageController::class, 'storePublicEnquiry'])
+    ->middleware('throttle:10,1')
+    ->name('landing-page.enquiries.store');
 
 Route::get('/test-mail', function () { MailService::sendMail( 'shobhnath.s@i2a.co', 'Test Mail', '<h2>SMTP working</h2>' ); return 'sent'; });
 

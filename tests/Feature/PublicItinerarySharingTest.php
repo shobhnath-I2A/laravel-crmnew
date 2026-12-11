@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Itinerary;
+use App\Models\LandingPage;
 use App\Models\User;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
@@ -160,5 +161,63 @@ class PublicItinerarySharingTest extends TestCase
 
         $this->getJson($withPriceUrl)->assertNotFound();
         $this->getJson($withoutPriceUrl)->assertNotFound();
+    }
+
+    public function test_landing_page_preview_uses_the_final_itinerary_ui_without_customer_name(): void
+    {
+        Schema::create('landing_pages', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('slug')->unique();
+            $table->boolean('status')->default(true);
+            $table->timestamps();
+            $table->softDeletes();
+        });
+        Schema::create('landing_page_packages', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('landing_page_id');
+            $table->foreignId('itinerary_id');
+            $table->timestamps();
+        });
+        DB::table('queries')->insert([
+            'id' => 1,
+            'name' => 'Private customer name',
+            'infant' => 0,
+        ]);
+
+        $landingPage = LandingPage::create([
+            'name' => 'Preview Page',
+            'slug' => 'preview-page',
+            'status' => true,
+        ]);
+        $itinerary = Itinerary::create([
+            'queryId' => 1,
+            'name' => 'Dubai Tour Package',
+            'start_date' => '2026-12-20',
+            'end_date' => '2026-12-23',
+            'website_cost' => 123.45,
+        ]);
+        $landingPage->packages()->attach($itinerary->id);
+
+        $this->get(route('landing-page.package-preview', [
+            'slug' => $landingPage->slug,
+            'itineraryId' => $itinerary->id,
+        ]))
+            ->assertOk()
+            ->assertSee('Dubai Tour Package')
+            ->assertSee('123.45')
+            ->assertDontSee('Private customer name');
+
+        $unselectedItinerary = Itinerary::create([
+            'name' => 'Unselected Tour',
+            'start_date' => '2026-12-20',
+            'end_date' => '2026-12-23',
+        ]);
+        $this->get(route('landing-page.package-preview', [
+            'slug' => $landingPage->slug,
+            'itineraryId' => $unselectedItinerary->id,
+        ]))->assertNotFound();
+
+        $this->assertFalse($itinerary->fresh()->public_share_enabled);
     }
 }
