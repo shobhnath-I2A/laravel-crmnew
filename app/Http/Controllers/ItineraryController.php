@@ -608,10 +608,9 @@ class ItineraryController extends Controller
             'accepted_hotel_option' => $confirmedOption,
         ]);
 
-            /* Update query status */
-            // Query::where('id', $queryId)->update([
-            //     'statusId' => 5,
-            // ]);
+            Query::where('id', $queryId)->update([
+                'statusId' => 5,
+            ]);
 
             DB::commit();
 

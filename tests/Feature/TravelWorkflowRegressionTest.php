@@ -24,6 +24,7 @@ class TravelWorkflowRegressionTest extends TestCase
             $t->integer('show_query_status')->default(0); $t->timestamp('last_seen_at')->nullable();
             $t->timestamp('email_verified_at')->nullable(); $t->rememberToken(); $t->timestamps();
         });
+        (require database_path('migrations/2026_12_11_111800_create_attendance_sessions_table.php'))->up();
         Schema::create('branch_masters', function (Blueprint $t) { $t->id(); });
         Schema::create('role_masters', function (Blueprint $t) { $t->id(); $t->unsignedBigInteger('branch_id')->nullable(); });
         Schema::create('destinations', function (Blueprint $t) {

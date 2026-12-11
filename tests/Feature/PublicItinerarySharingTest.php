@@ -34,6 +34,7 @@ class PublicItinerarySharingTest extends TestCase
             $table->timestamp('last_seen_at')->nullable();
             $table->timestamps();
         });
+        (require database_path('migrations/2026_12_11_111800_create_attendance_sessions_table.php'))->up();
         Schema::create('user_permissions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id');
