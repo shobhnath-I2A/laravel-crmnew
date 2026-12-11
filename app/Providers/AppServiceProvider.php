@@ -7,6 +7,7 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\View;
 use App\Models\Destination;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
 use Illuminate\Support\Facades\Event;
 
@@ -46,6 +47,15 @@ class AppServiceProvider extends ServiceProvider
         */
 
         Event::listen(
+            Login::class,
+            function (Login $event) {
+                if ($event->guard === 'web' && request()->hasSession()) {
+                    request()->session()->put('_attendance_login_at', now()->toIso8601String());
+                }
+            }
+        );
+
+        Event::listen(
             Logout::class,
             function (Logout $event) {
                 if ($event->user) {
@@ -53,6 +63,7 @@ class AppServiceProvider extends ServiceProvider
                         'last_seen_at' => null,
                     ]);
                 }
+
             }
         );
 
