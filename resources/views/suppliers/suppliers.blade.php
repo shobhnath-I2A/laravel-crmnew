@@ -183,10 +183,8 @@
                                                         <tr>
                                                             <td colspan="2" align="left" valign="top" style="padding-right:10px;">
                                                                 <input type="checkbox" name="supplier_ids[]"
-                                                                    value="{{ $supplier->id }}"
-                                                                    {{ in_array($supplier->id, old('supplier_ids', [])) ? 'checked' : '' }}
-                                                                    {{ $hasValidEmail ? '' : 'disabled' }}
-                                                                    aria-label="Select {{ $supplier->company_name ?: $supplier->email }}">
+                                                                    value="{{ $supplier->id }}" {{ in_array($supplier->id, old('supplier_ids', [])) ? 'checked' : '' }}
+                                                                    {{ $hasValidEmail ? '' : 'disabled' }} aria-label="Select {{ $supplier->company_name ?: $supplier->email }}">
                                                             </td>
                                                             <td width="99%" align="left" valign="top">
                                                                 <div style="margin-bottom:2px; font-weight:800;">

@@ -408,7 +408,7 @@
                                     </div>
                                 </div>
                                 <div style=" margin-top:10px;">
-                                    <a href="display.html?ga=travelreport">
+                                    <a href="{{ route('tour-report') }}">
                                        <button type="button" class="btn btn-primary btn-lg" style=" width:100%;">View All Tours</button>
                                     </a>
                                 </div>
