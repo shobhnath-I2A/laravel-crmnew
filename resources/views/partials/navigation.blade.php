@@ -1,11 +1,7 @@
 <div id="tograypanelmenu">
     <div class="logonavitop">
-        <a href="/" class="topmainlogomain">
-            <img src="{{asset('assets/images/profilepic/16942404066793789211693635606.jpg')}}">
-        </a>
-        <a class="topmainlogomainmobile" onclick="$('#navigation').toggle();">
-            <i class="fa fa-bars"aria-hidden="true"></i>
-        </a>
+        <a href="/" class="topmainlogomain"><img src="{{asset('assets/images/profilepic/16942404066793789211693635606.jpg')}}"> </a>
+        <a class="topmainlogomainmobile" onclick="$('#navigation').toggle();"> <i class="fa fa-bars"aria-hidden="true"></i> </a>
     </div>
     <div id="searchblk"></div>
     <div class="headersearchbarouter">
@@ -43,12 +39,10 @@
                 ? document.getElementById('topsearchkeyword').value.trim()
                 : '';
             var resultBox = document.getElementById('topsearchresult');
-
             if (!topsearchkeyword || !resultBox) {
                 if (resultBox) resultBox.style.display = 'none';
                 return;
             }
-
             resultBox.style.display = 'block';
             resultBox.innerHTML = '<div style="padding:10px; font-size:12px; color:#666;">Searching...</div>';
         }
@@ -83,7 +77,8 @@
                                 <td width="80%" align="left" valign="middle">
                                     <div style="font-size:16px; font-weight:600;">{{ Auth::user()->name ?? 'User' }} </div>
                                     <div style="margin-bottom:0px; font-size:12px; font-weight:400; color:#adadad;">
-                                        Email: <strong> {{ Auth::user()->email??'' }}</strong></div>
+                                        Email: <strong> {{ Auth::user()->email??'' }}</strong>
+                                    </div>
                                     <div style="margin-bottom:0px; font-size:12px; font-weight:400; color:#adadad;">
                                         <strong> {{ Auth::user()->last_login_at
                                         ? \Carbon\Carbon::parse(Auth::user()->last_login_at)->format('d/m/Y - h:i A')
@@ -200,10 +195,7 @@
         <audio id="leadNotificationSound" preload="auto">
             <source src="{{ asset('assets/sounds/notification.mp3') }}" type="audio/mpeg">
         </audio>
-
         <div id="notificationContainer" class="notification-container"></div>
-
-
         <a href="display.html?ga=company-expense" title=""style="position:relative; padding-top: 5px; padding-right:0px;" data-toggle="tooltip" data-placement="bottom" data-original-title="Company Expense">
             <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="19px" height="19px" viewBox="0 0 14 14" version="1.1">
                 <g id="icon-sales-activity" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">

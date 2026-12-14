@@ -59,13 +59,13 @@
                                                             <a class="dropdown-item neweditpan"
                                                                 href="{{ route('landing-page.public', $landingPage->slug) }}"
                                                                 target="_blank" rel="noopener">
-                                                                <i class="fa fa-eye" aria-hidden="true"></i> View
+                                                                <i class="fa fa-eye" aria-hidden="true"></i>
                                                             </a>
                                                         </td>
                                                         <td>
                                                             <a class="dropdown-item neweditpan"
                                                                 href="{{ route('landing-page.edit', $landingPage) }}">
-                                                                <i class="fa fa-pencil" aria-hidden="true"></i> Edit
+                                                                <i class="fa fa-pencil" aria-hidden="true"></i>
                                                             </a>
                                                         </td>
                                                     </tr>

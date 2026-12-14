@@ -1,11 +1,8 @@
 {{-- ONLINE USERS FOOTER BUTTON --}}
 <div class="online-users-footer-btn">
     <a href="javascript:void(0)" onclick="openOnlineUsersPopup()" title="Online Users">
-        <i class="fa fa-user"></i>
-        <span>ONLINE USERS</span>
-        <span id="footerOnlineUserCount" class="footer-online-count">
-            0
-        </span>
+        <i class="fa fa-user"></i> <span>ONLINE USERS</span>
+        <span id="footerOnlineUserCount" class="footer-online-count"> 0 </span>
     </a>
 </div>
 
@@ -13,25 +10,17 @@
 <div id="onlineUsersPopup" class="online-users-popup">
     {{-- Header --}}
     <div class="online-users-header">
-        <span class="online-users-title">
-            Online Users
-        </span>
-        <button type="button" class="online-users-close" onclick="closeOnlineUsersPopup()">
-            &times;
-        </button>
+        <span class="online-users-title"> Online Users </span>
+        <button type="button" class="online-users-close" onclick="closeOnlineUsersPopup()">  &times; </button>
     </div>
     {{-- Table Header --}}
     <div class="online-users-table-head">
         <div>User</div>
-        <div class="text-center">
-            Status
-        </div>
+        <div class="text-center"> Status </div>
     </div>
     {{-- Dynamic Users --}}
     <div id="onlineUsersList" class="online-users-list">
-        <div class="online-users-loading">
-            Loading users...
-        </div>
+        <div class="online-users-loading"> Loading users... </div>
     </div>
 </div>
 

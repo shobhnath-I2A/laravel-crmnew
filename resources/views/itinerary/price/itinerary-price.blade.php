@@ -234,7 +234,6 @@
                                                         style=" border-top:1px solid #ededed;border-bottom:1px solid #ededed; font-size:15px; ">
                                                         <td colspan="8" align="left" bgcolor="#F5F5F5">
 
-                                                            <!-- vvvv  -->
                                                             <table width="100%" border="0" cellpadding="15" cellspacing="0" class="bordertable" style="margin:10px 0px; font-size:12px;">
                                                                 <tbody>
                                                                     <tr style="background-color:#212529 !important; color:#FFFFFF;">

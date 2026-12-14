@@ -147,38 +147,37 @@
             </td>
 
            <td style="font-weight:700;">
+                @if($item->type == 'accommodation')
+                    @if($item->source_type == 1)
+                        {{ $item->hotels->first()?->name ?? '-' }}
+                    @else
+                        {{ $item->name ?? '-' }}
+                    @endif
 
-    @if($item->type == 'accommodation')
-        @if($item->source_type == 1)
-            {{ $item->hotels->first()?->name ?? '-' }}
-        @else
-            {{ $item->name ?? '-' }}
-        @endif
+                @elseif($item->type == 'activity')
+                    {{ $item->day_subject ?? $item->name ?? '-' }}
 
-    @elseif($item->type == 'activity')
-        {{ $item->day_subject ?? $item->name ?? '-' }}
+                @elseif($item->type == 'flight')
+                    {{ $item->flight_no ?? $item->name ?? '-' }}
 
-    @elseif($item->type == 'flight')
-        {{ $item->flight_no ?? $item->name ?? '-' }}
+                @else
+                    {{ $item->name ?? $item->day_subject ?? '-' }}
+                @endif
 
-    @else
-        {{ $item->name ?? $item->day_subject ?? '-' }}
-    @endif
+                <div style="color:#989898;font-size:11px;padding-top:4px;font-weight:800;text-transform:uppercase;">
+                    @if(!empty($item->check_in_date))
+                        {{ \Carbon\Carbon::parse($item->check_in_date)->format('d-m-Y') }}
+                    @endif
 
-    <div style="color:#989898;font-size:11px;padding-top:4px;font-weight:800;text-transform:uppercase;">
-        @if(!empty($item->check_in_date))
-            {{ \Carbon\Carbon::parse($item->check_in_date)->format('d-m-Y') }}
-        @endif
+                    @if($item->show_time == 1)
+                        -
+                        {{ !empty($item->check_in_time) ? \Carbon\Carbon::parse($item->check_in_time)->format('g:i A') : '' }}
+                        to
+                        {{ !empty($item->check_out_time) ? \Carbon\Carbon::parse($item->check_out_time)->format('g:i A') : '' }}
+                    @endif
+                </div>
 
-        @if($item->show_time == 1)
-            -
-            {{ !empty($item->check_in_time) ? \Carbon\Carbon::parse($item->check_in_time)->format('g:i A') : '' }}
-            to
-            {{ !empty($item->check_out_time) ? \Carbon\Carbon::parse($item->check_out_time)->format('g:i A') : '' }}
-        @endif
-    </div>
-
-</td>
+            </td>
 
             <td align="center">   @if($item->type == 'accommodation') <span class="hoteloption1">Option  {{ $item->hotels->first()?->pivot?->hotel_options ?? '-' }} </span>@else - @endif </td>
 
