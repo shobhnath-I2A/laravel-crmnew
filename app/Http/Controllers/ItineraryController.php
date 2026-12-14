@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Itinerary;
+use App\Models\Media;
 use Illuminate\Support\Facades\Validator;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
@@ -18,6 +19,8 @@ use App\Services\PackageService;
 use Illuminate\Validation\ValidationException;
 use App\Models\Hotel;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use App\Services\MediaService;
 
 use Exception;
 
@@ -150,6 +153,13 @@ class ItineraryController extends Controller
                 ->keyBy('day');
 
             $tab = $request->query('tab', 'proposals');
+            $images = $itinerary->media()
+                ->where('collection', 'itinerary_images')
+                ->orderByDesc('updated_at')
+                ->orderByDesc('id')
+                ->get()
+                ->sortByDesc(fn (Media $image) => (bool) data_get($image->custom_properties, 'is_cover'))
+                ->values();
 
             $startDate = Carbon::parse($itinerary->start_date);
             $endDate   = Carbon::parse($itinerary->end_date);
@@ -160,7 +170,8 @@ class ItineraryController extends Controller
                 'endDate',
                 'tab',
                 'package',
-                'dayItems'
+                'dayItems',
+                'images'
             ));
         } catch (\Exception $e) {
             Log::error('Error fetching itinerary: ' . $e->getMessage());
@@ -169,6 +180,131 @@ class ItineraryController extends Controller
                 ->with('error', 'Itinerary not found.');
         }
     }
+
+    public function uploadImages(Request $request, Itinerary $itinerary, MediaService $mediaService)
+    {
+        $validated = $request->validate([
+            'images' => ['required', 'array', 'min:1', 'max:10'],
+            'images.*' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
+            'day_item_id' => ['nullable', 'integer'],
+        ]);
+
+        $dayItem = null;
+        if (!empty($validated['day_item_id'])) {
+            $dayItem = PackageDayItem::query()
+                ->whereKey($validated['day_item_id'])
+                ->whereIn('package_id', Package::query()
+                    ->select('id')
+                    ->where('itinerary_id', $itinerary->id))
+                ->firstOrFail();
+        }
+
+        $storedPaths = [];
+        $uploadedImages = [];
+
+        try {
+            DB::transaction(function () use ($validated, $itinerary, $dayItem, $mediaService, &$storedPaths, &$uploadedImages) {
+                foreach ($validated['images'] as $index => $file) {
+                    $path = $mediaService->upload($file, 'itineraries/' . $itinerary->id, 'public');
+                    $storedPaths[] = $path;
+
+                    $image = $itinerary->media()->create([
+                        'collection' => 'itinerary_images',
+                        'disk' => 'public',
+                        'path' => $path,
+                        'original_name' => $file->getClientOriginalName(),
+                        'file_name' => basename($path),
+                        'mime_type' => $file->getMimeType(),
+                        'size' => $file->getSize(),
+                        'uploaded_by' => auth()->id(),
+                    ]);
+
+                    if ($index === 0 && !$dayItem) {
+                        $this->markCoverImage($itinerary, $image);
+                    }
+
+                    $uploadedImages[] = [
+                        'id' => $image->id,
+                        'name' => $image->original_name,
+                        'url' => '/storage/' . ltrim($image->path, '/'),
+                    ];
+                }
+            });
+        } catch (\Throwable $exception) {
+            foreach ($storedPaths as $path) {
+                Storage::disk('public')->delete($path);
+            }
+
+            throw $exception;
+        }
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => count($uploadedImages) . ' image(s) uploaded successfully.',
+                'images' => $uploadedImages,
+            ], 201);
+        }
+
+        return redirect()
+            ->route('itineraries.show', $itinerary->id)
+            ->with('success', count($uploadedImages) . ' image(s) uploaded successfully.');
+    }
+
+    public function selectCoverImage(Itinerary $itinerary, string $mediaId)
+    {
+        $image = $itinerary->media()
+            ->where('collection', 'itinerary_images')
+            ->findOrFail($mediaId);
+
+        $this->markCoverImage($itinerary, $image);
+
+        return response()->json(['message' => 'Cover image selected.']);
+    }
+
+    public function selectDayItemImage(Request $request, Itinerary $itinerary, int $packageDayItemId)
+    {
+        $validated = $request->validate([
+            'media_id' => ['required', 'integer'],
+        ]);
+
+        $dayItem = PackageDayItem::query()
+            ->whereKey($packageDayItemId)
+            ->whereIn('package_id', Package::query()
+                ->select('id')
+                ->where('itinerary_id', $itinerary->id))
+            ->firstOrFail();
+
+        $image = $itinerary->media()
+            ->where('collection', 'itinerary_images')
+            ->findOrFail($validated['media_id']);
+
+        $dayItem->image = $image->path;
+        $dayItem->save();
+
+        return response()->json([
+            'message' => 'Day item image selected.',
+            'url' => '/storage/' . ltrim($image->path, '/'),
+        ]);
+    }
+
+    private function markCoverImage(Itinerary $itinerary, Media $coverImage): void
+    {
+        $itinerary->media()
+            ->where('collection', 'itinerary_images')
+            ->get()
+            ->each(function (Media $image) use ($coverImage) {
+                $properties = $image->custom_properties ?? [];
+                if ($image->is($coverImage)) {
+                    $properties['is_cover'] = true;
+                } else {
+                    unset($properties['is_cover']);
+                }
+
+                $image->custom_properties = $properties ?: null;
+                $image->save();
+            });
+    }
+
     /**
      * Show the form for editing the specified resource.
      */

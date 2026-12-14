@@ -17,6 +17,7 @@ class PackageDayItem extends Model
         'source_type',
         'name',
         'description',
+        'image',
         'show_time',
         'start_date',
         'start_time',

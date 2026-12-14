@@ -151,6 +151,18 @@ Route::middleware(['auth', 'verified', 'restrict.ip'])->group(function () {
     Route::get('/itineraries/{id}', [ItineraryController::class, 'show'])
         ->name('itineraries.show');
 
+    Route::post('/itineraries/{itinerary}/images', [ItineraryController::class, 'uploadImages'])
+        ->middleware('module.permission:Itinerary,edit')
+        ->name('itineraries.images.store');
+
+    Route::post('/itineraries/{itinerary}/images/{mediaId}/cover', [ItineraryController::class, 'selectCoverImage'])
+        ->middleware('module.permission:Itinerary,edit')
+        ->name('itineraries.images.cover');
+
+    Route::post('/itineraries/{itinerary}/day-items/{packageDayItemId}/image', [ItineraryController::class, 'selectDayItemImage'])
+        ->middleware('module.permission:Itinerary,edit')
+        ->name('itineraries.day-items.image');
+
     Route::get('/itineraries-price/{id}', [ItineraryPriceController::class, 'index'])
         ->name('itineraries-price.index');
 

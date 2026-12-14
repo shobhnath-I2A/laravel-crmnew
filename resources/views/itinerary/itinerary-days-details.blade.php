@@ -16,10 +16,7 @@
                         <tbody>
                             <tr>
                                 <td colspan="2" align="left" valign="top">
-                                    <div class="eventimgclass" onclick="loadpop('Media library',this,'600px')" data-toggle="modal" data-target=".bs-example-modal-center" popaction="action=medialibrary&amp;afunctin=changeeventimage2268713&amp;pid=108998&amp;destinations=langkawi" style="cursor:pointer;">
-                                        <img id="eventimage2268713" src="https://s3.us-east-2.amazonaws.com/package.images/package_image/lalunaresort17053927151766409173.png">
-                                        <i class="fa fa-pencil fa-pencil-blk" aria-hidden="true"  onclick="loadpop('Media library',this,'600px')" data-toggle="modal" data-target=".bs-example-modal-center" popaction="action=medialibrary&amp;afunctin=changeeventimage2268713&amp;pid=108998&amp;destinations=langkawi"></i>
-                                    </div>
+                                    @include('itinerary.partials.day-item-image', ['item' => $item])
                                 </td>
                                 <td width="99%" align="left" valign="top" style="padding-left:10px;">
                                     <div class="eventheading">
@@ -46,12 +43,7 @@
                         <tbody>
                             <tr>
                                 <td colspan="2" align="left" valign="top">
-                                    <div class="eventimgclass" onclick="loadpop('Media library',this,'600px')" data-toggle="modal" data-target=".bs-example-modal-center"
-                                        popaction="action=medialibrary&amp;afunctin=changeeventimage2268711&amp;pid=108998&amp;destinations=kuala-lumpur"
-                                        style="cursor:pointer;">
-                                        <img id="eventimage2268711" src="https://s3.us-east-2.amazonaws.com/package.images/package_image/87bd9f5f-8def-4878-9abc-2ceb9fb34e1e17068758971766409152.jpg">
-                                        <i class="fa fa-pencil fa-pencil-blk" aria-hidden="true" onclick="loadpop('Media library',this,'600px')" data-toggle="modal" data-target=".bs-example-modal-center" popaction="action=medialibrary&amp;afunctin=changeeventimage2268711&amp;pid=108998&amp;destinations=kuala-lumpur"></i>
-                                    </div>
+                                    @include('itinerary.partials.day-item-image', ['item' => $item])
                                 </td>
                                 <td width="99%" align="left" valign="top" style="padding-left:10px;">
                                     <div class="eventheading">
@@ -156,17 +148,7 @@
                         <tbody>
                             <tr>
                                 <td colspan="2" align="left" valign="top">
-                                    <div class="eventimgclass" onclick="loadpop('Media library',this,'600px')"
-                                        data-toggle="modal" data-target=".bs-example-modal-center"
-                                        popaction="action=medialibrary&amp;afunctin=changeeventimage2268726&amp;pid=108998&amp;destinations=kuala-lumpur"
-                                        style="cursor:pointer;">
-                                        <img id="eventimage2268726" src="https://s3.us-east-2.amazonaws.com/package.images/package_image/airasia17013280611766408876.jfif">
-
-                                        <i class="fa fa-pencil fa-pencil-blk" aria-hidden="true"
-                                            onclick="loadpop('Media library',this,'600px')" data-toggle="modal"
-                                            data-target=".bs-example-modal-center"
-                                            popaction="action=medialibrary&amp;afunctin=changeeventimage2268726&amp;pid=108998&amp;destinations=kuala-lumpur"></i>
-                                    </div>
+                                    @include('itinerary.partials.day-item-image', ['item' => $item])
                                 </td>
                                 <td width="99%" align="left" valign="top" style="padding-left:10px;">
                                     <div class="eventheading">
@@ -221,16 +203,7 @@
                         <tbody>
                             <tr>
                                 <td colspan="2" align="left" valign="top">
-                                    <div class="eventimgclass" onclick="loadpop('Media library',this,'600px')"
-                                        data-toggle="modal" data-target=".bs-example-modal-center"
-                                        popaction="action=medialibrary&amp;afunctin=changeeventimage2333419&amp;pid=108998&amp;destinations=kuala-lumpur"
-                                        style="cursor:pointer;">
-                                        <img id="eventimage2333419"src="{{ asset('assets/images/dummy-image.png') }}">
-                                        <i class="fa fa-pencil fa-pencil-blk" aria-hidden="true"
-                                            onclick="loadpop('Media library',this,'600px')" data-toggle="modal"
-                                            data-target=".bs-example-modal-center"
-                                            popaction="action=medialibrary&amp;afunctin=changeeventimage2333419&amp;pid=108998&amp;destinations=kuala-lumpur"></i>
-                                    </div>
+                                    @include('itinerary.partials.day-item-image', ['item' => $item])
                                 </td>
                                 <td width="99%" align="left" valign="top" style="padding-left:10px;">
                                     <div class="eventheading">
@@ -254,17 +227,7 @@
                         <tbody>
                             <tr>
                                 <td colspan="2" align="left" valign="top">
-                                    <div class="eventimgclass" onclick="loadpop('Media library',this,'600px')"
-                                        data-toggle="modal" data-target=".bs-example-modal-center"
-                                        popaction="action=medialibrary&amp;afunctin=changeeventimage2333420&amp;pid=108998&amp;destinations=kuala-lumpur"
-                                        style="cursor:pointer;"><img id="eventimage2333420" src="{{ asset('assets/images/dummy-image.png') }}">
-
-                                        <i class="fa fa-pencil fa-pencil-blk" aria-hidden="true"
-                                            onclick="loadpop('Media library',this,'600px')" data-toggle="modal"
-                                            data-target=".bs-example-modal-center"
-                                            popaction="action=medialibrary&amp;afunctin=changeeventimage2333420&amp;pid=108998&amp;destinations=kuala-lumpur"></i>
-
-                                    </div>
+                                    @include('itinerary.partials.day-item-image', ['item' => $item])
                                 </td>
                                 <td width="99%" align="left" valign="top" style="padding-left:10px;">
                                     <div class="eventheadingtime"><i class="fa fa-clock-o" aria-hidden="true"></i>
@@ -293,18 +256,7 @@
                         <tbody>
                             <tr>
                                 <td colspan="2" align="left" valign="top">
-                                    <div class="eventimgclass" onclick="loadpop('Media library',this,'600px')"
-                                        data-toggle="modal" data-target=".bs-example-modal-center"
-                                        popaction="action=medialibrary&amp;afunctin=changeeventimage2268710&amp;pid=108998&amp;destinations=kuala-lumpur"
-                                        style="cursor:pointer;"><img id="eventimage2268710"
-                                            src="{{ asset('assets/images/dummy-image.png') }}">
-
-                                        <i class="fa fa-pencil fa-pencil-blk" aria-hidden="true"
-                                            onclick="loadpop('Media library',this,'600px')" data-toggle="modal"
-                                            data-target=".bs-example-modal-center"
-                                            popaction="action=medialibrary&amp;afunctin=changeeventimage2268710&amp;pid=108998&amp;destinations=kuala-lumpur"></i>
-
-                                    </div>
+                                    @include('itinerary.partials.day-item-image', ['item' => $item])
                                 </td>
                                 <td width="99%" align="left" valign="top" style="padding-left:10px;">
                                     <div class="eventheading">
@@ -329,25 +281,13 @@
                         <tbody>
                             <tr>
                                 <td colspan="2" align="left" valign="top">
-                                    <div class="eventimgclass" onclick="loadpop('Media library',this,'600px')"
-                                        data-toggle="modal" data-target=".bs-example-modal-center"
-                                        popaction="action=medialibrary&amp;afunctin=changeeventimage2333664&amp;pid=109054"
+                                    <div class="eventimgclass" data-package-day-item-id="{{ $item->id }}"
+                                        data-day-item-image-url="{{ $item->image ? '/storage/' . ltrim($item->image, '/') : asset('assets/images/dummy-image.png') }}"
+                                        @if (auth()->user()->canEdit('Itinerary')) onclick="openMediaLibrary({{ $item->id }})" @endif
                                         style="cursor:pointer;"><img id="eventimage2333664"
                                             src="data:image/png;base64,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">
                                         <i class="fa fa-pencil fa-pencil-blk"></i>
                                     </div>
-                                    <script>
-                                        function changeeventimage2333664(img) {
-                                            if (img.indexOf('https://') > -1) {
-                                                $('#eventimage2333664').attr('src', img);
-
-                                            } else {
-                                                $('#eventimage2333664').attr('src', 'http://localhost:8081/project/I2ACrm/staging/package_image/' + img);
-                                            }
-                                            $(".close").trigger("click");
-                                            $('#ActionDiv').load('actionpage.php?pid=109054&id=2333664&action=seteventcoverphoto&imagename=' + img);
-                                        }
-                                    </script>
                                 </td>
                                 <td width="99%" align="left" valign="top" style="padding-left:10px;">
 
@@ -375,25 +315,13 @@
                         <tbody>
                             <tr>
                                 <td colspan="2" align="left" valign="top">
-                                    <div class="eventimgclass" onclick="loadpop('Media library',this,'600px')"
-                                        data-toggle="modal" data-target=".bs-example-modal-center"
-                                        popaction="action=medialibrary&amp;afunctin=changeeventimage2333665&amp;pid=109054"
+                                    <div class="eventimgclass" data-package-day-item-id="{{ $item->id }}"
+                                        data-day-item-image-url="{{ $item->image ? '/storage/' . ltrim($item->image, '/') : asset('assets/images/dummy-image.png') }}"
+                                        @if (auth()->user()->canEdit('Itinerary')) onclick="openMediaLibrary({{ $item->id }})" @endif
                                         style="cursor:pointer;"><img id="eventimage2333665"
                                             src="data:image/png;base64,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">
                                         <i class="fa fa-pencil fa-pencil-blk"></i>
                                     </div>
-                                    <script>
-                                        function changeeventimage2333665(img) {
-                                            if (img.indexOf('https://') > -1) {
-                                                $('#eventimage2333665').attr('src', img);
-
-                                            } else {
-                                                $('#eventimage2333665').attr('src', 'http://localhost:8081/project/I2ACrm/staging/package_image/' + img);
-                                            }
-                                            $(".close").trigger("click");
-                                            $('#ActionDiv').load('actionpage.php?pid=109054&id=2333665&action=seteventcoverphoto&imagename=' + img);
-                                        }
-                                    </script>
                                 </td>
                                 <td width="99%" align="left" valign="top" style="padding-left:10px;">
                                     <div class="eventheadingtime"><i class="fa fa-clock-o" aria-hidden="true"></i>

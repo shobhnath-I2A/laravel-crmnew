@@ -52,6 +52,11 @@ class Itinerary extends Model
         return $this->hasMany(Package::class, 'itinerary_id');
     }
 
+    public function media()
+    {
+        return $this->morphMany(Media::class, 'model');
+    }
+
     public function packageTheme()
     {
         return $this->belongsTo(PackageTheme::class, 'package_theme_id');

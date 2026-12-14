@@ -4,22 +4,42 @@
     <div class="wrapper">
         @include('itinerary.partials.top-nav', ['itinerary' => $itinerary])
         <div style="padding:10px;">
+            @if (session('success'))
+                <div class="alert alert-success" role="status">{{ session('success') }}</div>
+            @endif
+            @if ($errors->any())
+                <div class="alert alert-danger" role="alert">
+                    @foreach ($errors->all() as $error)
+                        <div>{{ $error }}</div>
+                    @endforeach
+                </div>
+            @endif
             <div class="card" style="padding:10px; margin-top:40px;">
                 <table width="100%" border="0" cellpadding="0" cellspacing="0" style="min-height:600px;">
                     <tbody>
                         <tr>
                             <td colspan="2" align="left" valign="top" style="border:1px solid #ecf0f2;">
                                 <div style="height:150px; overflow:hidden; position:relative;" class="coverBanner">
-                                    <img src="" style="width:100%; height:auto; min-height:100%;">
+                                    @if ($images->isNotEmpty())
+                                        <img src="{{ '/storage/' . ltrim($images->first()->path, '/') }}" alt="{{ $images->first()->original_name }}" style="width:100%; height:auto; min-height:100%; object-fit:cover;">
+                                    @endif
                                     <div style="background-color: #000000ba; color: #fff; padding: 10px 20px; font-size: 25px; position: absolute; left: 0px; bottom: 0px; width: 100%; font-weight: 600;">
                                         {{ $itinerary->name }}
                                         <a onclick="openSidebar('Edit Itinerary','{{ route('itineraries.edit', $itinerary->id) }}')" style="font-size:18px; cursor:pointer;">&nbsp;&nbsp;<i class="fa fa-pencil" aria-hidden="true"></i> </a>
                                     </div>
-                                    <a style="font-size: 13px; background-color: #00000082; color: #fff; cursor: pointer; position: absolute; right: 10px; top: 10px; padding: 5px 10px;border-radius: 4px;" onclick="loadpop('Media library',this,'600px')" data-toggle="modal"
-                                        data-target=".bs-example-modal-center" popaction="action=medialibrary&amp;afunctin=changeCoverPhoto&amp;pid=109135&amp;destinations=delhi">
-                                        <i class="fa fa-picture-o" aria-hidden="true"></i> &nbsp;Change Cover Photo
-                                    </a>
+                                    @if (auth()->user()->canEdit('Itinerary'))
+                                        <button type="button" onclick="openMediaLibrary();" style="position:absolute; right:10px; top:10px;font-size:13px;background-color:#00000082;color:#fff;cursor:pointer;padding:5px 10px;border:0;border-radius:4px;">
+                                                <i class="fa fa-picture-o" aria-hidden="true"></i> &nbsp;Upload Images
+                                        </button>
+                                    @endif
                                 </div>
+                                {{-- @if ($images->isNotEmpty())
+                                    <div style="display:flex;gap:10px;overflow-x:auto;padding:10px;">
+                                        @foreach ($images as $image)
+                                            <img src="{{ '/storage/' . ltrim($image->path, '/') }}" alt="{{ $image->original_name }}" title="{{ $image->original_name }}" style="width:100px;height:70px;object-fit:cover;border-radius:4px;">
+                                        @endforeach
+                                    </div>
+                                @endif --}}
                                 <table width="100%" border="0" cellpadding="0" cellspacing="0">
                                     <tbody>
                                         <tr>
@@ -137,6 +157,37 @@
                 </table>
             </div>
         </div>
+        @if (auth()->user()->canEdit('Itinerary'))
+            <div id="mediaLibraryModal" role="dialog" aria-modal="true" aria-labelledby="mediaLibraryTitle" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.45);align-items:center;justify-content:center;padding:16px;">
+                <div style="width:600px;max-width:100%;max-height:90vh;overflow:auto;background:#fff;border-radius:5px;box-shadow:0 8px 30px rgba(0,0,0,.25);">
+                    <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #e5e7eb;">
+                        <h3 id="mediaLibraryTitle" style="margin:0;font-size:21px;">Media library</h3>
+                        <button type="button" onclick="closeMediaLibrary();" aria-label="Close" style="border:0;background:transparent;font-size:24px;color:#777;cursor:pointer;">&times;</button>
+                    </div>
+                    <div style="padding:16px;">
+                        <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px;">
+                            <input id="mediaLibrarySearch" type="search" placeholder="Search" aria-label="Search images" style="flex:1;min-width:0;padding:10px 12px;border:1px solid #cbd5e1;border-radius:4px;">
+                            <button id="mediaUploadButton" type="button" onclick="document.getElementById('mediaUploadInput').click();" style="padding:9px 14px;border:0;border-radius:4px;background:#193b57;color:#fff;font-weight:600;cursor:pointer;white-space:nowrap;">Upload Photo</button>
+                        </div>
+                        <form id="mediaUploadForm" action="{{ route('itineraries.images.store', $itinerary->id) }}" method="POST" enctype="multipart/form-data" style="display:none;">
+                            @csrf
+                            <input id="mediaUploadInput" type="file" name="images[]" accept="image/jpeg,image/png,image/webp" multiple>
+                        </form>
+                        <div id="mediaLibraryMessage" role="status" style="display:none;margin-bottom:12px;color:#475569;"></div>
+                        <div id="mediaLibraryGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;">
+                            @foreach ($images as $image)
+                                <button type="button" data-media-id="{{ $image->id }}" data-image-name="{{ strtolower($image->original_name) }}" style="padding:4px;border:1px solid transparent;background:#fff;text-align:center;cursor:pointer;">
+                                    <img src="{{ '/storage/' . ltrim($image->path, '/') }}" alt="{{ $image->original_name }}" style="display:block;width:100%;height:96px;object-fit:cover;">
+                                    <span style="display:block;padding:7px 2px 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;">{{ $image->original_name }}</span>
+                                </button>
+                            @endforeach
+                        </div>
+                        <div id="mediaLibraryEmpty" style="{{ $images->isEmpty() ? '' : 'display:none;' }}padding:12px 4px;color:#64748b;">No images yet. Upload a photo to get started.</div>
+                        <div id="mediaLibraryNoResults" style="display:none;padding:12px 4px;color:#64748b;">No matching images.</div>
+                    </div>
+                </div>
+            </div>
+        @endif
         <script>
             window.itineraryContext = {
                 itineraryId: {{ (int) $itinerary->id }},
@@ -146,6 +197,146 @@
                 destinationId: null,
                 destinationName: null
             };
+
+            const mediaLibraryModal = document.getElementById('mediaLibraryModal');
+            const mediaLibraryGrid = document.getElementById('mediaLibraryGrid');
+            const mediaLibrarySearch = document.getElementById('mediaLibrarySearch');
+            const mediaLibraryMessage = document.getElementById('mediaLibraryMessage');
+            const mediaUploadForm = document.getElementById('mediaUploadForm');
+            const mediaUploadInput = document.getElementById('mediaUploadInput');
+            const mediaUploadButton = document.getElementById('mediaUploadButton');
+            const mediaLibraryEmpty = document.getElementById('mediaLibraryEmpty');
+            const mediaLibraryNoResults = document.getElementById('mediaLibraryNoResults');
+            const mediaImagesUrl = "{{ url('/itineraries/' . $itinerary->id . '/images') }}";
+            const dayItemImagesUrl = "{{ url('/itineraries/' . $itinerary->id . '/day-items') }}";
+            const csrfToken = document.querySelector('#mediaUploadForm input[name="_token"]')?.value;
+            let mediaLibraryDayItemId = null;
+
+            function openMediaLibrary(dayItemId = null) {
+                if (!mediaLibraryModal) return;
+                mediaLibraryDayItemId = dayItemId ? String(dayItemId) : null;
+                mediaLibraryModal.style.display = 'flex';
+                mediaLibrarySearch.focus();
+            }
+
+            function closeMediaLibrary() {
+                if (mediaLibraryModal) mediaLibraryModal.style.display = 'none';
+            }
+
+            function showMediaLibraryMessage(message, isError) {
+                mediaLibraryMessage.textContent = message;
+                mediaLibraryMessage.style.display = 'block';
+                mediaLibraryMessage.style.color = isError ? '#b91c1c' : '#475569';
+            }
+
+            function filterMediaLibrary() {
+                const search = mediaLibrarySearch.value.trim().toLowerCase();
+                let visibleCount = 0;
+                mediaLibraryGrid.querySelectorAll('[data-media-id]').forEach(card => {
+                    const matches = card.dataset.imageName.includes(search);
+                    card.style.display = matches ? '' : 'none';
+                    if (matches) visibleCount++;
+                });
+                mediaLibraryEmpty.style.display = mediaLibraryGrid.querySelector('[data-media-id]') ? 'none' : 'block';
+                mediaLibraryNoResults.style.display = visibleCount === 0 && mediaLibraryGrid.querySelector('[data-media-id]') ? 'block' : 'none';
+            }
+
+            function addMediaLibraryImage(image) {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.dataset.mediaId = image.id;
+                card.dataset.imageName = image.name.toLowerCase();
+                card.style.cssText = 'padding:4px;border:1px solid transparent;background:#fff;text-align:center;cursor:pointer;';
+
+                const thumbnail = document.createElement('img');
+                thumbnail.src = image.url;
+                thumbnail.alt = image.name;
+                thumbnail.style.cssText = 'display:block;width:100%;height:96px;object-fit:cover;';
+
+                const label = document.createElement('span');
+                label.textContent = image.name;
+                label.style.cssText = 'display:block;padding:7px 2px 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;';
+
+                card.append(thumbnail, label);
+                mediaLibraryGrid.prepend(card);
+                filterMediaLibrary();
+            }
+
+            mediaLibraryGrid?.addEventListener('click', async event => {
+                const card = event.target.closest('[data-media-id]');
+                if (!card) return;
+
+                const dayItemId = mediaLibraryDayItemId;
+                showMediaLibraryMessage(
+                    dayItemId ? 'Selecting image for itinerary item...' : 'Selecting cover image...',
+                    false
+                );
+                const body = new FormData();
+                body.append('_token', csrfToken);
+                const selectionUrl = dayItemId
+                    ? dayItemImagesUrl + '/' + encodeURIComponent(dayItemId) + '/image'
+                    : mediaImagesUrl + '/' + encodeURIComponent(card.dataset.mediaId) + '/cover';
+                if (dayItemId) body.append('media_id', card.dataset.mediaId);
+
+                try {
+                    const response = await fetch(selectionUrl, {
+                        method: 'POST',
+                        headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                        body
+                    });
+                    const result = await response.json();
+                    if (!response.ok) throw new Error(result.message || 'Unable to select this image.');
+                    if (dayItemId) {
+                        const dayItemImage = document.getElementById('day-item-image-' + dayItemId)
+                            || document.querySelector('[data-package-day-item-id="' + dayItemId + '"] img');
+                        if (dayItemImage) dayItemImage.src = result.url;
+                        closeMediaLibrary();
+                    } else {
+                        window.location.reload();
+                    }
+                } catch (error) {
+                    showMediaLibraryMessage(error.message, true);
+                }
+            });
+
+            mediaLibrarySearch?.addEventListener('input', filterMediaLibrary);
+            mediaLibraryModal?.addEventListener('click', event => {
+                if (event.target === mediaLibraryModal) closeMediaLibrary();
+            });
+
+            mediaUploadInput?.addEventListener('change', async () => {
+                if (!mediaUploadInput.files.length) return;
+
+                mediaUploadButton.disabled = true;
+                showMediaLibraryMessage('Uploading photo...', false);
+                try {
+                    const uploadData = new FormData(mediaUploadForm);
+                    if (mediaLibraryDayItemId) uploadData.append('day_item_id', mediaLibraryDayItemId);
+                    const response = await fetch(mediaUploadForm.action, {
+                        method: 'POST',
+                        headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                        body: uploadData
+                    });
+                    const result = await response.json();
+                    if (!response.ok) {
+                        const validationMessage = result.errors ? Object.values(result.errors).flat().join(' ') : '';
+                        throw new Error(validationMessage || result.message || 'Unable to upload photo.');
+                    }
+
+                    result.images.forEach(addMediaLibraryImage);
+                    showMediaLibraryMessage(
+                        mediaLibraryDayItemId
+                            ? 'Upload complete. Select an image for this itinerary item.'
+                            : 'Upload complete. Select an image to use it as the cover.',
+                        false
+                    );
+                } catch (error) {
+                    showMediaLibraryMessage(error.message, true);
+                } finally {
+                    mediaUploadInput.value = '';
+                    mediaUploadButton.disabled = false;
+                }
+            });
 
             const manualRoutes = {
                 DayItinerary: {
@@ -226,7 +417,12 @@
                 console.log('Loading day details:', url);
 
                 $('#load_build_day_details').html('<div style="padding:20px;">Loading...</div>');
-                $('#load_build_day_details').load(url);
+                $('#load_build_day_details').load(url, function() {
+                    document.querySelectorAll('#load_build_day_details .eventimgclass[data-day-item-image-url]').forEach(container => {
+                        const image = container.querySelector('img');
+                        if (image) image.src = container.dataset.dayItemImageUrl;
+                    });
+                });
 
                 updateManualAddButton();
             }
