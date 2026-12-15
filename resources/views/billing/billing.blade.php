@@ -57,27 +57,28 @@
                                 <td width="16%" align="left" valign="top">
                                     <div class="statusbox"
                                         style="background-color: #ffffff; color: #000000; font-weight: 600;">
-                                        <div style="margin-bottom: 0px; font-size: 30px; line-height: 38px;">0
+                                        <div style="margin-bottom: 0px; font-size: 30px; line-height: 38px;">
+                                            {{ $currencyLabel($currency) }} {{ number_format($grossProfitMinor / 100, 2) }}
                                         </div>Gross Profit
                                     </div>
                                 </td>
                                 <td width="14%" align="left" valign="top">
                                     <div class="statusbox" style="background-color:#e69f5b;">
                                         <div style="margin-bottom: 0px; font-size: 30px; line-height: 38px;">
-                                            ₹ 0
+                                            {{ $supplierSummary !== '' ? $supplierSummary : '₹ 0.00' }}
                                         </div>
                                         Supplier&nbsp;Amount
                                     </div>
                                 </td>
                                 <td width="14%" align="left" valign="top">
                                     <div class="statusbox" style="background-color:#71b183;">
-                                        <div style="margin-bottom: 0px; font-size: 30px; line-height: 38px;">{{ $currencyLabel($currency) }} {{ number_format($receivedMinor / 100, 2) }}</div>
+                                        <div style="margin-bottom: 0px; font-size: 30px; line-height: 38px;">{{ $supplierReceivedSummary !== '' ? $supplierReceivedSummary : '₹ 0.00' }}</div>
                                         Supplier&nbsp;Received
                                     </div>
                                 </td>
                                 <td width="14%" align="left" valign="top">
                                     <div class="statusbox" style="background-color:#ae8393;">
-                                        <div style="margin-bottom: 0px; font-size: 30px; line-height: 38px;">{{ $currencyLabel($currency) }} {{ number_format($pendingMinor / 100, 2) }}</div>
+                                        <div style="margin-bottom: 0px; font-size: 30px; line-height: 38px;">{{ $supplierPendingSummary !== '' ? $supplierPendingSummary : '₹ 0.00' }}</div>
                                         Supplier&nbsp;Pending
                                     </div>
                                 </td>

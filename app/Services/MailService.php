@@ -6,6 +6,7 @@ use App\Models\SmtpSetting;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Schema;
 use App\Models\EmailLog;
 use Exception;
 
@@ -17,38 +18,41 @@ class MailService
             ? (auth()->user()->country_code ?? auth()->user()->user_country ?? 91)
             : 91;
 
-        $smtp = SmtpSetting::where('country_code', $countryCode)
-            ->where('status', 1)
-            ->first();
+        $smtp = null;
 
-        if (!$smtp) {
-            $smtp = SmtpSetting::where('status', 1)->first();
+        if (Schema::hasTable((new SmtpSetting())->getTable())) {
+            $smtp = SmtpSetting::where('country_code', $countryCode)
+                ->where('status', 1)
+                ->first();
+
+            if (!$smtp) {
+                $smtp = SmtpSetting::where('status', 1)->first();
+            }
         }
 
-        if (!$smtp || empty($smtp->email_account)) {
+        if ($smtp && !empty($smtp->email_account)) {
+            Config::set('mail.mailers.smtp', [
+                'transport'  => 'smtp',
+                'host'       => $smtp->smtp_server,
+                'port'       => (int) $smtp->email_port,
+                'encryption' => strtolower($smtp->security_type) === 'none'
+                    ? null
+                    : strtolower($smtp->security_type),
+                'username'   => $smtp->email_account,
+                'password'   => $smtp->email_password,
+                'timeout'    => null,
+                'auth_mode'  => null,
+            ]);
+
+            Config::set('mail.from', [
+                'address' => $smtp->email_account,
+                'name' => $smtp->from_name,
+            ]);
+        } elseif (empty(Config::get('mail.mailers.smtp.host')) || empty(Config::get('mail.from.address'))) {
             return false;
         }
 
         Config::set('mail.default', 'smtp');
-
-        Config::set('mail.mailers.smtp', [
-            'transport'  => 'smtp',
-            'host'       => $smtp->smtp_server,
-            'port'       => (int) $smtp->email_port,
-            'encryption' => strtolower($smtp->security_type) === 'none'
-                ? null
-                : strtolower($smtp->security_type),
-            'username'   => $smtp->email_account,
-            'password'   => $smtp->email_password,
-            'timeout'    => null,
-            'auth_mode'  => null,
-        ]);
-
-        Config::set('mail.from', [
-            'address' => $smtp->email_account,
-            'name' => $smtp->from_name,
-        ]);
-
         Mail::purge('smtp');
 
         return true;

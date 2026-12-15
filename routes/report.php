@@ -10,25 +10,27 @@ use App\Http\Controllers\ProfitLossReportController;
 use App\Http\Controllers\TaskFollowupReportController;
 use App\Http\Controllers\TourReportController;
 
-Route::get('profit-loss-report', [ProfitLossReportController::class, 'index'])
-    ->name('profit-loss');
+Route::middleware('auth')->group(function () {
+    Route::get('profit-loss-report', [ProfitLossReportController::class, 'index'])
+        ->name('profit-loss');
 
-Route::get('attandance-report', [AttandanceReportController::class, 'index'])
-    ->name('attandance-report');
+    Route::get('attandance-report', [AttandanceReportController::class, 'index'])
+        ->name('attandance-report');
 
-Route::get('note-report', [NoteReportController::class, 'index'])
-    ->name('note-report');
+    Route::get('note-report', [NoteReportController::class, 'index'])
+        ->name('note-report');
 
-Route::get('collect-report', [CollectReportController::class, 'index'])
-    ->name('collect-report');
+    Route::get('collect-report', [CollectReportController::class, 'index'])
+        ->name('collect-report');
 
-Route::get('tour-report', [TourReportController::class, 'index'])
-    ->name('tour-report');
+    Route::get('tour-report', [TourReportController::class, 'index'])
+        ->name('tour-report');
 
-Route::get('task-followup-report', [TaskFollowupReportController::class, 'index'])
-    ->name('task-followup-report');
+    Route::get('task-followup-report', [TaskFollowupReportController::class, 'index'])
+        ->name('task-followup-report');
 
-Route::get('mis-report', [MisReportController::class, 'index'])
-    ->name('mis-report');
-Route::get('ledger-report', [LedgerReportController::class, 'index'])
-    ->name('ledger-report');
+    Route::get('mis-report', [MisReportController::class, 'index'])
+        ->name('mis-report');
+    Route::get('ledger-report', [LedgerReportController::class, 'index'])
+        ->name('ledger-report');
+});

@@ -54,7 +54,8 @@
                                             <tr>
                                                 <td style="padding-right:100px;">Profile</td>
                                                 <td>
-                                                    {{ $user->role->name == 'Director' ? 'Administrator' : $user->role->name }}
+                                                    @php($roleName = $user->role?->name ?? 'N/A')
+                                                    {{ $roleName == 'Director' ? 'Administrator' : $roleName }}
                                                 </td>
                                             </tr>
                                             <tr>

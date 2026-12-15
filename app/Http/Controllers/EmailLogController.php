@@ -12,6 +12,9 @@ class EmailLogController extends Controller
      */
     public function index(Request $request)
     {
+        $user = auth()->user();
+
+        abort_unless($user, 401);
         $query = EmailLog::query()->where(function ($q) {
             $q->whereIn('query_id', \App\Services\QueryAccess::scope(\App\Models\Query::query(), auth()->user())->select('id'));
             if (auth()->user()->isAdmin()) { $q->orWhereNull('query_id'); }

@@ -24,9 +24,9 @@ return new class extends Migration
             $table->date('end_date')->nullable();
 
             // Pricing
-            $table->integer('adult', 10)->default(0);
-            $table->integer('child', 10)->default(0);
-            $table->integer('infant', 10)->default(0);
+            $table->integer('adult')->default(0);
+            $table->integer('child')->default(0);
+            $table->integer('infant')->default(0);
             $table->decimal('vehicle_cost', 10, 2)->default(0);
 
             // Extra

@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use App\Models\Package;
 use App\Models\AppSetting;
 use App\Models\Query;
@@ -20,6 +21,7 @@ use App\Models\QueryNote;
 use App\Models\QueryLog;
 use Carbon\Carbon;
 use App\Services\ItineraryPricingService;
+use App\Services\QueryAccess;
 use Exception;
 
 
@@ -395,7 +397,7 @@ class QueryController extends Controller
                 $tab = 'details';
             }
 
-            $query = Query::with([
+            $query = QueryAccess::scope(Query::with([
                 'status',
                 'notes.author',
                 'itineraries' => function ($q) use ($status) {
@@ -409,7 +411,7 @@ class QueryController extends Controller
 
                     $q->latest();
                 },
-            ])->findOrFail($id);
+            ]), auth()->user())->findOrFail($id);
 
             if ($tab === 'guest-documents') {
                 $query->load('guests.documents');
@@ -608,6 +610,8 @@ class QueryController extends Controller
                 'paymentSchedules',
                 'paymentGatewayScheduleIds'
             ));
+        } catch (ModelNotFoundException $e) {
+            abort(404);
         } catch (Exception $e) {
             Log::error('Error fetching query: ' . $e->getMessage());
 

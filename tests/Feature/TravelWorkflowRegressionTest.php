@@ -66,7 +66,10 @@ class TravelWorkflowRegressionTest extends TestCase
 
     private function staff(array $attributes = []): User
     {
-        return User::create(array_merge(['name' => 'Test Staff', 'email' => Str::uuid().'@example.test', 'password' => 'test-password', 'role_id' => 1, 'status' => 1, 'show_query_status' => 0], $attributes));
+        $user = User::create(array_merge(['name' => 'Test Staff', 'email' => Str::uuid().'@example.test', 'password' => 'test-password', 'role_id' => 1, 'status' => 1, 'show_query_status' => 0], $attributes));
+        $user->forceFill(['email_verified_at' => now()])->save();
+
+        return $user;
     }
     private function queryFor(User $user): Query
     {

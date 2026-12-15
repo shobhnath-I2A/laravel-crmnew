@@ -40,7 +40,6 @@ use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\TransferMasterController;
 use App\Http\Controllers\TransferMasterRateListController;
 use App\Http\Controllers\WeatherSettingController;
-use App\Services\MailService;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BillController;
 use App\Http\Controllers\NoteBookMasterController;
@@ -393,10 +392,10 @@ Route::post('/landing-page/{slug}/enquiries', [LandingPageController::class, 'st
     ->middleware('throttle:10,1')
     ->name('landing-page.enquiries.store');
 
-Route::get('/test-mail', function () { MailService::sendMail( 'shobhnath.s@i2a.co', 'Test Mail', '<h2>SMTP working</h2>' ); return 'sent'; });
-
-Route::resource('email-logs', EmailLogController::class)->only(['index', 'show', 'destroy']);
-Route::resource('compose-email', QueryMailController::class);
+Route::middleware('auth')->group(function () {
+    Route::resource('email-logs', EmailLogController::class)->only(['index', 'show', 'destroy']);
+    Route::resource('compose-email', QueryMailController::class);
+});
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Validation\ValidationException;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use App\Models\QueryGuest;
 use App\Services\QueryAccess;
 use Carbon\Carbon;
@@ -37,36 +37,42 @@ class QueryGuestController extends Controller
      */
     public function store(Request $request)
     {
+        $validated = $request->validate([
+            'query_id'   => 'required|integer',
+            'edit_id'    => 'nullable|integer',
+            'title'      => 'required|string|max:10',
+            'first_name' => 'required|string|max:100',
+            'last_name'  => 'required|string|max:100',
+            'gender'     => 'required|string|in:Male,Female,Other',
+            'dob'        => 'required|date_format:d-m-Y'
+        ]);
+
+        $query = QueryAccess::find($validated['query_id']);
+        $validated['dob'] = Carbon::createFromFormat('d-m-Y', $validated['dob'])
+            ->format('Y-m-d');
+        $editId = $validated['edit_id'] ?? null;
+        unset($validated['query_id'], $validated['edit_id']);
+
         try {
-
-            $validated = $request->validate([
-                'query_id'   => 'required|integer',
-                'title'      => 'required|string|max:10',
-                'first_name' => 'required|string|max:100',
-                'last_name'  => 'required|string|max:100',
-                'gender'     => 'required|string|in:Male,Female,Other',
-                'dob'        => 'required|date_format:d-m-Y'
-            ]);
-
-            $validated['dob'] = Carbon::createFromFormat('d-m-Y', $validated['dob'])
-                ->format('Y-m-d');
-
-            $guest = QueryGuest::updateOrCreate(
-                ['id' => $request->edit_id],
-                $validated
-            );
+            $guest = $editId
+                ? $query->guests()->findOrFail($editId)
+                : $query->guests()->make();
+            $guest->fill($validated);
+            $guest->save();
 
             return response()->json([
-                    'status'  => 'success',
-                    'message' => 'Guest saved successfully',
-                    'data'=>$guest
-                ],201);
-            } catch (\Exception $e) {
-                return response()->json([
-                    'status'  => 'error',
-                    'message' => 'Unable to save guest.'
-                ], 500);
-            }
+                'status'  => 'success',
+                'message' => 'Guest saved successfully',
+                'data' => $guest
+            ], 201);
+        } catch (ModelNotFoundException $e) {
+            abort(404);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Unable to save guest.'
+            ], 500);
+        }
     }
 
     /**
