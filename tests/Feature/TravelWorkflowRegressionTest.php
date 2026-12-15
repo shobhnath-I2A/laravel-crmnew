@@ -1,7 +1,8 @@
 <?php
 namespace Tests\Feature;
 
-use App\Models\{AppSetting, User, Query, QueryInvoice, QueryPayment, QueryPaymentSchedule, QueryGuest, QueryLog, Itinerary, PackageDayItem};
+use App\Models\{AppSetting, User, Query, QueryInvoice, QueryPayment, QueryPaymentSchedule, QueryGuest, QueryLog, Itinerary, PackageDayItem, Destination};
+use App\Http\Controllers\ItineraryPdf;
 use App\Services\QueryAccess;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Http\UploadedFile;
@@ -28,7 +29,7 @@ class TravelWorkflowRegressionTest extends TestCase
         Schema::create('branch_masters', function (Blueprint $t) { $t->id(); });
         Schema::create('role_masters', function (Blueprint $t) { $t->id(); $t->unsignedBigInteger('branch_id')->nullable(); });
         Schema::create('destinations', function (Blueprint $t) {
-            $t->id(); $t->string('name');
+            $t->id(); $t->string('name'); $t->timestamps();
         });
         (require database_path('migrations/2026_03_11_074541_create_queries_table.php'))->up();
         (require database_path('migrations/2026_05_25_103528_create_user_permissions_table.php'))->up();
@@ -38,13 +39,16 @@ class TravelWorkflowRegressionTest extends TestCase
             $t->id(); $t->unsignedBigInteger('queryId')->default(0); $t->string('name');
             $t->integer('status')->default(0); $t->integer('accepted_hotel_option')->nullable(); $t->timestamps();
         });
+        Schema::create('itinerary_destination', function (Blueprint $t) {
+            $t->id(); $t->unsignedBigInteger('itinerary_id'); $t->unsignedBigInteger('destination_id'); $t->timestamps();
+        });
         (require database_path('migrations/2026_12_14_191910_create_media_table.php'))->up();
         Schema::create('suppliers', function (Blueprint $t) { $t->id(); });
         Schema::create('app_settings', function (Blueprint $t) {
             $t->id(); $t->integer('country_code'); $t->string('group_name'); $t->string('key_name'); $t->text('value')->nullable(); $t->timestamps();
         });
         Schema::create('packages', function (Blueprint $t) { $t->id(); $t->foreignId('itinerary_id'); });
-        Schema::create('package_day_items', function (Blueprint $t) { $t->id(); $t->foreignId('package_id'); $t->string('type'); $t->string('image')->nullable(); $t->timestamps(); });
+        Schema::create('package_day_items', function (Blueprint $t) { $t->id(); $t->foreignId('package_id'); $t->unsignedBigInteger('destination_id')->nullable(); $t->string('type'); $t->string('image')->nullable(); $t->timestamps(); });
         Schema::create('package_day_item_hotels', function (Blueprint $t) { $t->id(); $t->foreignId('package_day_item_id'); $t->integer('hotel_options')->nullable(); });
         (require database_path('migrations/2026_10_01_000001_create_query_workflow_tables.php'))->up();
         (require database_path('migrations/2026_10_23_000002_create_query_payment_schedules_table.php'))->up();
@@ -155,6 +159,8 @@ class TravelWorkflowRegressionTest extends TestCase
         Storage::fake('public');
         $user = $this->staff();
         $itinerary = Itinerary::create(['name' => 'Test itinerary', 'queryId' => 0, 'status' => 1]);
+        $destination = Destination::create(['name' => 'New York']);
+        $itinerary->destinations()->attach($destination->id);
 
         $response = $this->actingAs($user)
             ->withHeaders(['Accept' => 'application/json'])
@@ -181,6 +187,8 @@ class TravelWorkflowRegressionTest extends TestCase
             'original_name' => 'beach.jpg',
         ]);
         foreach (DB::table('media')->pluck('path') as $path) {
+            $this->assertStringContainsString('crm/destinations/'.$destination->id.'-new-york/', $path);
+            $this->assertStringNotContainsString('/itineraries/'.$itinerary->id.'/', $path);
             Storage::disk('public')->assertExists($path);
         }
     }
@@ -231,7 +239,8 @@ class TravelWorkflowRegressionTest extends TestCase
         $user = $this->staff();
         $itinerary = Itinerary::create(['name' => 'Test itinerary', 'queryId' => 0, 'status' => 1]);
         $packageId = DB::table('packages')->insertGetId(['itinerary_id' => $itinerary->id]);
-        $dayItem = PackageDayItem::create(['package_id' => $packageId, 'type' => 'activity']);
+        $destination = Destination::create(['name' => 'New York']);
+        $dayItem = PackageDayItem::create(['package_id' => $packageId, 'destination_id' => $destination->id, 'type' => 'activity']);
 
         $this->actingAs($user)
             ->withHeaders(['Accept' => 'application/json'])
@@ -242,6 +251,7 @@ class TravelWorkflowRegressionTest extends TestCase
             ->assertCreated();
 
         $image = $itinerary->media()->where('collection', 'itinerary_images')->firstOrFail();
+        $this->assertStringContainsString('crm/destinations/'.$destination->id.'-new-york/', $image->path);
         $this->assertNull(data_get($image->custom_properties, 'is_cover'));
 
         $this->postJson('/itineraries/'.$itinerary->id.'/day-items/'.$dayItem->id.'/image', [
@@ -251,6 +261,72 @@ class TravelWorkflowRegressionTest extends TestCase
         $this->assertSame($image->path, $dayItem->fresh()->image);
         $html = view('itinerary.partials.day-item-image', ['item' => $dayItem->fresh()])->render();
         $this->assertStringContainsString('src="/storage/'.$image->path.'"', $html);
+    }
+    public function test_itineraries_with_the_same_destination_can_reuse_uploaded_images(): void
+    {
+        Storage::fake('public');
+        $user = $this->staff();
+        $destination = Destination::create(['name' => 'Mumbai']);
+        $dubai = Destination::create(['name' => 'Dubai']);
+        $sourceItinerary = Itinerary::create(['name' => 'Mumbai trip one', 'queryId' => 0, 'status' => 1]);
+        $targetItinerary = Itinerary::create(['name' => 'Mumbai trip two', 'queryId' => 0, 'status' => 1]);
+        $dubaiItinerary = Itinerary::create(['name' => 'Dubai trip', 'queryId' => 0, 'status' => 1]);
+        $sourceItinerary->destinations()->attach($destination->id);
+        $targetItinerary->destinations()->attach($destination->id);
+        $dubaiItinerary->destinations()->attach($dubai->id);
+
+        $this->actingAs($user)
+            ->withHeaders(['Accept' => 'application/json'])
+            ->post('/itineraries/'.$sourceItinerary->id.'/images', [
+                'images' => [UploadedFile::fake()->image('mumbai.jpg')],
+            ])
+            ->assertCreated();
+        $uploadedImage = $sourceItinerary->media()->where('collection', 'itinerary_images')->firstOrFail();
+        $this->assertStringContainsString('crm/destinations/'.$destination->id.'-mumbai/', $uploadedImage->path);
+
+        $this->withHeaders(['Accept' => 'application/json'])
+            ->post('/itineraries/'.$dubaiItinerary->id.'/images', [
+                'images' => [UploadedFile::fake()->image('dubai.jpg')],
+            ])
+            ->assertCreated();
+        $dubaiImage = $dubaiItinerary->media()->where('collection', 'itinerary_images')->firstOrFail();
+        $this->assertStringContainsString('crm/destinations/'.$dubai->id.'-dubai/', $dubaiImage->path);
+
+        $legacyImage = $sourceItinerary->media()->create([
+            'collection' => 'itinerary_images',
+            'disk' => 'public',
+            'path' => 'crm/destinations/mumbai/itineraries/'.$sourceItinerary->id.'/old-mumbai.jpg',
+            'original_name' => 'old-mumbai.jpg',
+            'file_name' => 'old-mumbai.jpg',
+            'mime_type' => 'image/jpeg',
+            'size' => 1,
+            'uploaded_by' => $user->id,
+        ]);
+
+        $this->postJson('/itineraries/'.$targetItinerary->id.'/images/'.$uploadedImage->id.'/cover')
+            ->assertOk();
+        $this->postJson('/itineraries/'.$targetItinerary->id.'/images/'.$legacyImage->id.'/cover')
+            ->assertOk();
+        $this->postJson('/itineraries/'.$dubaiItinerary->id.'/images/'.$uploadedImage->id.'/cover')
+            ->assertNotFound();
+
+        $coverReference = $targetItinerary->media()
+            ->where('collection', 'itinerary_images')
+            ->where('path', $legacyImage->path)
+            ->firstOrFail();
+        $this->assertSame($legacyImage->id, (int) data_get($coverReference->custom_properties, 'shared_media_id'));
+        $this->assertTrue((bool) data_get($coverReference->fresh()->custom_properties, 'is_cover'));
+
+        $packageId = DB::table('packages')->insertGetId(['itinerary_id' => $targetItinerary->id]);
+        $dayItem = PackageDayItem::create([
+            'package_id' => $packageId,
+            'destination_id' => $destination->id,
+            'type' => 'activity',
+        ]);
+        $this->postJson('/itineraries/'.$targetItinerary->id.'/day-items/'.$dayItem->id.'/image', [
+            'media_id' => $uploadedImage->id,
+        ])->assertOk();
+        $this->assertSame($uploadedImage->path, $dayItem->fresh()->image);
     }
     public function test_itinerary_image_upload_rejects_non_image_files(): void
     {
@@ -265,9 +341,74 @@ class TravelWorkflowRegressionTest extends TestCase
             ])
             ->assertRedirect('/itineraries/'.$itinerary->id)
             ->assertSessionHasErrors('images.0');
+    }
+    public function test_itinerary_image_upload_rejects_images_over_50_kilobytes(): void
+    {
+        Storage::fake('public');
+        $user = $this->staff();
+        $itinerary = Itinerary::create(['name' => 'Test itinerary', 'queryId' => 0, 'status' => 1]);
+
+        $this->actingAs($user)
+            ->withHeaders(['Accept' => 'application/json'])
+            ->post('/itineraries/'.$itinerary->id.'/images', [
+                'images' => [UploadedFile::fake()->image('oversized.jpg')->size(51)],
+            ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('images.0');
 
         $this->assertDatabaseCount('media', 0);
         $this->assertSame([], Storage::disk('public')->allFiles());
+    }
+    public function test_final_itinerary_displays_selected_cover_and_day_item_images(): void
+    {
+        $itinerary = new Itinerary([
+            'name' => 'Mumbai escape',
+            'start_date' => '2026-12-20',
+            'end_date' => '2026-12-20',
+            'adult' => 1,
+            'child' => 0,
+        ]);
+        $itinerary->setRelation('queryData', null);
+        $itinerary->setRelation('packageTheme', null);
+        $itinerary->setRelation('addedBy', null);
+
+        $item = new PackageDayItem([
+            'type' => 'activity',
+            'name' => 'City tour',
+            'image' => 'crm/destinations/1-mumbai/city-tour.jpg',
+        ]);
+        foreach (['destination', 'activity', 'hotelDetail', 'flightDetail', 'transportationMaster'] as $relation) {
+            $item->setRelation($relation, null);
+        }
+
+        $html = view('itinerary.final-itinerary', [
+            'itinerary' => $itinerary,
+            'itineraryCoverImage' => 'crm/destinations/1-mumbai/cover.jpg',
+            'package' => null,
+            'dayItems' => collect([1 => collect([$item])]),
+            'packageSettings' => collect(),
+            'organisationSettings' => collect(),
+            'packageComments' => collect(),
+            'selectedPriceOption' => null,
+            'packageTotal' => null,
+            'isPublic' => true,
+        ])->render();
+
+        $this->assertStringContainsString('/storage/crm/destinations/1-mumbai/cover.jpg', $html);
+        $this->assertStringContainsString('/storage/crm/destinations/1-mumbai/city-tour.jpg', $html);
+        $this->assertStringContainsString('alt="City tour"', $html);
+    }
+    public function test_pdf_image_resolver_supports_uploaded_public_storage_images(): void
+    {
+        Storage::fake('public');
+        $relativePath = 'crm/destinations/1-mumbai/city-tour.jpg';
+        Storage::disk('public')->put($relativePath, 'image');
+        $resolver = new \ReflectionMethod(ItineraryPdf::class, 'resolvePdfImage');
+        $resolver->setAccessible(true);
+
+        $resolvedPath = $resolver->invoke(new ItineraryPdf(), $relativePath);
+
+        $this->assertSame(realpath(Storage::disk('public')->path($relativePath)), $resolvedPath);
     }
     public function test_billing_view_uses_the_current_invoice_payments_and_supplier_totals(): void
     {

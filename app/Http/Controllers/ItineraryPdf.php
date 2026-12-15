@@ -89,7 +89,7 @@ class ItineraryPdf extends Controller
             : collect();
         $dayItems->each(function ($items) {
             $items->each(function ($item) {
-                $image = match ($item->type) {
+                $image = $item->image ?: match ($item->type) {
                     'accommodation' => $item->hotelDetail?->hotel?->image,
                     'activity' => $item->activity?->image,
                     'transportation' => $item->transportationMaster?->image,

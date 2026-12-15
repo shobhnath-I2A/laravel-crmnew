@@ -12,7 +12,14 @@
             $endDate = \Carbon\Carbon::parse($itinerary->end_date);
             $infantCount = (int) ($itinerary->queryData?->infant ?? 0);
             $travellerCount = (int) $itinerary->adult + (int) $itinerary->child + $infantCount;
-            $coverImage = $itinerary->packageTheme?->image;
+            $coverImage = $itineraryCoverImage ?? $itinerary->packageTheme?->image;
+            $coverImageUrl = $coverImage
+                ? (\Illuminate\Support\Str::startsWith($coverImage, ['http://', 'https://'])
+                    ? $coverImage
+                    : (\Illuminate\Support\Str::startsWith(ltrim($coverImage, '/'), 'crm/')
+                        ? asset('storage/' . ltrim($coverImage, '/'))
+                        : asset($coverImage)))
+                : null;
             $policySections = [
                 [
                     'title' => ($packageSettings['inclusions_title'] ?? null) ?: 'Inclusions',
@@ -40,7 +47,7 @@
 
         <main class="final-itinerary">
             <header class="final-cover"
-                @if ($coverImage) style="background-image: linear-gradient(0deg, rgb(0 0 0 / 70%), rgb(0 0 0 / 8%)), url('{{ \Illuminate\Support\Str::startsWith($coverImage, ['http://', 'https://']) ? $coverImage : asset($coverImage) }}')" @endif>
+                @if ($coverImageUrl) style="background-image: linear-gradient(0deg, rgb(0 0 0 / 70%), rgb(0 0 0 / 8%)), url('{{ $coverImageUrl }}')" @endif>
                 <div class="final-cover-content">
                     <h1>{{ $itinerary->name }}</h1>
                     <div>
@@ -131,7 +138,7 @@
                             $description = $item->description
                                 ?: ($type === 'activity' ? $item->activity?->details : null)
                                 ?: ($type === 'transportation' ? $item->transportationMaster?->details : null);
-                            $image = match ($type) {
+                            $image = $item->image ?: match ($type) {
                                 'accommodation' => $detail?->hotel?->image,
                                 'activity' => $item->activity?->image,
                                 'transportation' => $item->transportationMaster?->image,
@@ -140,7 +147,9 @@
                             $imageUrl = $image
                                 ? (\Illuminate\Support\Str::startsWith($image, ['http://', 'https://'])
                                     ? $image
-                                    : asset($image))
+                                    : (\Illuminate\Support\Str::startsWith(ltrim($image, '/'), 'crm/')
+                                        ? asset('storage/' . ltrim($image, '/'))
+                                        : asset(ltrim($image, '/'))))
                                 : null;
                         @endphp
                         <article class="final-item">

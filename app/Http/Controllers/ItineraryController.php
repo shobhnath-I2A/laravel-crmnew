@@ -153,13 +153,7 @@ class ItineraryController extends Controller
                 ->keyBy('day');
 
             $tab = $request->query('tab', 'proposals');
-            $images = $itinerary->media()
-                ->where('collection', 'itinerary_images')
-                ->orderByDesc('updated_at')
-                ->orderByDesc('id')
-                ->get()
-                ->sortByDesc(fn (Media $image) => (bool) data_get($image->custom_properties, 'is_cover'))
-                ->values();
+            $images = $this->availableItineraryImages($itinerary);
 
             $startDate = Carbon::parse($itinerary->start_date);
             $endDate   = Carbon::parse($itinerary->end_date);
@@ -185,7 +179,7 @@ class ItineraryController extends Controller
     {
         $validated = $request->validate([
             'images' => ['required', 'array', 'min:1', 'max:10'],
-            'images.*' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
+            'images.*' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:50'],
             'day_item_id' => ['nullable', 'integer'],
         ]);
 
@@ -198,14 +192,19 @@ class ItineraryController extends Controller
                     ->where('itinerary_id', $itinerary->id))
                 ->firstOrFail();
         }
+        $destination = $dayItem?->destination
+            ?? $itinerary->destinations()->orderBy('destinations.id')->first();
+        $locationFolder = $destination
+            ? 'destinations/'.$destination->id.'-'.\Illuminate\Support\Str::slug($destination->name)
+            : 'destinations/unassigned';
 
         $storedPaths = [];
         $uploadedImages = [];
 
         try {
-            DB::transaction(function () use ($validated, $itinerary, $dayItem, $mediaService, &$storedPaths, &$uploadedImages) {
+            DB::transaction(function () use ($validated, $itinerary, $dayItem, $locationFolder, $mediaService, &$storedPaths, &$uploadedImages) {
                 foreach ($validated['images'] as $index => $file) {
-                    $path = $mediaService->upload($file, 'itineraries/' . $itinerary->id, 'public');
+                    $path = $mediaService->upload($file, $locationFolder, 'public');
                     $storedPaths[] = $path;
 
                     $image = $itinerary->media()->create([
@@ -252,9 +251,9 @@ class ItineraryController extends Controller
 
     public function selectCoverImage(Itinerary $itinerary, string $mediaId)
     {
-        $image = $itinerary->media()
-            ->where('collection', 'itinerary_images')
-            ->findOrFail($mediaId);
+        $sourceImage = $this->availableItineraryImages($itinerary)->firstWhere('id', (int) $mediaId);
+        abort_unless($sourceImage, 404);
+        $image = $this->referenceItineraryImage($itinerary, $sourceImage);
 
         $this->markCoverImage($itinerary, $image);
 
@@ -274,9 +273,8 @@ class ItineraryController extends Controller
                 ->where('itinerary_id', $itinerary->id))
             ->firstOrFail();
 
-        $image = $itinerary->media()
-            ->where('collection', 'itinerary_images')
-            ->findOrFail($validated['media_id']);
+        $image = $this->availableItineraryImages($itinerary)->firstWhere('id', (int) $validated['media_id']);
+        abort_unless($image, 404);
 
         $dayItem->image = $image->path;
         $dayItem->save();
@@ -284,6 +282,94 @@ class ItineraryController extends Controller
         return response()->json([
             'message' => 'Day item image selected.',
             'url' => '/storage/' . ltrim($image->path, '/'),
+        ]);
+    }
+
+    private function availableItineraryImages(Itinerary $itinerary)
+    {
+        $destinations = $itinerary->destinations;
+        $destinationIds = $destinations->pluck('id');
+        $relatedItineraryIds = DB::table('itinerary_destination')
+            ->whereIn('destination_id', $destinationIds)
+            ->pluck('itinerary_id')
+            ->push($itinerary->id)
+            ->unique()
+            ->values();
+        $sharedPathPrefixes = $destinations->flatMap(function ($destination) {
+            $slug = \Illuminate\Support\Str::slug($destination->name);
+
+            return [
+                'crm/destinations/'.$destination->id.'-'.$slug.'/',
+                'crm/destinations/'.$slug.'/itineraries/',
+            ];
+        });
+
+        $itineraryImages = Media::query()
+            ->where('model_type', $itinerary->getMorphClass())
+            ->whereIn('model_id', $relatedItineraryIds)
+            ->where('collection', 'itinerary_images')
+            ->orderByDesc('updated_at')
+            ->orderByDesc('id')
+            ->get()
+            ->filter(function (Media $image) use ($itinerary, $sharedPathPrefixes) {
+                if (data_get($image->custom_properties, 'shared_media_id')) {
+                    return false;
+                }
+
+                if ((int) $image->model_id === (int) $itinerary->id) {
+                    return true;
+                }
+
+                return $sharedPathPrefixes->contains(
+                    fn (string $prefix) => \Illuminate\Support\Str::startsWith($image->path, $prefix)
+                );
+            });
+
+        $currentCoverIds = $itinerary->media()
+            ->where('collection', 'itinerary_images')
+            ->get()
+            ->filter(fn (Media $image) => data_get($image->custom_properties, 'is_cover'))
+            ->map(fn (Media $image) => (int) (data_get($image->custom_properties, 'shared_media_id') ?? $image->id))
+            ->all();
+
+        return $itineraryImages
+            ->each(function (Media $image) use ($currentCoverIds) {
+                $properties = $image->custom_properties ?? [];
+                if (in_array((int) $image->id, $currentCoverIds, true)) {
+                    $properties['is_cover'] = true;
+                } else {
+                    unset($properties['is_cover']);
+                }
+                $image->custom_properties = $properties ?: null;
+            })
+            ->sortByDesc(fn (Media $image) => (bool) data_get($image->custom_properties, 'is_cover'))
+            ->values();
+    }
+
+    private function referenceItineraryImage(Itinerary $itinerary, Media $sourceImage): Media
+    {
+        if ((int) $sourceImage->model_id === (int) $itinerary->id) {
+            return $sourceImage;
+        }
+
+        $existingReference = $itinerary->media()
+            ->where('collection', 'itinerary_images')
+            ->get()
+            ->first(fn (Media $image) => (int) data_get($image->custom_properties, 'shared_media_id') === (int) $sourceImage->id);
+        if ($existingReference) {
+            return $existingReference;
+        }
+
+        return $itinerary->media()->create([
+            'collection' => $sourceImage->collection,
+            'disk' => $sourceImage->disk,
+            'path' => $sourceImage->path,
+            'original_name' => $sourceImage->original_name,
+            'file_name' => $sourceImage->file_name,
+            'mime_type' => $sourceImage->mime_type,
+            'size' => $sourceImage->size,
+            'custom_properties' => ['shared_media_id' => $sourceImage->id],
+            'uploaded_by' => $sourceImage->uploaded_by,
         ]);
     }
 
@@ -772,6 +858,11 @@ class ItineraryController extends Controller
             'packageTheme',
             'packages',
         ])->findOrFail($id);
+        $itineraryCoverImage = $itinerary->media()
+            ->where('collection', 'itinerary_images')
+            ->get()
+            ->first(fn (Media $image) => (bool) data_get($image->custom_properties, 'is_cover'))
+            ?->path;
 
         $package = $itinerary->packages->sortByDesc('id')->first();
         $pricingItems = PackageDayItem::with(['hotels', 'hotelDetail', 'price'])
@@ -829,7 +920,8 @@ class ItineraryController extends Controller
             'organisationSettings',
             'packageComments',
             'selectedPriceOption',
-            'packageTotal'
+            'packageTotal',
+            'itineraryCoverImage'
         ));
     }
 

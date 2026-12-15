@@ -29,7 +29,7 @@
                                         @endif
                                         <span style="color:#FF9900; padding-left:10px;"></span>
                                     </div>
-                                    <div class="eventcontent">{!! $item->description ?? '' !!}</div>
+                                    <div class="eventcontent">{!! strip_tags($item->description ?? '' )!!}</div>
                                 </td>
                             </tr>
                         </tbody>
@@ -188,7 +188,7 @@
                                         </table>
                                     </div>
                                     <div class="eventcontent">
-                                        {{ trim(preg_replace('/\s+/', '', html_entity_decode(strip_tags($item->description ?? '')))) }}
+                                        {!! (strip_tags($item->description ?? '')) !!}
                                     </div>
                                 </td>
                             </tr>
@@ -212,7 +212,7 @@
                                                 aria-hidden="true"></i></div> {{ $item->name ?? '' }}
                                         <span style="color:#FF9900; padding-left:10px;"></span>
                                     </div>
-                                    <div class="eventcontent">{!! $item->description ?? '' !!}</div>
+                                    <div class="eventcontent">{!! strip_tags($item->description ?? '' ) !!}</div>
                                 </td>
                             </tr>
                         </tbody>
@@ -241,7 +241,7 @@
                                                 aria-hidden="true"></i></div> {{ $item->name ?? '' }}
                                         <span style="color:#FF9900; padding-left:10px;"></span>
                                     </div>
-                                    <div class="eventcontent">{!! $item->description ?? '' !!}</div>
+                                    <div class="eventcontent">{!!  strip_tags($item->description ?? '' ) !!}</div>
                                 </td>
                             </tr>
                         </tbody>
@@ -265,7 +265,7 @@
                                                 aria-hidden="true"></i></div> {{ $item->name ?? '' }} <span
                                             style="color:#FF9900; padding-left:10px;"></span>
                                     </div>
-                                    <div class="eventcontent">{!! $item->description ?? '' !!}</div>
+                                    <div class="eventcontent">{!! strip_tags($item->description ?? '') !!}</div>
                                 </td>
                             </tr>
                         </tbody>
@@ -297,7 +297,7 @@
                                                 aria-hidden="true"></i></div> {{ $item->name ?? '' }} <span
                                             style="color:#FF9900; padding-left:10px;"></span>
                                     </div>
-                                    <div class="eventcontent">{!! $item->description ?? '' !!}</div>
+                                    <div class="eventcontent">{!! strip_tags($item->description ?? '') !!}</div>
 
                                 </td>
                             </tr>
@@ -335,7 +335,7 @@
                                                 aria-hidden="true"></i></div> {{ $item->name ?? ''}} <span
                                             style="color:#FF9900; padding-left:10px;"></span>
                                     </div>
-                                    <div class="eventcontent">{!! $item->description ?? '' !!}</div>
+                                    <div class="eventcontent">{!! strip_tags($item->description ?? '') !!}</div>
                                 </td>
                             </tr>
                         </tbody>
@@ -352,7 +352,7 @@
                                         <div class="heading">
                                             {{ $item->name ?? 'No Subject' }}
                                         </div>
-                                        {{ $item->description ?? '' }}
+                                        {{ strip_tags($item->description ?? '') }}
                                     </td>
                                 </tr>
                             </tbody>
