@@ -51,7 +51,7 @@ class QueryController extends Controller
 
             if ($request->filled('startDate')) {
                 try {
-                    $startDate = Carbon::createFromFormat('d-m-Y', $request->startDate);
+                    $startDate = Carbon::parse($request->startDate);
                     $queryBuilder->whereDate('startDate', '>=', $startDate->format('Y-m-d'));
                 } catch (Exception $e) {
                     // Ignore an invalid date filter.
@@ -60,7 +60,7 @@ class QueryController extends Controller
 
             if ($request->filled('endDate')) {
                 try {
-                    $endDate = Carbon::createFromFormat('d-m-Y', $request->endDate);
+                    $endDate = Carbon::parse($request->endDate);
                     $queryBuilder->whereDate('startDate', '<=', $endDate->format('Y-m-d'));
                 } catch (Exception $e) {
                     // Ignore an invalid date filter.
@@ -111,7 +111,7 @@ class QueryController extends Controller
 
             if ($request->filled('startDate')) {
                 try {
-                    $startDate = Carbon::createFromFormat('d-m-Y', $request->startDate);
+                    $startDate = Carbon::parse($request->startDate);
                     $countQuery->whereDate('startDate', '>=', $startDate->format('Y-m-d'));
                 } catch (Exception $e) {
                     // Ignore an invalid date filter.
@@ -120,7 +120,7 @@ class QueryController extends Controller
 
             if ($request->filled('endDate')) {
                 try {
-                    $endDate = Carbon::createFromFormat('d-m-Y', $request->endDate);
+                    $endDate = Carbon::parse($request->endDate);
                     $countQuery->whereDate('startDate', '<=', $endDate->format('Y-m-d'));
                 } catch (Exception $e) {
                     // Ignore an invalid date filter.
@@ -207,6 +207,98 @@ class QueryController extends Controller
             ]);
         }
     }
+
+    public function export(Request $request)
+    {
+        $user = Auth::user();
+        $queries = Query::with(['status', 'originCity', 'destinationCity', 'assignedUser']);
+
+        if ($user->role_id != 1 && $user->show_query_status != 2) {
+            if ($user->show_query_status == 0) {
+                $queries->where('assignTo', $user->id);
+            } elseif ($user->show_query_status == 1) {
+                $queries->where('statusId', 5);
+            }
+        }
+
+        if ($request->filled('statusId')) {
+            $queries->where('statusId', $request->statusId);
+        }
+
+        foreach (['startDate' => '>=', 'endDate' => '<='] as $dateFilter => $operator) {
+            if ($request->filled($dateFilter)) {
+                try {
+                    $date = Carbon::parse($request->input($dateFilter));
+                    $queries->whereDate('startDate', $operator, $date->toDateString());
+                } catch (Exception $e) {
+                    // Ignore an invalid date filter, as the listing does.
+                }
+            }
+        }
+
+        if ($request->filled('searchcity')) {
+            $queries->where('destination', $request->searchcity);
+        }
+
+        if ($request->filled('searchusers')) {
+            $queries->where('assignTo', $request->searchusers);
+        }
+
+        if ($request->filled('searchsource')) {
+            $queries->where('leadSource', $request->searchsource);
+        }
+
+        if ($request->filled('keyword')) {
+            $keyword = trim($request->keyword);
+            $queries->where(function ($query) use ($keyword) {
+                $query->where('submitName', 'like', '%' . $keyword . '%')
+                    ->orWhere('name', 'like', '%' . $keyword . '%')
+                    ->orWhere('email', 'like', '%' . $keyword . '%')
+                    ->orWhere('mobile', 'like', '%' . $keyword . '%');
+
+                if (ctype_digit($keyword)) {
+                    $query->orWhere('id', (int) $keyword);
+                }
+            });
+        }
+
+        return response()->streamDownload(function () use ($queries) {
+            $handle = fopen('php://output', 'w');
+            fputcsv($handle, [
+                'Query ID', 'Client', 'Submitted By', 'Email', 'Mobile', 'Origin',
+                'Destination', 'Start Date', 'End Date', 'Adults', 'Children',
+                'Infants', 'Lead Source', 'Assigned To', 'Status', 'Details',
+            ]);
+
+            $queries->orderBy('id')->chunk(500, function ($batch) use ($handle) {
+                foreach ($batch as $query) {
+                    fputcsv($handle, [
+                        $query->id,
+                        $query->name,
+                        $query->submitName,
+                        $query->email,
+                        $query->mobile,
+                        $query->originCity->name ?? '',
+                        $query->destinationCity->name ?? '',
+                        $query->startDate,
+                        $query->endDate,
+                        $query->adult,
+                        $query->child,
+                        $query->infant,
+                        $query->leadSource,
+                        $query->assignedUser->name ?? '',
+                        $query->status->name ?? '',
+                        $query->details,
+                    ]);
+                }
+            });
+
+            fclose($handle);
+        }, 'queries-' . now()->format('Y-m-d') . '.csv', [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
+    }
+
     // public function index(Request $request)
     // {
     //     try {

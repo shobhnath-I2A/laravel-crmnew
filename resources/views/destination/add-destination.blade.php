@@ -21,6 +21,19 @@
                         @enderror
                     </div>
                 </div>
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label for="type">Type<span class="redmtext">*</span></label>
+                        <select id="type" name="type" class="form-control" required>
+                            <option value="">Select type</option>
+                            <option value="domestic" {{ old('type', $destination->type ?? '') === 'domestic' ? 'selected' : '' }}>Domestic</option>
+                            <option value="international" {{ old('type', $destination->type ?? '') === 'international' ? 'selected' : '' }}>International</option>
+                        </select>
+                        @error('type')
+                            <div class="text-danger">{{ $message }}</div>
+                        @enderror
+                    </div>
+                </div>
             </div>
         </div>
         <div class="modal-footer">

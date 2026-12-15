@@ -196,7 +196,9 @@
             <source src="{{ asset('assets/sounds/notification.mp3') }}" type="audio/mpeg">
         </audio>
         <div id="notificationContainer" class="notification-container"></div>
-        <a href="display.html?ga=company-expense" title=""style="position:relative; padding-top: 5px; padding-right:0px;" data-toggle="tooltip" data-placement="bottom" data-original-title="Company Expense">
+        <a href="{{ route('company-expense.index') }}"
+            title="" style="position:relative; padding-top: 5px; padding-right:0px;" data-toggle="tooltip"
+            data-placement="bottom" data-original-title="Company Expense">
             <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="19px" height="19px" viewBox="0 0 14 14" version="1.1">
                 <g id="icon-sales-activity" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
                     <rect id="Rectangle" fill-opacity="0.01" fill="#FFFFFF" opacity="0.01" x="0" y="0" width="14" height="14"></rect>

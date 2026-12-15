@@ -22,6 +22,7 @@
                                             <thead>
                                                 <tr>
                                                     <th width="32%">Name</th>
+                                                    <th width="15%">Type</th>
                                                     <th width="15%">Status</th>
                                                     <th width="1%">Action</th>
                                                 </tr>
@@ -39,6 +40,7 @@
                                                                 </tbody>
                                                             </table>
                                                         </td>
+                                                        <td>{{ ucfirst($destination->type ?? 'unclassified') }}</td>
                                                         <td width="1%" align="left">
                                                             <span class="badge {{ $destination->status == 1 ? 'badge-success' : 'badge-danger' }}">{{ $destination->status == 1 ? 'Active' : 'Inactive' }}</span>
                                                         </td>

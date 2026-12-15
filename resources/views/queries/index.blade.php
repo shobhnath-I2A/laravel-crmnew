@@ -20,9 +20,8 @@
                                         Options <i class="fa fa-angle-down" aria-hidden="true"></i>
                                     </button>
                                     <div class="dropdown-menu" style="position: absolute; transform: translate3d(1222px, 224px, 0px); top: 0px; left: 0px; will-change: transform;" x-placement="bottom-start">
-                                        <a class="dropdown-item" style="cursor:pointer;" href="client-Import.xls" target="_blank">Download Excel Format</a>
                                         <a class="dropdown-item" style="cursor:pointer;" onclick="loadpop('Import',this,'400px')" data-toggle="modal" data-target=".bs-example-modal-center" popaction="action=importFBleads">Import Excel</a>
-                                        <a class="dropdown-item" style="cursor:pointer;" href="http://localhost:8081/crmreview/exportQuery.php?startDate=&endDate=&statusid=&searchcity=&searchsource=&searchconfirmproposal=&searchusers=&keyword=&keyword=" target="_blank">Export Data</a>
+                                        <a class="dropdown-item" href="{{ route('queries.export', request()->only(['startDate', 'endDate', 'statusId', 'searchcity', 'searchsource', 'searchusers', 'keyword'])) }}" target="_blank">Export Data</a>
                                     </div>
                                 </div>
                                 <div>

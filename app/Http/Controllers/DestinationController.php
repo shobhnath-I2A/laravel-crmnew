@@ -49,7 +49,8 @@ class DestinationController extends Controller
 
         try {
             $validated = $request->validate([
-                'name' => 'required|string|max:225|unique:destinations,name'
+                'name' => 'required|string|max:225|unique:destinations,name',
+                'type' => ['required', Rule::in(['domestic', 'international'])],
             ]);
             $validated['status'] = (int) $request->input('status', 1);
             $validated['created_by'] = auth()->id();
@@ -113,9 +114,9 @@ class DestinationController extends Controller
             $destination = Destination::findOrFail($id);
 
             $validated = $request->validate([
-                'name' => 'required|string|max:225', Rule::unique('destinations', 'name')->ignore($id),
+                'name' => ['required', 'string', 'max:225', Rule::unique('destinations', 'name')->ignore($id)],
+                'type' => ['required', Rule::in(['domestic', 'international'])],
                 'status' => 'nullable|boolean'
-
             ]);
 
             $validated['name'] = ucwords(strtolower($request->name));

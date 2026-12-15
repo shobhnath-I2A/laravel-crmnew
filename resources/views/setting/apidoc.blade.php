@@ -23,15 +23,15 @@
                                         <td colspan="2">
                                             <div
                                                 style="background-color:#f7f7f7; border:2px dashed #ccc; padding:30px; color:#000000;">
-                                                function getHotelApiData($url,$jsonPost,$apiKey){<br>
+                                                function getHotelApiData($url,$jsonPost,$apiKey = null){<br>
                                                 $crl = curl_init($url);<br>
                                                 curl_setopt($crl, CURLOPT_RETURNTRANSFER, true);<br>
-                                                curl_setopt($crl, CURLINFO_HEADER_OUT, true);<br>
+                                                curl_setopt($crl, CURLOPT_HTTPHEADER, ['Content-Type: application/json', 'Accept: application/json']);<br>
                                                 curl_setopt($crl, CURLOPT_POST, true);<br>
-                                                curl_setopt($crl, CURLOPT_POSTFIELDS, json_decode($jsonPost)); <br>
-                                                return $result = curl_exec($crl);<br>
+                                                curl_setopt($crl, CURLOPT_POSTFIELDS, $jsonPost); <br>
+                                                $result = curl_exec($crl);<br>
                                                 curl_close($crl);<br>
-
+                                                return $result;<br>
                                                 }</div>
                                         </td>
                                     </tr>
@@ -50,16 +50,15 @@
                                         <td colspan="2">
                                             <div
                                                 style="background-color:#f7f7f7; border:2px dashed #ccc; padding:30px; color:#000000;">
-                                                <p>$apiKey='1';<br>
-                                                $TokenId='1';<br>
-                                                $url = "https://crm2.i2a.co/API/destinationlist.php"; </p>
+                                                <p>$TokenId='1';<br>
+                                                $url = "{{ url('/api/destinationlist.php') }}"; </p>
                                                 <p> $jsonPost = '{<br>
 											    "EndUserIp": "'.$_SERVER['REMOTE_ADDR'].'",<br>
                                                     "type": "domestic",<br>
                                                     "TokenId": "'.$TokenId.'"<br>
                                                     }';<br>
                                                     <br>
-                                                    $getdata=getHotelApiData($url,$jsonPost,$apiKey);
+                                                    $getdata=getHotelApiData($url,$jsonPost);
                                                 </p>
                                                 <p> echo '&lt;pre&gt;';<br>
                                                     print_r($getdata);</p>
@@ -86,7 +85,7 @@
                                                 style="background-color:#f7f7f7; border:2px dashed #ccc; padding:30px; color:#000000;">
                                                 <p>$apiKey='1';<br>
                                                 $TokenId='1'; <br>
-                                                $url = "https://crm2.i2a.co/API/packagelist.php"; </p>
+                                                $url = "{{ url('/API/packagelist.php') }}"; </p>
                                                 <p> $jsonPost = '{<br>
 											    "EndUserIp": "'.$_SERVER['REMOTE_ADDR'].'",<br>
                                                     "searchdestination": "",<br>
@@ -119,7 +118,7 @@
                                                 style="background-color:#f7f7f7; border:2px dashed #ccc; padding:30px; color:#000000;">
                                                 <p>$apiKey='1';<br>
                                                 $TokenId='1'; <br>
-                                                $url = "https://crm2.i2a.co/API/packagedetails.php"; </p>
+                                                $url = "{{ url('/API/packagedetails.php') }}"; </p>
                                                 <p> $jsonPost = '{<br>
 											    "EndUserIp": "'.$_SERVER['REMOTE_ADDR'].'",<br>
                                                     "type": "domestic",<br>
@@ -150,7 +149,7 @@
                                                 style="background-color:#f7f7f7; border:2px dashed #ccc; padding:30px; color:#000000;">
                                                 <p>$apiKey='1';<br>
                                                 $TokenId='1';<br>
-                                                $url = "https://crm2.i2a.co/API/cmspages.php"; </p>
+                                                $url = "{{ url('/API/cmspages.php') }}"; </p>
                                                 <p>$jsonPost = '{<br>
 											    "EndUserIp": "'.$_SERVER['REMOTE_ADDR'].'",<br>
                                                 "slug": "home-about-content" <br>

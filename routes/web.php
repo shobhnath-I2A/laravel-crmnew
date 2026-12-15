@@ -49,6 +49,7 @@ use App\Http\Controllers\ClientGroupController;
 use App\Http\Controllers\MarketingDashboardController;
 use App\Http\Controllers\EmailTemplateController;
 use App\Http\Controllers\LandingPageController;
+use App\Http\Controllers\CompanyExpenseController;
 
 Route::get('/shared-itinerary/{token}', [ShareItineraryController::class, 'publicShow'])
     ->middleware('throttle:60,1')
@@ -125,6 +126,9 @@ Route::middleware(['auth', 'verified', 'restrict.ip'])->group(function () {
     Route::post('itineraries/insert/{itinerary}', [ItineraryController::class, 'insertToQuery'])
         ->name('itineraries.insert.to.query');
 
+    Route::get('/queries/export', [QueryController::class, 'export'])
+        ->middleware('module.permission:Query,view')
+        ->name('queries.export');
     permissionResource('queries', QueryController::class, 'Query');
     permissionResource('clients', ClientController::class, 'Client');
     permissionResource('package-query', LeadController::class, 'PackageQuery');
@@ -409,3 +413,4 @@ require __DIR__.'/auth.php';
 require __DIR__.'/report.php';
 require __DIR__.'/query-workflow.php';
 require __DIR__.'/admin-website.php';
+require __DIR__.'/company-expenses.php';

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Destination extends Model
 {
     protected $table = 'destinations';
-    protected $fillable = ['name', 'status', 'created_by'];
+    protected $fillable = ['name', 'type', 'status', 'created_by'];
 
     public function itineraries()
     {
