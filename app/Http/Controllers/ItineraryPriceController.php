@@ -41,12 +41,13 @@ class ItineraryPriceController extends Controller
         $billingType = 1;
         $gstType = 0;
 
-        $cgst = 9;
-        $sgst = 10;
-        $igst = 0;
-        $tcs = 10;
-        $discount = 0;
-        $extraMarkup = 74;
+        $cgst = (float) $itinerary->cgst_percent;
+        $sgst = (float) $itinerary->sgst_percent;
+        $igst = (float) $itinerary->igst_percent;
+        $tcs = (float) $itinerary->tcs_percent;
+        $discount = (float) $itinerary->total_discount;
+        $baseMarkupPercent = (float) $itinerary->base_markup_percent;
+        $extraMarkup = (float) $itinerary->extra_markup;
 
         [
             'withoutHotelGross' => $withoutHotelGross,
@@ -75,6 +76,7 @@ class ItineraryPriceController extends Controller
         $tcsAmount = ($baseAmount * $tcs) / 100;
 
         $billingTotal = $baseAmount
+            + ($baseAmount * $baseMarkupPercent / 100)
             + $extraMarkup
             + $cgstAmount
             + $sgstAmount
@@ -101,6 +103,7 @@ class ItineraryPriceController extends Controller
             'igst',
             'tcs',
             'discount',
+            'baseMarkupPercent',
             'extraMarkup',
             'baseAmount',
             'taxableAmount',
@@ -230,6 +233,45 @@ class ItineraryPriceController extends Controller
     public function update(Request $request, string $id)
     {
         //
+    }
+
+    public function updateBilling(Request $request, string $id)
+    {
+        $validated = $request->validate([
+            'cgst' => ['required', 'numeric', 'min:0', 'max:100'],
+            'sgst' => ['required', 'numeric', 'min:0', 'max:100'],
+            'igst' => ['required', 'numeric', 'min:0', 'max:100'],
+            'tcsPercent' => ['required', 'numeric', 'min:0', 'max:100'],
+            'totalDiscount' => ['required', 'numeric', 'min:0', 'max:999999999.99'],
+        ]);
+
+        $itinerary = Itinerary::findOrFail($id);
+        $itinerary->update([
+            'cgst_percent' => $validated['cgst'],
+            'sgst_percent' => $validated['sgst'],
+            'igst_percent' => $validated['igst'],
+            'tcs_percent' => $validated['tcsPercent'],
+            'total_discount' => $validated['totalDiscount'],
+        ]);
+
+        return redirect()
+            ->route('itineraries-price.index', $itinerary->id)
+            ->with('success', 'Billing rates updated successfully.');
+    }
+
+    public function updateMarkup(Request $request, string $id)
+    {
+        $validated = $request->validate([
+            'base_markup_percent' => ['required', 'numeric', 'min:0', 'max:100'],
+            'extra_markup' => ['required', 'numeric', 'min:0', 'max:999999999.99'],
+        ]);
+
+        $itinerary = Itinerary::findOrFail($id);
+        $itinerary->update($validated);
+
+        return redirect()
+            ->route('itineraries-price.index', $itinerary->id)
+            ->with('success', 'Extra markup updated successfully.');
     }
 
     /**

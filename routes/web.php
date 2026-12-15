@@ -166,6 +166,14 @@ Route::middleware(['auth', 'verified', 'restrict.ip'])->group(function () {
     Route::get('/itineraries-price/{id}', [ItineraryPriceController::class, 'index'])
         ->name('itineraries-price.index');
 
+    Route::post('/itineraries-price/{id}/billing', [ItineraryPriceController::class, 'updateBilling'])
+        ->middleware('module.permission:Itinerary,edit')
+        ->name('itineraries-price.billing.update');
+
+    Route::post('/itineraries-price/{id}/markup', [ItineraryPriceController::class, 'updateMarkup'])
+        ->middleware('module.permission:Itinerary,edit')
+        ->name('itineraries-price.markup.update');
+
     Route::get('/pricing/{item}/edit', [ItineraryPriceController::class, 'edit'])
         ->name('pricing.edit');
 

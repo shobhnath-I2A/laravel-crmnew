@@ -38,6 +38,13 @@ class TravelWorkflowRegressionTest extends TestCase
         Schema::create('itineraries', function (Blueprint $t) {
             $t->id(); $t->unsignedBigInteger('queryId')->default(0); $t->string('name');
             $t->integer('status')->default(0); $t->integer('accepted_hotel_option')->nullable(); $t->timestamps();
+            $t->decimal('cgst_percent', 5, 2)->default(9);
+            $t->decimal('sgst_percent', 5, 2)->default(10);
+            $t->decimal('igst_percent', 5, 2)->default(0);
+            $t->decimal('tcs_percent', 5, 2)->default(10);
+            $t->decimal('total_discount', 12, 2)->default(0);
+            $t->decimal('base_markup_percent', 5, 2)->default(0);
+            $t->decimal('extra_markup', 12, 2)->default(0);
         });
         Schema::create('itinerary_destination', function (Blueprint $t) {
             $t->id(); $t->unsignedBigInteger('itinerary_id'); $t->unsignedBigInteger('destination_id'); $t->timestamps();
@@ -84,6 +91,63 @@ class TravelWorkflowRegressionTest extends TestCase
             $this->get($url)->assertRedirect('/login');
         }
         $this->getJson('/test-mail')->assertNotFound();
+    }
+    public function test_itinerary_billing_rates_and_discount_are_saved_per_itinerary(): void
+    {
+        $user = $this->staff();
+        $itinerary = Itinerary::create(['name' => 'Taxable itinerary', 'queryId' => 0, 'status' => 1]);
+        $url = '/itineraries-price/'.$itinerary->id.'/billing';
+        $this->actingAs($user)->post($url, [
+            'cgst' => '2.5',
+            'sgst' => '3.5',
+            'igst' => '1',
+            'tcsPercent' => '5',
+            'totalDiscount' => '150.75',
+        ])->assertRedirect('/itineraries-price/'.$itinerary->id);
+
+        $this->assertDatabaseHas('itineraries', [
+            'id' => $itinerary->id,
+            'cgst_percent' => 2.5,
+            'sgst_percent' => 3.5,
+            'igst_percent' => 1,
+            'tcs_percent' => 5,
+            'total_discount' => 150.75,
+        ]);
+
+        $this->postJson($url, [
+            'cgst' => '101',
+            'sgst' => '3.5',
+            'igst' => '1',
+            'tcsPercent' => '5',
+            'totalDiscount' => '150.75',
+        ])->assertUnprocessable()->assertJsonValidationErrors('cgst');
+        $this->assertSame(2.5, (float) $itinerary->fresh()->cgst_percent);
+    }
+
+    public function test_itinerary_markup_values_are_saved_and_validated(): void
+    {
+        $user = $this->staff();
+        $itinerary = Itinerary::create(['name' => 'Marked-up itinerary', 'queryId' => 0, 'status' => 1]);
+        $url = '/itineraries-price/'.$itinerary->id.'/markup';
+
+        $this->actingAs($user)->post($url, [
+            'base_markup_percent' => '7.5',
+            'extra_markup' => '125.50',
+        ])->assertRedirect('/itineraries-price/'.$itinerary->id);
+
+        $this->assertDatabaseHas('itineraries', [
+            'id' => $itinerary->id,
+            'base_markup_percent' => 7.5,
+            'extra_markup' => 125.5,
+        ]);
+
+        $this->postJson($url, [
+            'base_markup_percent' => '101',
+            'extra_markup' => '-1',
+        ])->assertUnprocessable()
+            ->assertJsonValidationErrors(['base_markup_percent', 'extra_markup']);
+        $this->assertSame(7.5, (float) $itinerary->fresh()->base_markup_percent);
+        $this->assertSame(125.5, (float) $itinerary->fresh()->extra_markup);
     }
     public function test_visibility_scope_defaults_to_assigned_queries(): void
     {

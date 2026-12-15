@@ -25,6 +25,13 @@ class Itinerary extends Model
         'status',
         'accepted_hotel_option',
         'created_by',
+        'cgst_percent',
+        'sgst_percent',
+        'igst_percent',
+        'tcs_percent',
+        'total_discount',
+        'base_markup_percent',
+        'extra_markup',
     ];
 
     protected $casts = [

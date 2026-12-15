@@ -27,7 +27,8 @@
                         <div class="col-md-12 col-xl-12">
                             <div class="card">
                                 <div class="card-body" style="padding:10px;">
-                                    <form class="custom-validation" id="billingformsave" target="actoinfrm" novalidate="" method="post" enctype="multipart/form-data">
+                                    <form class="custom-validation" id="billingformsave" action="{{ route('itineraries-price.billing.update', $itinerary->id) }}" novalidate method="post">
+                                        @csrf
                                         <table class="table table-hover mb-0">
                                             <thead>
                                                 <tr>
@@ -222,11 +223,11 @@
                                                             <div align="right" style="display:none;">
                                                                 <span style="font-size:13px; color:#666666;">Without Hotel - Total</span><br>₹ 819.8</div>
 
-                                                            <div align="right" style="width:150px;">
+                                                            <div align="right">
                                                                 <span style="font-size:13px; color:#000; margin-bottom: 5px; display: block;">Extra
-                                                                    Markup - <!--?php echo $currency_symbol; ?-->74</span>
+                                                                    Markup - {{ $baseMarkupPercent + 0 }}% (₹ {{ number_format($extraMarkup, 2) }})</span>
                                                             </div>
-                                                            <a style="padding: 2px 10px; font-size: 12px; background-color: #059a7f; color: #fff !important; border-radius: 2px; top: -3px; position: relative; cursor:pointer; float:right;" onclick="loadpop('Add Extra Markup',this,'400px')" data-toggle="modal" data-target=".bs-example-modal-center" popaction="action=packageextramarkup&amp;pid=108998">
+                                                            <a style="padding: 2px 10px; font-size: 12px; background-color: #059a7f; color: #fff !important; border-radius: 2px; top: -3px; position: relative; cursor:pointer; float:right;" data-toggle="modal" data-target="#extraMarkupModal">
                                                                 <i class="fa fa-pencil" aria-hidden="true"></i> Update</a>
                                                         </td>
                                                     </tr>
@@ -240,10 +241,10 @@
                                                                         <th align="left"><strong>Service</strong></th>
                                                                         <th align="left"><strong>Price (₹ )</strong></th>
                                                                         <th align="left">Markup</th>
-                                                                        <th align="left"><strong>CGST (9%)</strong></th>
-                                                                        <th align="left"><strong>SGST (10%)</strong></th>
-                                                                        <th align="left"><strong>IGST (0%)</strong></th>
-                                                                        <th align="left"><strong>TCS (10%)</strong></th>
+                                                                        <th align="left"><strong>CGST ({{ $cgst + 0 }}%)</strong></th>
+                                                                        <th align="left"><strong>SGST ({{ $sgst + 0 }}%)</strong></th>
+                                                                        <th align="left"><strong>IGST ({{ $igst + 0 }}%)</strong></th>
+                                                                        <th align="left"><strong>TCS ({{ $tcs + 0 }}%)</strong></th>
                                                                         <th align="left"><strong>Discount</strong></th>
                                                                         <th align="left"><strong>Total</strong></th>
                                                                     </tr>
@@ -259,11 +260,6 @@
                                                                         </td>
                                                                         <td align="left">- </td>
                                                                         <td align="left">
-                                                                            <script>
-                                                                                $(document).ready(function() {
-                                                                                    $("#tcsPercent").val("5");
-                                                                                });
-                                                                            </script>
                                                                             181
                                                                         </td>
                                                                         <td align="left">-</td>
@@ -277,8 +273,10 @@
                                                                             $optionSgst = ($optionGross * $sgst) / 100;
                                                                             $optionIgst = ($optionGross * $igst) / 100;
                                                                             $optionTcs  = ($optionGross * $tcs) / 100;
+                                                                            $optionBaseMarkup = ($optionGross * $baseMarkupPercent) / 100;
 
                                                                             $optionTotal = $optionGross
+                                                                                + $optionBaseMarkup
                                                                                 + $extraMarkup
                                                                                 + $optionCgst
                                                                                 + $optionSgst
@@ -293,7 +291,7 @@
                                                                             </td>
 
                                                                             <td>{{ number_format($optionGross, 2) }}</td>
-                                                                            <td>{{ number_format($totalMarkup, 2) }}</td>
+                                                                            <td>{{ number_format($totalMarkup + $optionBaseMarkup + $extraMarkup, 2) }}</td>
                                                                             <td>{{ number_format($optionCgst, 2) }}</td>
                                                                             <td>{{ number_format($optionSgst, 2) }}</td>
                                                                             <td>{{ $optionIgst > 0 ? number_format($optionIgst, 2) : '-' }}</td>
@@ -311,7 +309,7 @@
                                                         </td>
                                                         <td width="5%" align="right">CGST&nbsp;% </td>
                                                         <td width="1%" align="right" style="font-size:18px;">
-                                                            <input name="cgst" type="number" min="0" class="form-control" id="cgst" value="{{ $cgst }}" style="width:80px;">
+                                                            <input name="cgst" type="number" min="0" max="100" step="0.01" class="form-control" id="cgst" value="{{ $cgst }}" style="width:80px;" required>
                                                         </td>
                                                     </tr>
                                                     <tr style=" border-top:1px solid #ededed;border-bottom:1px solid #ededed; font-size:15px; ">
@@ -319,7 +317,7 @@
                                                         </td>
                                                         <td width="5%" align="right">SGST&nbsp;%</td>
                                                         <td width="1%" align="right" style="font-size:18px;">
-                                                            <input name="sgst" type="number" min="0" class="form-control" id="sgst" value="{{ $sgst }}" style="width:80px;">
+                                                            <input name="sgst" type="number" min="0" max="100" step="0.01" class="form-control" id="sgst" value="{{ $sgst }}" style="width:80px;" required>
                                                         </td>
                                                     </tr>
                                                     <tr
@@ -328,7 +326,7 @@
                                                         </td>
                                                         <td width="5%" align="right">IGST&nbsp;%</td>
                                                         <td width="1%" align="right" style="font-size:18px;">
-                                                            <input name="igst" type="number" min="0" class="form-control" id="igst" value="{{ $igst }}" style="width:80px;">
+                                                            <input name="igst" type="number" min="0" max="100" step="0.01" class="form-control" id="igst" value="{{ $igst }}" style="width:80px;" required>
                                                         </td>
                                                     </tr>
                                                     <tr style=" border-top:1px solid #ededed;border-bottom:1px solid #ededed; font-size:15px; ">
@@ -336,7 +334,7 @@
                                                         </td>
                                                         <td width="5%" align="right">TCS&nbsp;%</td>
                                                         <td width="1%" align="right" style="font-size:18px;">
-                                                            <input name="tcsPercent" type="number" min="0"class="form-control" id="tcsPercent" value="{{ $tcs }}" readonly="" style="width:80px;">
+                                                            <input name="tcsPercent" type="number" min="0" max="100" step="0.01" class="form-control" id="tcsPercent" value="{{ $tcs }}" style="width:80px;" required>
                                                         </td>
                                                     </tr>
                                                     <tr style=" border-top:1px solid #ededed;border-bottom:2px solid #ededed; font-size:15px; ">
@@ -344,7 +342,7 @@
                                                         <td width="5%" align="right">
                                                             Discount </td>
                                                         <td width="1%" align="right" style="font-size:18px;">
-                                                            <input name="totalDiscount" type="number" min="0" class="form-control" id="totalDiscount" value="{{ $discount }}" style="width:80px;">
+                                                            <input name="totalDiscount" type="number" min="0" step="0.01" class="form-control" id="totalDiscount" value="{{ $discount }}" style="width:80px;" required>
                                                         </td>
                                                     </tr>
 
@@ -359,11 +357,41 @@
                                             <div style="text-align:right; margin-top:10px;">
                                                 <input name="Save" type="submit" value="Update Billing" id="savingbutton" class="btn btn-primary" style="padding: 10px 20px;" onclick="this.form.submit(); this.disabled=true; this.value='Saving...';">
                                             </div>
-                                            <input name="action" type="hidden" id="action" value="saveGSTpackagebuilder">
-                                            <input name="pid" type="hidden" value="108998">
-                                            <input name="changecussyes" id="changecussyes" type="hidden" value="0">
-                                            <input name="finalcostperperson" id="finalcostperperson" type="hidden" value="">
                                         </form>
+                                        <div class="modal fade" id="extraMarkupModal" tabindex="-1" role="dialog" aria-labelledby="extraMarkupModalLabel" aria-hidden="true">
+                                            <div class="modal-dialog modal-dialog-centered" role="document" style="max-width:400px;">
+                                                <div class="modal-content">
+                                                    <form method="POST" action="{{ route('itineraries-price.markup.update', $itinerary->id) }}">
+                                                        @csrf
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title" id="extraMarkupModalLabel">Add Extra Markup</h5>
+                                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                                <span aria-hidden="true">&times;</span>
+                                                            </button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <div class="form-group">
+                                                                <label for="baseMarkupPercent">Base Markup %</label>
+                                                                <input id="baseMarkupPercent" name="base_markup_percent" type="number" min="0" max="100" step="0.01" class="form-control" value="{{ old('base_markup_percent', $baseMarkupPercent) }}" required>
+                                                                @error('base_markup_percent')
+                                                                    <div class="text-danger">{{ $message }}</div>
+                                                                @enderror
+                                                            </div>
+                                                            <div class="form-group">
+                                                                <label for="extraMarkupAmount">Extra Markup</label>
+                                                                <input id="extraMarkupAmount" name="extra_markup" type="number" min="0" step="0.01" class="form-control" value="{{ old('extra_markup', $extraMarkup) }}" required>
+                                                                @error('extra_markup')
+                                                                    <div class="text-danger">{{ $message }}</div>
+                                                                @enderror
+                                                            </div>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="submit" class="btn btn-primary">Save</button>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
