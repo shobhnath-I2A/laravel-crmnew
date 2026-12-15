@@ -49,7 +49,6 @@ use App\Http\Controllers\ClientGroupController;
 use App\Http\Controllers\MarketingDashboardController;
 use App\Http\Controllers\EmailTemplateController;
 use App\Http\Controllers\LandingPageController;
-use App\Http\Controllers\CompanyExpenseController;
 
 Route::get('/shared-itinerary/{token}', [ShareItineraryController::class, 'publicShow'])
     ->middleware('throttle:60,1')
