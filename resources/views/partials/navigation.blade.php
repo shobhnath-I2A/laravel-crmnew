@@ -180,10 +180,8 @@
             </svg>
         </a>
         @endif
-        <a href="#" title="" style="position:relative; padding-top: 6px;" data-toggle="tooltip"
-            data-placement="bottom" data-original-title="Notification"
-            onclick="openusermenu();$('.usermenu').hide();$('.createnewmenu').hide();$('.createnotification').show();$('#loadnotificationscreate').load('loadnotificationscreate.php');"><i
-                class="fa fa-bell-o" aria-hidden="true"></i>
+        <a href="#" title="" style="position:relative; padding-top: 6px;" data-toggle="tooltip" data-placement="bottom" data-original-title="Notification" onclick="openusermenu();$('.usermenu').hide();$('.createnewmenu').hide();$('.createnotification').show();$('#loadnotificationscreate').load('loadnotificationscreate.php');">
+            <i class="fa fa-bell-o" aria-hidden="true"></i>
             <div class="topnotifications" style="display: block;">3</div>
         </a>
         <a style="position:relative; display:inline-block;">
@@ -196,20 +194,16 @@
             <source src="{{ asset('assets/sounds/notification.mp3') }}" type="audio/mpeg">
         </audio>
         <div id="notificationContainer" class="notification-container"></div>
-        <a href="{{ route('company-expense.index') }}"
-            title="" style="position:relative; padding-top: 5px; padding-right:0px;" data-toggle="tooltip"
-            data-placement="bottom" data-original-title="Company Expense">
+        <a href="{{ route('company-expense.index') }}" title="" style="position:relative; padding-top: 5px; padding-right:0px;" data-toggle="tooltip" data-placement="bottom" data-original-title="Company Expense">
             <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="19px" height="19px" viewBox="0 0 14 14" version="1.1">
                 <g id="icon-sales-activity" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
                     <rect id="Rectangle" fill-opacity="0.01" fill="#FFFFFF" opacity="0.01" x="0" y="0" width="14" height="14"></rect>
                     <g id="icon-group" class="unified360-valignimg" transform="translate(1.000000, 0.000000)" stroke="#000000">
                         <g id="Group-25-Copy" transform="translate(0.500000, 0.500000)">
-                            <path d="M8.12797546,0.8125 L10.2916667,0.8125 C10.5908209,0.8125 10.8333333,1.05501243 10.8333333,1.35416667 L10.8333333,12.4583333 C10.8333333,12.7574876 10.5908209,13 10.2916667,13 L0.541666667,13 C0.242512427,13 0,12.7574876 0,12.4583333 L0,1.35416667 C0,1.05501243 0.242512427,0.8125 0.541666667,0.8125 L0.541666667,0.8125 L2.69438171,0.8125"
-                                id="Rectangle-4"></path>
+                            <path d="M8.12797546,0.8125 L10.2916667,0.8125 C10.5908209,0.8125 10.8333333,1.05501243 10.8333333,1.35416667 L10.8333333,12.4583333 C10.8333333,12.7574876 10.5908209,13 10.2916667,13 L0.541666667,13 C0.242512427,13 0,12.7574876 0,12.4583333 L0,1.35416667 C0,1.05501243 0.242512427,0.8125 0.541666667,0.8125 L0.541666667,0.8125 L2.69438171,0.8125" id="Rectangle-4"></path>
                             <rect id="Rectangle-8" stroke-linecap="round" stroke-linejoin="round" x="2.70833333" y="0" width="5.41666667" height="1.625"></rect>
                             <path d="M1.89583333,5.42914206 L2.52198813,6.04041802 C2.54309154,6.06101997 2.57677825,6.06101997 2.59788166,6.04041802 L3.79166667,4.875" id="Path-2" stroke-linecap="round"></path>
-                            <path d="M1.89583333,9.22080872 L2.52198813,9.83208469 C2.54309154,9.85268664 2.57677825,9.85268664 2.59788166,9.83208469 L3.79166667,8.66666667"
-                                id="Path-2" stroke-linecap="round"></path>
+                            <path d="M1.89583333,9.22080872 L2.52198813,9.83208469 C2.54309154,9.85268664 2.57677825,9.85268664 2.59788166,9.83208469 L3.79166667,8.66666667" id="Path-2" stroke-linecap="round"></path>
                             <line x1="5.81063139" y1="5.28125" x2="8.80208333" y2="5.28125" id="Line-7"stroke-linecap="round" stroke-linejoin="round"></line>
                             <line x1="5.81063139" y1="9.07291667" x2="8.80208333" y2="9.07291667" id="Line-7" stroke-linecap="round" stroke-linejoin="round"></line>
                         </g>

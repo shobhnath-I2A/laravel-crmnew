@@ -49,9 +49,7 @@
                     </div>
                 </div>
             </div>
-
             <!-- TRAVEL DETAILS -->
-
             <div class="card shadow-sm mb-3">
                 <div class="card-header bg-light">
                     <strong>Travel Details</strong>
@@ -61,15 +59,11 @@
                         <div class="col-md-6 mb-3">
                             {{-- <label class="form-label">Travel Type</label> --}}
                             <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="radio" name="querytype" id="domestic"
-                                    value="Domestic" {{ old('querytype', 'Domestic') == 'Domestic' ? 'checked' : '' }}>
-
+                                <input class="form-check-input" type="radio" name="querytype" id="domestic" value="Domestic" {{ old('querytype', 'Domestic') == 'Domestic' ? 'checked' : '' }}>
                                 <label class="form-check-label" for="domestic"> Domestic </label>
                             </div>
                             <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="radio" name="querytype" id="international"
-                                    value="International" {{ old('querytype') == 'International' ? 'checked' : '' }}>
-
+                                <input class="form-check-input" type="radio" name="querytype" id="international" value="International" {{ old('querytype') == 'International' ? 'checked' : '' }}>
                                 <label class="form-check-label" for="international">
                                     International
                                 </label>
@@ -231,8 +225,7 @@
             </div>
             <!-- FOOTER BUTTONS -->
             <div class="text-end mb-3">
-                <button type="button" onclick="closeSidebar()"
-                    class="btn btn-secondary btn-lg waves-effect waves-light btn-primary-gray valid">
+                <button type="button" onclick="closeSidebar()" class="btn btn-secondary btn-lg waves-effect waves-light btn-primary-gray valid">
                     Cancel
                 </button>
                 <button type="submit" class="btn btn-primary">

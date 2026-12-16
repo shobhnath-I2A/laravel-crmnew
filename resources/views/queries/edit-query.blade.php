@@ -23,8 +23,7 @@
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Email <span class="redmtext">*</span></label>
-                            <input type="email" name="email" value="{{ old('email', $query->email ?? '') }}"
-                                class="form-control reqfield @error('email') is-invalid @enderror" required>
+                            <input type="email" name="email" value="{{ old('email', $query->email ?? '') }}" class="form-control reqfield @error('email') is-invalid @enderror" required>
                             @error('email')
                                 <div class="text-danger">{{ $message }} </div>
                             @enderror
@@ -43,8 +42,7 @@
                         </div>
                         <div class="col-md-10">
                             <label class="form-label">Client Name <span class="redmtext">*</span></label>
-                            <input type="text" name="name" value="{{ old('name', $query->name ?? '') }}"
-                                class="form-control reqfield @error('name') is-invalid @enderror" required>
+                            <input type="text" name="name" value="{{ old('name', $query->name ?? '') }}" class="form-control reqfield @error('name') is-invalid @enderror" required>
                             @error('name')
                                 <div class="text-danger">{{ $message }} </div>
                             @enderror
@@ -72,7 +70,6 @@
                                     International
                                 </label>
                             </div>
-
                             @error('querytype')
                                 <div class="text-danger">
                                     {{ $message }}
@@ -87,7 +84,6 @@
                             <label class="form-label">Origin <span class="redmtext">*</span></label>
                               <select name="origin" class="form-control reqfield">
                                 <option value="">Select Destination</option>
-
                                   @foreach($destinationList as $id => $name)
                                     <option value="{{ $id }}"
                                         {{ old('destination', $query->origin ?? '') == $id ? 'selected' : '' }}>
@@ -98,14 +94,11 @@
                             @error('origin')
                                 <div class="text-danger">{{ $message }} </div>
                             @enderror
-
                         </div>
-
                         <div class="col-md-6">
                             <label class="form-label">Destination <span class="redmtext">*</span></label>
                               <select name="destination" class="form-control reqfield">
                                 <option value="">Select Destination</option>
-
                                   @foreach($destinationList as $id => $name)
                                     <option value="{{ $id }}"
                                         {{ old('destination', $query->destination ?? '') == $id ? 'selected' : '' }}>
@@ -116,7 +109,6 @@
                             @error('destination')
                                 <div class="text-danger">{{ $message }} </div>
                             @enderror
-
                         </div>
                         <div class="col-md-6">
                            <label class="form-label"> From Date <span class="redmtext">*</span> </label>
@@ -127,7 +119,6 @@
                                 </div>
                             @enderror
                         </div>
-
                         <div class="col-md-6">
                             <label class="form-label"> To Date <span class="redmtext">*</span> </label>
                             <input type="date" name="endDate" id="endDate" value="{{ old('endDate', $query->endDate ?? '') }}" min="{{ date('Y-m-d') }}" class="form-control reqfield" >
@@ -140,9 +131,7 @@
                     </div>
                 </div>
             </div>
-
             <!-- PASSENGER DETAILS -->
-
             <div class="card shadow-sm mb-3">
                 <div class="card-header bg-light">
                     <strong>Passengers</strong>
@@ -151,8 +140,7 @@
                     <div class="row">
                         <div class="col-md-4">
                             <label>Adult <span class="redmtext">*</span></label>
-                            <input type="number" name="adult" value="{{ old('adult', $query->adult ?? '') }}" class="form-control reqfield" min="1"
-                                required>
+                            <input type="number" name="adult" value="{{ old('adult', $query->adult ?? '') }}" class="form-control reqfield" min="1" required>
                             @error('adult')
                                 <div class="text-danger">{{ $message }} </div>
                             @enderror
@@ -211,8 +199,7 @@
                         </div>
                         <div class="col-md-6">
                             <label>Service</label>
-                            <select id="serviceId" name="serviceId" class="form-control" displayname="country"
-                                autocomplete="off">
+                            <select id="serviceId" name="serviceId" class="form-control" displayname="country" autocomplete="off">
                                 <option value="0" {{ old('serviceId', $query->serviceId ?? '') == '0' ? 'selected' : '' }}>Select Service</option>
                                 <option value="5" {{ old('serviceId', $query->serviceId ?? '') == '5' ? 'selected' : '' }}>Activities only</option>
                                 <option value="3" {{ old('serviceId', $query->serviceId ?? '') == '3' ? 'selected' : '' }}>Flight only</option>

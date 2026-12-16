@@ -388,7 +388,7 @@ class QueryController extends Controller
                 'status',
                 'notes.author',
                 'itineraries' => function ($q) use ($status) {
-                    $q->with('addedBy');
+                    $q->with(['addedBy', 'packageTheme', 'destinations', 'media']);
 
                     if ((string) $status === '3') {
                         $q->where('status', 3);

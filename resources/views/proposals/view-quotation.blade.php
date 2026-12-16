@@ -45,12 +45,10 @@
                         </tr>
                         <tr>
                             <td align="left" valign="top" style="line-height:25px;">
-                                <table width="100%" border="1" cellpadding="5" cellspacing="0"
-                                    bordercolor="#CCCCCC" style="font-size:13px;">
+                                <table width="100%" border="1" cellpadding="5" cellspacing="0" bordercolor="#CCCCCC" style="font-size:13px;">
                                     <tbody>
                                         <tr>
-                                            <td colspan="4" bgcolor="#3187E6"
-                                                style="color:#FFFFFF; background-color:#000;"><strong>Query Details</strong></td>
+                                            <td colspan="4" bgcolor="#3187E6" style="color:#FFFFFF; background-color:#000;"><strong>Query Details</strong></td>
                                         </tr>
                                         <tr>
                                             <td width="25%"><strong>QueryId:</strong></td>
@@ -108,8 +106,7 @@
                                     bordercolor="#CCCCCC" style="font-size:13px;">
                                     <tbody>
                                         <tr>
-                                            <td colspan="2" bgcolor="#000000"
-                                                style="color:#FFFFFF; background-color:#000;"><strong>Itinerary Details</strong></td>
+                                            <td colspan="2" bgcolor="#000000" style="color:#FFFFFF; background-color:#000;"><strong>Itinerary Details</strong></td>
                                         </tr>
                                         @forelse ($dayItems as $day => $items)
                                             @php
@@ -187,8 +184,7 @@
             </div>
         </div>
         <div style="text-align:center; margin-top:20px;">
-            <a href="#" class="nav-link active show"
-                onclick="$('#shoquotionbox').hide();$('#popcontent').load('loadpopup.php?action=shareitinerary&amp;pid={{ $itinerary?->id ?? 0 }}');$('.modal-dialog').css('max-width','700px');"
+            <a href="#" class="nav-link active show" onclick="$('#shoquotionbox').hide();$('#popcontent').load('loadpopup.php?action=shareitinerary&amp;pid={{ $itinerary?->id ?? 0 }}');$('.modal-dialog').css('max-width','700px');"
                 style="width:300px; margin:auto; background-color:#000; color:#fff; border-radius:5px; font-size:14px; font-weight:600;">
                 Send To Email
             </a>

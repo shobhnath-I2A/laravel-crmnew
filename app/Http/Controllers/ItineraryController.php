@@ -944,12 +944,12 @@ class ItineraryController extends Controller
             $validated = $request->validate([
                 'queryId' => 'required|exists:queries,id',
             ]);
-
+            // dd( $validated);
             DB::beginTransaction();
 
             $userId = auth()->id();
-            $queryId = $validated['queryId'];
-            // dd($itinerary);
+            $queryId = (int) $validated['queryId'];
+            // dd($queryId);
             $itinerary->load([
                 'destinations',
                 'packages.dayItems.hotelDetail',

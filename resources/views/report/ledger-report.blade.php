@@ -11,20 +11,15 @@
                                 <table border=0 cellpadding=0 cellspacing=0>
                                     <tbody>
                                         <tr>
-                                            <td><input class="form-control hasDatepicker" id=startDate name=startDate
-                                                    readonly placeholder=From value=01-06-2025 style=width:130px></td>
-                                            <td style=padding-left:5px><input class="form-control hasDatepicker"
-                                                    id=endDate name=endDate readonly placeholder=From value=01-08-2025
-                                                    style=width:130px></td>
-                                            <td style=padding-left:5px><button type=submit
-                                                    class="btn btn-secondary btn-lg waves-effect waves-light"
-                                                    style="padding:6px 10px"><i class="fa fa-search" aria-hidden=true></i>
-                                                    Search</button></td>
-                                            <td><button type=button
-                                                    class="btn btn-secondary btn-lg waves-effect waves-light"
-                                                    style="padding:6px 10px;margin-left:10px" onclick=fnExcelReport()><i
-                                                        class="fa fa-download" aria-hidden=true></i> Export
-                                                    Report</button></td>
+                                            <td>
+                                                <input class="form-control hasDatepicker" id=startDate name=startDate readonly placeholder=From value=01-06-2025 style=width:130px></td>
+                                            <td style=padding-left:5px>
+                                                <input class="form-control hasDatepicker" id=endDate name=endDate readonly placeholder=From value=01-08-2025 style=width:130px></td>
+                                            <td style=padding-left:5px>
+                                                <button type=submit class="btn btn-secondary btn-lg waves-effect waves-light" style="padding:6px 10px"><i class="fa fa-search" aria-hidden=true></i> Search</button></td>
+                                            <td>
+                                                <button type=button class="btn btn-secondary btn-lg waves-effect waves-light" style="padding:6px 10px;margin-left:10px" onclick=fnExcelReport()><i class="fa fa-download" aria-hidden=true></i> Export Report</button>
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -38,8 +33,7 @@
                         <div class=card style=overflow:hidden>
                             <div class=card-body style=padding:0>
                                 <div class=table-responsive>
-                                    <table class="table table-hover mb-0"
-                                        style="border:1px solid #ddd;display:1none!important" id=headerTable>
+                                    <table class="table table-hover mb-0" style="border:1px solid #ddd;display:1none!important" id=headerTable>
                                         <thead>
                                             <tr>
                                                 <th>Sr. </th>
@@ -73,9 +67,9 @@
                                                 <td align=left valign=top>sa.@sa.com</td>
                                                 <td align=left valign=top></td>
                                                 <td align=left valign=top>sa.@sa.com</td>
-                                                <td align=left valign=top><a
-                                                        href="display.html?ga=query&amp;view=1&amp;id=126999"
-                                                        target=_blank>126999</a></td>
+                                                <td align=left valign=top>
+                                                    <a href="display.html?ga=query&amp;view=1&amp;id=126999" target=_blank>126999</a>
+                                                </td>
                                                 <td align=left valign=top style=text-transform:uppercase>28-07-2025</td>
                                                 <td align=left valign=top style=text-transform:uppercase>Mr. ASIF </td>
                                                 <td align=left valign=top style=text-transform:uppercase>Kuala lumpur
@@ -99,12 +93,12 @@
                                                 <td align=left valign=top>sa.@sa.com</td>
                                                 <td align=left valign=top></td>
                                                 <td align=left valign=top>sa.@sa.com</td>
-                                                <td align=left valign=top><a
-                                                        href="display.html?ga=query&amp;view=1&amp;id=126974"
-                                                        target=_blank>126974</a></td>
+                                                <td align=left valign=top>
+                                                    <a href="display.html?ga=query&amp;view=1&amp;id=126974" target=_blank>126974</a>
+                                                </td>
                                                 <td align=left valign=top style=text-transform:uppercase>24-07-2025</td>
-                                                <td align=left valign=top style=text-transform:uppercase>Mr. Sharan
-                                                    Sachdeva </td>
+                                                <td align=left valign=top style=text-transform:uppercase>Mr. Sharan Sachdeva
+                                                </td>
                                                 <td align=left valign=top style=text-transform:uppercase></td>
                                                 <td align=left valign=top style=text-transform:uppercase>3</td>
                                                 <td align=left valign=top style=text-transform:uppercase>18200</td>
@@ -125,9 +119,9 @@
                                                 <td align=left valign=top>sa.@sa.com</td>
                                                 <td align=left valign=top>9038000585</td>
                                                 <td align=left valign=top>sa.@sa.com</td>
-                                                <td align=left valign=top><a
-                                                        href="display.html?ga=query&amp;view=1&amp;id=126872"
-                                                        target=_blank>126872</a></td>
+                                                <td align=left valign=top>
+                                                    <a href="display.html?ga=query&amp;view=1&amp;id=126872" target=_blank>126872</a>
+                                                </td>
                                                 <td align=left valign=top style=text-transform:uppercase>24-07-2025</td>
                                                 <td align=left valign=top style=text-transform:uppercase>Mr. sujan datta
                                                 </td>

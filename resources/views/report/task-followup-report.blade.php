@@ -20,14 +20,16 @@
                                             <td style=padding-left:5px>
                                                 <input name=keyword class=form-control value="{{ request('keyword') }}" placeholder="Search by name, email, mobile" style=width:150px>
                                             </td>
-                                            <td style=padding-left:5px><select name=searchusers class=form-control style=width:130px>
+                                            <td style=padding-left:5px>
+                                                <select name=searchusers class=form-control style=width:130px>
                                                     <option value="">All Users</option>
                                                     @foreach ($users as $user)
                                                         <option value="{{ $user->id }}" @selected(request('searchusers') == $user->id)>
                                                             {{ $user->name }}
                                                         </option>
                                                     @endforeach
-                                                </select></td>
+                                                </select>
+                                            </td>
                                             <td style=padding-left:5px>
                                                 <button type=submit class="btn btn-secondary btn-lg waves-effect waves-light" style="padding:6px 10px"><i class="fa fa-search" aria-hidden=true></i> Search</button>
                                             </td>

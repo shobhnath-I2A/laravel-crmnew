@@ -11,35 +11,34 @@
                                 <table border=0 cellpadding=0 cellspacing=0>
                                     <tbody>
                                         <tr>
-                                            <td><input class="form-control hasDatepicker" id=startDate name=startDate
-                                                    readonly placeholder=From value="{{ request('startDate') }}" style=width:130px></td>
-                                            <td style=padding-left:5px><input class="form-control hasDatepicker"
-                                                    id=endDate name=endDate readonly placeholder=To value="{{ request('endDate') }}"
-                                                    style=width:130px></td>
-                                            <td style=padding-left:5px><input name=keyword class=form-control
-                                                    value="{{ request('keyword') }}"
-                                                    placeholder="query, payment, transaction id" style=width:150px>
+                                            <td>
+                                                <input class="form-control hasDatepicker" id=startDate name=startDate readonly placeholder=From value="{{ request('startDate') }}" style=width:130px></td>
+                                            <td style=padding-left:5px>
+                                                <input class="form-control hasDatepicker" id=endDate name=endDate readonly placeholder=To value="{{ request('endDate') }}" style=width:130px></td>
+                                            <td style=padding-left:5px>
+                                                <input name=keyword class=form-control value="{{ request('keyword') }}" placeholder="query, payment, transaction id" style=width:150px>
                                             </td>
-                                            <td style=padding-left:5px><select name=transectionType class=form-control
-                                                    style=width:130px>
+                                            <td style=padding-left:5px>
+                                                <select name=transectionType class=form-control style=width:130px>
                                                     <option value="">All Type</option>
                                                     <option value="Online" @selected(request('transectionType') === 'Online')>Online</option>
                                                     <option value="Cash" @selected(request('transectionType') === 'Cash')>Cash</option>
                                                     <option value="Checks" @selected(request('transectionType') === 'Checks')>Checks</option>
                                                     <option value="NEFT" @selected(request('transectionType') === 'NEFT')>NEFT</option>
                                                     <option value="Mobile Payment" @selected(request('transectionType') === 'Mobile Payment')>Mobile Payment</option>
-                                                </select></td>
-                                            <td style=padding-left:5px><select name=status class=form-control
+                                                </select>
+                                            </td>
+                                            <td style=padding-left:5px>
+                                                <select name=status class=form-control
                                                     style=width:130px>
                                                     <option value="">All Status</option>
                                                     <option value="1" @selected(request('status') === '1')>Paid</option>
                                                     <option value="2" @selected(request('status') === '2')>Scheduled</option>
                                                     <option value="3" @selected(request('status') === '3')>Overdue</option>
-                                                </select> </td>
-                                            <td style=padding-left:5px><button type=submit
-                                                    class="btn btn-secondary btn-lg waves-effect waves-light"
-                                                    style="padding:6px 10px"><i class="fa fa-search" aria-hidden=true></i>
-                                                    Search</button></td>
+                                                </select>
+                                            </td>
+                                            <td style=padding-left:5px>
+                                                <button type=submit class="btn btn-secondary btn-lg waves-effect waves-light" style="padding:6px 10px"><i class="fa fa-search" aria-hidden=true></i>Search</button></td>
                                             <td>&nbsp;</td>
                                         </tr>
                                     </tbody>

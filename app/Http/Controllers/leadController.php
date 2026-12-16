@@ -162,6 +162,7 @@ class LeadController extends Controller
     }
     public function convertToQuery(string $id)
     {
+        dd(Request);
         try {
             $lead = Lead::findOrFail($id);
 
