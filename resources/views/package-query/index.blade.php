@@ -16,12 +16,10 @@
                                             Create New
                                         </button>
                                     </a>
-
-
-                                    <a onclick="$('.searchquerymain').toggle();"><button type="button"
-                                            class="btn btn-secondary btn-lg waves-effect waves-light btn-primary-gray"
-                                            style="margin-bottom:10px;">
-                                            <i class="fa fa-filter" aria-hidden="true"></i> Filter</button></a>
+                                    <a onclick="$('.searchquerymain').toggle();">
+                                        <button type="button" class="btn btn-secondary btn-lg waves-effect waves-light btn-primary-gray" style="margin-bottom:10px;">
+                                        <i class="fa fa-filter" aria-hidden="true"></i> Filter</button>
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -30,9 +28,7 @@
                         <div class="col-md-12 col-xl-12" style="margin-left: 5px; margin-top: 35px;">
                             <div class="card" style="min-height:500px;">
                                 <div class="card-body" style="padding:0px;">
-
-                                    <div class="hideinmobile"
-                                        style="  margin-bottom: 10px; float: left; width: 100%; border-top: 1px solid #dee2e6; border-bottom: 2px solid #dee2e6; background-color: #f3f3f3; padding: 8px;">
+                                    <div class="hideinmobile" style="  margin-bottom: 10px; float: left; width: 100%; border-top: 1px solid #dee2e6; border-bottom: 2px solid #dee2e6; background-color: #f3f3f3; padding: 8px;">
                                         <div class="row" style="margin-right: 0px; margin-left: 0px;">
                                             <div class="col-md-3 col-xl-3 ">
                                                 <form action="" method="get" enctype="multipart/form-data"
@@ -40,37 +36,23 @@
                                                     <table border="0" cellpadding="0" cellspacing="0">
                                                         <tbody>
                                                             <tr>
-                                                                <td style="vertical-align: top;"><input type="text"
-                                                                        class="form-control hasDatepicker" id="startDate"
-                                                                        name="startDate" readonly="" placeholder="From"
-                                                                        value=""
-                                                                        style="width: 130px;vertical-align: top;"></td>
-                                                                <td style="padding-left: 5px; vertical-align: top;"><input
-                                                                        type="text" class="form-control hasDatepicker"
-                                                                        id="end_date" name="endDate" readonly=""
-                                                                        placeholder="To" value=""
-                                                                        style="width: 130px;"></td>
+                                                                <td style="vertical-align: top;">
+                                                                    <input type="text" class="form-control hasDatepicker" id="startDate" name="startDate" readonly="" placeholder="From" value="" style="width: 130px;vertical-align: top;">
+                                                                </td>
+                                                                <td style="padding-left: 5px; vertical-align: top;">
+                                                                    <input type="text" class="form-control hasDatepicker" id="end_date" name="endDate" readonly="" placeholder="To" value="" style="width: 130px;">
+                                                                </td>
                                                                 <td style="padding-left: 5px;vertical-align: top;">
-                                                                    <input type="text" name="keyword"
-                                                                        class="form-control"
-                                                                        placeholder="Search by email, mobile" value=""
-                                                                        style="width: 250px;">
-                                                                    <input name="page" type="hidden"
-                                                                        value=""><input name="ga" type="hidden"
-                                                                        value="package_query">
+                                                                    <input type="text" name="keyword" class="form-control" placeholder="Search by email, mobile" value="" style="width: 250px;">
+                                                                    <input name="page" type="hidden" value="">
+                                                                    <input name="ga" type="hidden" value="package_query">
                                                                 </td>
                                                                 <td style="padding-left: 5px;">
-                                                                    <button type="submit"
-                                                                        class="btn btn-secondary btn-lg waves-effect waves-light"
-                                                                        style="padding: 6px 10px;"><i class="fa fa-search"
-                                                                            aria-hidden="true"></i> Search</button>
+                                                                    <button type="submit" class="btn btn-secondary btn-lg waves-effect waves-light" style="padding: 6px 10px;"><i class="fa fa-search" aria-hidden="true"></i> Search</button>
                                                                 </td>
                                                                 <td style="padding-left: 5px;">
-                                                                    <a href="{{ route('package-query.index') }}"><button
-                                                                            type="button"
-                                                                            class="btn btn-secondary btn-lg waves-effect waves-light btn-primary-gray"
-                                                                            style="padding: 6px 10px;">Reset
-                                                                            Filter</button></a>
+                                                                    <a href="{{ route('package-query.index') }}">
+                                                                        <button type="button" class="btn btn-secondary btn-lg waves-effect waves-light btn-primary-gray" style="padding: 6px 10px;">Reset Filter</button></a>
                                                                 </td>
                                                             </tr>
                                                         </tbody>
@@ -117,21 +99,23 @@
                                                         <td>{{ $lead->total_pax??'' }}</td>
                                                         <td width="1%">{{ $lead->travel_month??'' }}</td>
                                                         <td width="1%">{{ $lead->created_at ?? '' }} </td>
-                                                        <td width="1%">{{ $lead->status ?? '' }}</td>
-                                                        <td width="1%">
-                                                            <div class="">
+                                                        <td width="1%">@if($lead->status == 'converted') <span class="badge badge-success">Converted</span> @else <span class="badge badge-info">Draft</span> @endif </td>
 
-                                                                <div class="dropdown-menu" id="actionsID"
-                                                                    style="border: 1px solid #fd9595;">
+                                                        @if ($lead->query_id)
+                                                            <td width="1%">
+                                                                <a class="dropdown-item" href="{{ route('queries.show',$lead->query_id) }}" style="float:right;"><i class="fa fa-eye"></i></a>
+                                                            </td>
+                                                          @else
+                                                            <td width="1%">
+                                                                <div class="">
+                                                                    <button type="button" class="dropdown-item" data-toggle="dropdown" aria-expanded="false"><i class="mdi mdi-dots-vertical"></i></button>
+                                                                    <div class="dropdown-menu" id="actionsID" style="border: 1px solid #fd9595;">
                                                                     <div class="leg">ACTIONS</div>
-                                                                    <a class="dropdown-item" target="_blank"
-                                                                        onclick="createquerysss(19701)"
-                                                                        style="float:right;">Convert</a>
-                                                                    <a href="javascript:void(0);" class="dropdown-item"
-                                                                        onclick="confirmCancel(19701)">Cancel</a>
+                                                                    <a class="dropdown-item" onclick="openSidebar('Convert Lead','{{ route('package-query.convert', $lead->id) }}')" style="float:right;">Convert Query</a>
+                                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="confirmCancel(20181)">Cancel</a>
                                                                 </div>
-                                                            </div>
-                                                        </td>
+                                                            </td>
+                                                         @endif
                                                        </tr>
                                                 @endforeach
                                             </tbody>

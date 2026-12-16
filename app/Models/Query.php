@@ -26,7 +26,8 @@ class Query extends Model
         'serviceId',
         'statusId',
         'details',
-        'created_by'
+        'created_by',
+        'lead_id'
     ];
 
     public function tasks()
@@ -72,6 +73,10 @@ class Query extends Model
         return $this->belongsTo(User::class, 'assignTo');
     }
 
+    public function lead()
+    {
+        return $this->belongsTo(Lead::class, 'lead_id', 'id');
+    }
     public function notes() { return $this->hasMany(QueryNote::class)->latest('id'); }
     public function history() { return $this->hasMany(QueryLog::class)->latest('id'); }
     public function invoice() { return $this->hasOne(QueryInvoice::class); }

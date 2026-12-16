@@ -8,6 +8,9 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Carbon;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
+use App\Models\Query;
+use App\Models\Destination;
 use Illuminate\Support\Facades\Auth;
 class LeadController extends Controller
 {
@@ -25,7 +28,7 @@ class LeadController extends Controller
                     ->orWhere('email', 'like', '%' . $request->keyword . '%')
                     ->orWhere('source', 'like', '%' . $request->keyword . '%');
             }
-            $leadQuery = Lead::latest()->paginate(5);
+            $leadQuery = $leadBuilder->latest()->paginate(25);
             $leadQueryCount = Lead::count();
             return view('package-query.index', compact('leadQuery', 'leadQueryCount'));
         } catch (\Exception $e) {
@@ -156,5 +159,76 @@ class LeadController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+    public function convertToQuery(string $id)
+    {
+        try {
+            $lead = Lead::findOrFail($id);
+
+            if (!$lead->query_id) {
+                $destinationId = static function (string $name): ?string {
+                    $destination = Destination::where('name', $name)->where('status', 1)->first();
+                    return $destination ? (string) $destination->id : null;
+                };
+
+                $origin = $lead->from_city ? $destinationId(trim($lead->from_city)) : null;
+                $destination = $lead->to_city ? $destinationId(trim($lead->to_city)) : null;
+                $priority = match ($lead->priority) {
+                    'low' => 3,
+                    'medium' => 2,
+                    'high' => 1,
+                    1, '1' => 1,
+                    2, '2' => 2,
+                    3, '3' => 3,
+                    default => 0,
+                };
+
+                DB::transaction(function () use ($lead, $origin, $destination, $priority) {
+                    $startDate = $lead->travel_date ?: now()->format('Y-m-d');
+                    $endDate = Carbon::parse($startDate)
+                        ->addDays(max((int) ($lead->days ?: 1) - 1, 0))
+                        ->format('Y-m-d');
+
+                    $query = Query::create([
+                        'mobile' => preg_replace('/\D/', '', (string) $lead->phone) ?: '0000000000',
+                        'email' => $lead->email ?: 'lead-' . $lead->id . '@no-email.local',
+                        'submitName' => null,
+                        'name' => $lead->full_name,
+                        'querytype' => 'Domestic',
+                        'travelMonth' => $lead->travel_month,
+                        'origin' => $origin ?: '',
+                        'destination' => $destination ?: '',
+                        'startDate' => $startDate,
+                        'endDate' => $endDate,
+                        'adult' => max((int) ($lead->total_pax ?: 1), 1),
+                        'child' => 0,
+                        'infant' => 0,
+                        'leadSource' => $lead->source ?: 'Website',
+                        'priorityStatus' => $priority,
+                        'assignTo' => $lead->assigned_to ?: 'me',
+                        'serviceId' => null,
+                        'details' => $lead->description,
+                        'lead_id' => $lead->id,
+                        'created_by' => Auth::id(),
+                    ]);
+
+                    $lead->query_id = $query->id;
+                    $lead->status = 'converted';
+                    $lead->save();
+                });
+            } else {
+                Query::findOrFail($lead->query_id);
+            }
+
+            return redirect()->route('queries.edit', $lead->fresh()->query_id);
+        } catch (\Exception $e) {
+            Log::error('Error converting lead to query', [
+                'lead_id' => $id,
+                'error' => $e->getMessage(),
+            ]);
+
+            return redirect()->route('package-query.index')
+                ->with('error', 'Unable to convert lead to query.');
+        }
     }
 }

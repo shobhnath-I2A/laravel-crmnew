@@ -32,6 +32,11 @@ class Lead extends Model
         'status',
         'priority',
         'company_name',
-        'is_authorized',
+        'is_authorized'
     ];
+
+    public function leadQuery()
+{
+    return $this->hasOne(Query::class, 'lead_id', 'id');
+}
 }

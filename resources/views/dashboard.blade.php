@@ -436,12 +436,13 @@
                             @endphp
                             @forelse ($topDestinations as $destination)
                                 <div class="col-xl-2">
-                                    <div class="card" style="margin:0px; background-color:{{ $destinationColors[$loop->index % count($destinationColors)] }};">
-                                        <div class="card-body"
-                                            style="text-align:center; font-size:16px; padding:7px; font-weight:600;">
-                                            {{ $destination->name }} ({{ number_format($destination->query_count) }})
+                                    <a href="{{ route('queries.index') }}?startDate=&amp;endDate=&amp;keyword=&amp;page=&amp;ga=query&amp;searchcity={{ $destination->id }}&amp;searchusers=&amp;searchsource=" style="color:#000000;">
+                                        <div class="card" style="margin:0px; background-color:{{ $destinationColors[$loop->index % count($destinationColors)] }};">
+                                            <div class="card-body" style="text-align:center; font-size:16px; padding:7px; font-weight:600;">
+                                                {{ $destination->name }} ({{ number_format($destination->query_count) }})
+                                            </div>
                                         </div>
-                                    </div>
+                                    </a>
                                 </div>
                             @empty
                                 <div class="col-xl-10">

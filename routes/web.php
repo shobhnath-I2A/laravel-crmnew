@@ -130,6 +130,10 @@ Route::middleware(['auth', 'verified', 'restrict.ip'])->group(function () {
         ->name('queries.export');
     permissionResource('queries', QueryController::class, 'Query');
     permissionResource('clients', ClientController::class, 'Client');
+    Route::get('package-query/{id}/convert', [LeadController::class, 'convertToQuery'])
+        ->middleware('module.permission:PackageQuery,edit')
+        ->name('package-query.convert');
+
     permissionResource('package-query', LeadController::class, 'PackageQuery');
     permissionResource('itineraries', ItineraryController::class, 'Itinerary');
     permissionResource('hotels', HotelController::class, 'Hotel');

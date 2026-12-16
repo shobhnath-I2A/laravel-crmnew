@@ -24,6 +24,7 @@ return new class extends Migration
             $table->date('startDate');
             $table->date('endDate');
             $table->integer('adult');
+            $table->integer('lead_id');
             $table->integer('child')->nullable();
             $table->integer('infant')->nullable();
             $table->string('leadSource')->nullable();
