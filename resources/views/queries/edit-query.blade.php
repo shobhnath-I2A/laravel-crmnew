@@ -15,8 +15,7 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label class="form-label">Mobile <span class="redmtext">*</span></label>
-                            <input type="text" name="mobile" id="mobile" value="{{ old('mobile', $query->mobile ?? '') }}"
-                                class="form-control reqfield @error('mobile') is-invalid @enderror" maxlength="10">
+                            <input type="text" name="mobile" id="mobile" value="{{ old('mobile', $query->mobile ?? '') }}" class="form-control reqfield @error('mobile') is-invalid @enderror" maxlength="10">
                             @error('mobile')
                                 <div class="text-danger">{{ $message }} </div>
                             @enderror

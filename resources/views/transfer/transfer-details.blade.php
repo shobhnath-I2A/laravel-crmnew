@@ -99,8 +99,7 @@
                     </div>
                     <div class="col-lg-3">
                         <div class="form-group input-group" style="position:relative;">
-                            <label for="validationCustom02">Assign
-                                To</label>
+                            <label for="validationCustom02">Assign To</label>
                             i2a Technologies
                         </div>
                     </div>
@@ -114,21 +113,15 @@
                                         <div class="form-group input-group"
                                             style="position:relative;">
                                             <label
-                                                for="validationCustom02">Internal
-                                                Note</label>
-                                            <div class="form-group"
-                                                style="overflow:hidden;">
-                                                <textarea name="internalnote" id="internalnote" onkeyup="saveinternalnote();" class="form-control"
-                                                    style="width:400px;" placeholder="Note"></textarea>
+                                                for="validationCustom02">Internal  Note</label>
+                                            <div class="form-group" style="overflow:hidden;">
+                                                <textarea name="internalnote" id="internalnote" onkeyup="saveinternalnote();" class="form-control" style="width:400px;" placeholder="Note"></textarea>
                                             </div>
                                         </div>
                                     </td>
                                     <td width="59%">
                                         <div style="margin-top:5px;">
-                                            <button type="submit"
-                                                id="savingbutton"
-                                                class="btn btn-primary"
-                                                onclick="location.reload();">Save</button>
+                                            <button type="submit" id="savingbutton" class="btn btn-primary" onclick="location.reload();">Save</button>
                                         </div>
                                     </td>
                                 </tr>

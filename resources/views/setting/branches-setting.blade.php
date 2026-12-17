@@ -3,15 +3,11 @@
         <div class="newboxheading">
             <div class="newhead">Branches<div class="newoptionmenu">
                     <div>
-                        <button id="addteammember" type="button" class="btn btn-secondary btn-lg waves-effect waves-light"
-                            onclick="openPopup('Branch Master','{{ route('branch-master.create') }}')"
-                            data-backdrop="static">Branch Master</button>
+                        <button id="addteammember" type="button" class="btn btn-secondary btn-lg waves-effect waves-light" onclick="openPopup('Branch Master','{{ route('branch-master.create') }}')"  data-backdrop="static">Branch Master</button>
                     </div>
                     <div>
-                        <form action="" class=" " style="left:94px;" method="get"
-                            enctype="multipart/form-data">
-                            <input type="text" name="keyword" class="form-control newsearchsec"
-                                placeholder="Search by name" value="" style="margin-top: 3px;">
+                        <form action="" class=" " style="left:94px;" method="get" enctype="multipart/form-data">
+                            <input type="text" name="keyword" class="form-control newsearchsec" placeholder="Search by name" value="" style="margin-top: 3px;">
                             <input name="ga" type="hidden" value="branches">
                         </form>
                     </div>
@@ -33,9 +29,7 @@
                                     <th>Date</th>
                                 </tr>
                             </thead>
-
                             <tbody>
-
                                 @forelse($branches as $branch)
                                     <tr>
                                         <td>{{ $branch->name }}</td>
@@ -63,12 +57,10 @@
                                         </td>
                                         <td>{{ $branch->created_at?->format('d-m-Y') }}</td>
                                         <td width="1%">
-                                            <a class="dropdown-item neweditpan"
-                                                onclick="openPopup('Branch Master','{{ route('branch-master.edit', $branch->id) }}')"><i
-                                                    class="fa fa-pencil" aria-hidden="true"></i></a>
+                                            <a class="dropdown-item neweditpan" onclick="openPopup('Branch Master','{{ route('branch-master.edit', $branch->id) }}')">
+                                                <i class="fa fa-pencil" aria-hidden="true"></i></a>
                                         </td>
                                     </tr>
-
                                 @empty
                                     <tr>
                                         <td colspan="5" class="text-center">No Data</td>
@@ -77,8 +69,7 @@
                             </tbody>
                         </table>
                         <div class="mt-3 pageingouter">
-                            <div
-                                style="float: left; font-size: 13px; padding: 7px 11px; border: 1px solid #ededed; background-color: #fff; color: #000;">
+                            <div style="float: left; font-size: 13px; padding: 7px 11px; border: 1px solid #ededed; background-color: #fff; color: #000;">
                                 Total Records: <strong>{{ $branches->count() }}</strong></div>
                             <div class="pagingnumbers"></div>
                         </div>

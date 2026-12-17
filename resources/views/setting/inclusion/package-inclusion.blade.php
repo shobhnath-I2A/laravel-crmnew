@@ -16,8 +16,7 @@
                                     <div class="card-body">
                                         <div class="col-lg-12">
                                             <label>Inclusions Title</label>
-                                            <input type="text" name="inclusions_title" class="form-control"
-                                                value="{{ old('inclusions_title', $package_inclusions['inclusions_title'] ?? '') }}">
+                                            <input type="text" name="inclusions_title" class="form-control" value="{{ old('inclusions_title', $package_inclusions['inclusions_title'] ?? '') }}">
                                         </div>
                                         <div class="col-lg-12">
                                             <label>Inclusions</label>
@@ -25,8 +24,7 @@
                                         </div>
                                         <div class="col-lg-12">
                                             <label>Important Tips Title</label>
-                                            <input type="text" name="important_tips_title" class="form-control"
-                                                value="{{ old('important_tips_title', $package_inclusions['important_tips_title'] ?? '') }}">
+                                            <input type="text" name="important_tips_title" class="form-control" value="{{ old('important_tips_title', $package_inclusions['important_tips_title'] ?? '') }}">
                                         </div>
                                         <div class="col-lg-12">
                                             <label>Important Tips</label>
@@ -34,8 +32,7 @@
                                         </div>
                                         <div class="col-lg-12">
                                             <label>Exclusions Title</label>
-                                            <input type="text" name="exclusions_title" class="form-control"
-                                                value="{{ old('exclusions_title', $package_inclusions['exclusions_title'] ?? '') }}">
+                                            <input type="text" name="exclusions_title" class="form-control" value="{{ old('exclusions_title', $package_inclusions['exclusions_title'] ?? '') }}">
                                         </div>
 
                                         <div class="col-lg-12">
@@ -44,8 +41,7 @@
                                         </div>
                                         <div class="col-lg-12">
                                             <label>List of documents for traveling Title</label>
-                                            <input type="text" name="travel_information_title" class="form-control"
-                                                value="{{ old('travel_information_title', $package_inclusions['travel_information_title'] ?? '') }}">
+                                            <input type="text" name="travel_information_title" class="form-control" value="{{ old('travel_information_title', $package_inclusions['travel_information_title'] ?? '') }}">
                                         </div>
                                         <div class="col-lg-12">
                                             <label>List of documents for traveling</label>
@@ -56,7 +52,6 @@
                                                 Save
                                             </button>
                                         </div>
-
                                     </div>
                                 </form>
                             </div>

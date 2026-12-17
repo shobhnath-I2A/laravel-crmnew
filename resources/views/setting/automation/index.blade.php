@@ -3,9 +3,7 @@
         <div class="newboxheading">
             <div class="newhead">Automation<div class="newoptionmenu">
                     <div>
-                        <button type="button" class="btn btn-secondary btn-lg waves-effect waves-light"
-                            onclick="openPopup('Add Stage','{{ route('automation.create') }}')"
-                            data-backdrop="static">Add Stage</button>
+                        <button type="button" class="btn btn-secondary btn-lg waves-effect waves-light" onclick="openPopup('Add Stage','{{ route('automation.create') }}')" data-backdrop="static">Add Stage</button>
                     </div>
                 </div>
             </div>
@@ -63,7 +61,6 @@
                                 @endforeach
                             </tbody>
                         </table>
-
                     </div>
                 </div>
             </div>

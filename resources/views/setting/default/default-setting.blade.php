@@ -8,10 +8,8 @@
                             style="margin-top: 0px !important; padding-left: 10px !important; padding-top: 10px !important; padding-bottom: 5px !IMPORTANT;padding-right: 0px !important;">
                             Default Settings
                             <div class="float-right">
-
                             </div>
                         </h4>
-
                         <form class="custom-validation ajax-form" action="{{ route('settings.default.save') }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             <div class="modal-body">
@@ -32,34 +30,19 @@
                                     <div class="col-md-12">
                                         <div class="form-group">
                                             <label for="validationCustom02">Invoice terms and conditions </label>
-
-                                            <textarea name="invoice_terms"
-                                                rows="5"
-                                                class="form-control editorclass"
-                                                id="invoice_terms">{{ old('invoice_terms', $default['invoice_terms'] ?? '') }}</textarea>
+                                            <textarea name="invoice_terms" rows="5" class="form-control editorclass" id="invoice_terms">{{ old('invoice_terms', $default['invoice_terms'] ?? '') }}</textarea>
                                         </div>
                                     </div>
-
-
                                     <div class="col-md-12">
                                         <div class="form-group">
                                             <label for="validationCustom02">Package terms and conditions </label>
-
-                                            <textarea name="package_terms"
-                                                rows="5"
-                                                class="form-control editorclass"
-                                                id="package_terms">{{ old('package_terms', $default['package_terms'] ?? '') }}</textarea>
+                                            <textarea name="package_terms" rows="5" class="form-control editorclass" id="package_terms">{{ old('package_terms', $default['package_terms'] ?? '') }}</textarea>
                                         </div>
                                     </div>
-
                                     <div class="col-md-12">
                                         <div class="form-group">
                                             <label for="validationCustom02">Bank information </label>
-
-                                            <textarea name="bank_information"
-                                                rows="5"
-                                                class="form-control editorclass"
-                                                id="bank_information">{{ old('bank_information', $default['bank_information'] ?? '') }}</textarea>
+                                            <textarea name="bank_information" rows="5" class="form-control editorclass" id="bank_information">{{ old('bank_information', $default['bank_information'] ?? '') }}</textarea>
                                         </div>
                                     </div>
                                     <div class="col-md-12">
@@ -67,10 +50,7 @@
                                         <div class="form-group">
                                             <label for="validationCustom02">Google sheet URL for leads fetching
                                             </label>
-                                             <input type="text"
-                                                name="google_sheet_url"
-                                                class="form-control"
-                                                value="{{ old('google_sheet_url', $default['google_sheet_url'] ?? '') }}">
+                                             <input type="text" name="google_sheet_url" class="form-control" value="{{ old('google_sheet_url', $default['google_sheet_url'] ?? '') }}">
                                         </div>
                                     </div>
                                 </div>
@@ -78,10 +58,11 @@
                                 <table width="100%" border="0" cellpadding="0" cellspacing="0">
                                     <tbody>
                                         <tr>
-                                            <td colspan="2"><img src="payment/Razorpay_logo.svg.png"
-                                                    height="30"></td>
+                                            <td colspan="2">
+                                                <img src="payment/Razorpay_logo.svg.png" height="30"></td>
                                             <td width="95%" style="font-size: 20px; padding-top: 6px;">
-                                                &nbsp;&nbsp;Payment Gateway Setting</td>
+                                                &nbsp;&nbsp;Payment Gateway Setting
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -103,7 +84,6 @@
                                     Save
                                 </button>
                             </div>
-
                         </form>
                     </div>
                 </div>

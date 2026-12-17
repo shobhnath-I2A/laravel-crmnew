@@ -4,8 +4,7 @@
             <div class="newhead">Team - People within your organisation<div class="newoptionmenu">
                     <div>
                         @if(auth()->user()->isAdmin())
-                          <button id="addteammember" type="button" class="btn btn-secondary btn-lg waves-effect waves-light"
-                            onclick="openPopup('Invite Team Member','{{ route('staff.create') }}')"
+                          <button id="addteammember" type="button" class="btn btn-secondary btn-lg waves-effect waves-light" onclick="openPopup('Invite Team Member','{{ route('staff.create') }}')"
                             data-backdrop="static">Invite Team Member</button>
                         @endif
                     </div>
@@ -17,8 +16,7 @@
             <div class="col-md-12 col-xl-12" style="padding-top:32px;">
                 <div class=" ">
                     <div class="card-body">
-                        <form class="custom-validation" action="frmaction.html" target="actoinfrm" novalidate=""
-                            method="post" enctype="multipart/form-data">
+                        <form class="custom-validation" action="frmaction.html" target="actoinfrm" novalidate=""  method="post" enctype="multipart/form-data">
                             <table class="table table-hover mb-0">
 
                                 <thead>
@@ -65,8 +63,7 @@
                                         </td>
                                         <td class="d-none">
                                             <div align="center">
-                                                <input type="checkbox" name="stipverification[]" class="stip1"
-                                                    value="100001" style="width: 19px; height: 22px;">
+                                                <input type="checkbox" name="stipverification[]" class="stip1" value="100001" style="width: 19px; height: 22px;">
                                             </div>
                                         </td>
                                         <td class="d-none">
@@ -75,18 +72,12 @@
                                         </td>
                                         <td width="1%">
                                             @if($team->role->name != 'Director')
-                                                <a href="display.html?ga=team&add=1&id={{ $team->id }}"
-                                                class="badge badge-info"
-                                                style="color:#fff !important;">
-                                                    Set Target
-                                                </a>
+                                                <a href="display.html?ga=team&add=1&id={{ $team->id }}" class="badge badge-info" style="color:#fff !important;"> Set Target  </a>
                                             @endif
                                         </td>
-
                                         <td width="1%">
                                             @if($team->role->name != 'Director')
-                                                <a class="dropdown-item neweditpan"
-                                                onclick="openPopup('Invite Team Member','{{ route('staff.edit', $team->id) }}')">
+                                                <a class="dropdown-item neweditpan" onclick="openPopup('Invite Team Member','{{ route('staff.edit', $team->id) }}')">
                                                     <i class="fa fa-pencil" aria-hidden="true"></i>
                                                 </a>
                                             @endif
@@ -101,28 +92,18 @@
                             </table>
                             <input name="action" type="hidden" id="action" value="stepverificationaction">
                             <div class="modal-footer d-none" style="padding-right:10px;">
-                                <input name="Save" type="submit" value="Save Changes" id="savingbutton"
-                                    class="btn btn-primary"
-                                    onclick="this.form.submit(); this.disabled=true; this.value='Saving...';">
+                                <input name="Save" type="submit" value="Save Changes" id="savingbutton" class="btn btn-primary" onclick="this.form.submit(); this.disabled=true; this.value='Saving...';">
                             </div>
                         </form>
                     </div>
                 </div>
             </div>
-
             <script>
                 $('#addmemberbtndiv #addteammember').remove();
                 $('#addmemberbtndiv').html('<div class="upmsg">Your user limit exceeded. Please upgrade your subscription</div>');
             </script>
             <style>
-                .upmsg {
-                    color: #CC3300;
-                    font-weight: 400;
-                    font-size: 14px;
-                    padding: 5px 10px;
-                    border: 1px solid #ffe18f;
-                    background-color: #fffdd4;
-                }
+               .upmsg { color: #CC3300; font-weight: 400; font-size: 14px; padding: 5px 10px; border: 1px solid #ffe18f; background-color: #fffdd4; }
             </style>
         </div>
     </div>

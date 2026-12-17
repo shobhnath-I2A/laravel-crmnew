@@ -4,10 +4,7 @@
     }
 </style>
 <div class="wrapper" style="margin-top: 0px; padding:15px;">
-    <form class="custom-validation ajax-form"
-        action="{{ isset($user) ? route('staff.update', $user->id) : route('staff.store') }}" method="POST"
-        enctype="multipart/form-data">
-
+    <form class="custom-validation ajax-form" action="{{ isset($user) ? route('staff.update', $user->id) : route('staff.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
         @if (isset($user))
             @method('PUT')
@@ -19,28 +16,21 @@
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label>First Name</label>
-                            <input type="text" name="name" class="form-control"
-                                value="{{ old('name', $user->name ?? '') }}" required>
+                            <input type="text" name="name" class="form-control" value="{{ old('name', $user->name ?? '') }}" required>
                         </div>
-
                         <div class="col-md-6 mb-3">
                             <label>Last Name</label>
-                            <input type="text" name="last_name" class="form-control"
-                                value="{{ old('last_name', $user->last_name ?? '') }}" required>
+                            <input type="text" name="last_name" class="form-control" value="{{ old('last_name', $user->last_name ?? '') }}" required>
                         </div>
-
                         <div class="col-md-6 mb-3">
                             <label>Email / Username</label>
-                            <input type="email" name="email" class="form-control"
-                                value="{{ old('email', $user->email ?? '') }}" required>
+                            <input type="email" name="email" class="form-control" value="{{ old('email', $user->email ?? '') }}" required>
                         </div>
-
                         <div class="col-md-6 mb-3">
                             <label>Portal</label>
                             <input type="text" class="form-control" value="trekhops.in" disabled>
                             <input type="hidden" name="user_country" value="91">
                         </div>
-
                         <div class="col-md-12 mb-3">
                             <label>Role</label>
                             <select name="branch_Id" class="form-control" required>
@@ -55,12 +45,9 @@
                                     </option>
                                 @endforeach
                             </select>
-
                             <input type="hidden" name="user_type" value="1">
                         </div>
-
                         <div class="col-md-12 mb-3">
-
                             @php
                                 $modules = [
                                     'Query' => [
@@ -153,7 +140,6 @@
                                     ],
                                 ];
                             @endphp
-
                             <table class="table table-bordered">
                                 <thead>
                                     <tr>
@@ -165,40 +151,24 @@
                                         <th><input type="checkbox" id="selectAllDownload">  Download</th>
                                     </tr>
                                 </thead>
-
                                 <tbody>
                                     @foreach ($modules as $moduleValue => $module)
                                         <tr>
                                             <td>{{ $module['label'] }}</td>
-
                                             <td>
-                                                <input type="checkbox" class="view-checkbox"
-                                                    name="permissions[{{ $moduleValue }}][view]" value="1"
-                                                    {{ optional($userPermissions->get($moduleValue))->can_view == 1 ? 'checked' : '' }}>
+                                                <input type="checkbox" class="view-checkbox" name="permissions[{{ $moduleValue }}][view]" value="1" {{ optional($userPermissions->get($moduleValue))->can_view == 1 ? 'checked' : '' }}>
                                             </td>
-
                                             <td>
-                                                <input type="checkbox" class="add-checkbox"
-                                                    name="permissions[{{ $moduleValue }}][add]" value="1"
-                                                    {{ optional($userPermissions->get($moduleValue))->can_add == 1 ? 'checked' : '' }}>
+                                                <input type="checkbox" class="add-checkbox" name="permissions[{{ $moduleValue }}][add]" value="1" {{ optional($userPermissions->get($moduleValue))->can_add == 1 ? 'checked' : '' }}>
                                             </td>
-
                                             <td>
-                                                <input type="checkbox" class="edit-checkbox"
-                                                    name="permissions[{{ $moduleValue }}][edit]" value="1"
-                                                    {{ optional($userPermissions->get($moduleValue))->can_edit == 1 ? 'checked' : '' }}>
+                                                <input type="checkbox" class="edit-checkbox" name="permissions[{{ $moduleValue }}][edit]" value="1" {{ optional($userPermissions->get($moduleValue))->can_edit == 1 ? 'checked' : '' }}>
                                             </td>
-
                                             <td>
-                                                <input type="checkbox" class="delete-checkbox"
-                                                    name="permissions[{{ $moduleValue }}][delete]" value="1"
-                                                    {{ optional($userPermissions->get($moduleValue))->can_delete == 1 ? 'checked' : '' }}>
+                                                <input type="checkbox" class="delete-checkbox" name="permissions[{{ $moduleValue }}][delete]" value="1" {{ optional($userPermissions->get($moduleValue))->can_delete == 1 ? 'checked' : '' }}>
                                             </td>
-
                                             <td>
-                                                <input type="checkbox" class="download-checkbox"
-                                                    name="permissions[{{ $moduleValue }}][download]" value="1"
-                                                    {{ optional($userPermissions->get($moduleValue))->can_download == 1 ? 'checked' : '' }}>
+                                                <input type="checkbox" class="download-checkbox" name="permissions[{{ $moduleValue }}][download]" value="1" {{ optional($userPermissions->get($moduleValue))->can_download == 1 ? 'checked' : '' }}>
                                             </td>
                                         </tr>
 
@@ -206,16 +176,13 @@
                                             <tr>
                                                 <td colspan="6">
                                                     <select name="show_query_status" class="form-control">
-                                                        <option value="0"
-                                                            {{ old('show_query_status', $user->show_query_status ?? 0) == 0 ? 'selected' : '' }}>
+                                                        <option value="0" {{ old('show_query_status', $user->show_query_status ?? 0) == 0 ? 'selected' : '' }}>
                                                             Show Assigned Query Only
                                                         </option>
-                                                        <option value="1"
-                                                            {{ old('show_query_status', $user->show_query_status ?? 0) == 1 ? 'selected' : '' }}>
+                                                        <option value="1" {{ old('show_query_status', $user->show_query_status ?? 0) == 1 ? 'selected' : '' }}>
                                                             Show Confirmed Query / Proposal Only
                                                         </option>
-                                                        <option value="2"
-                                                            {{ old('show_query_status', $user->show_query_status ?? 0) == 2 ? 'selected' : '' }}>
+                                                        <option value="2" {{ old('show_query_status', $user->show_query_status ?? 0) == 2 ? 'selected' : '' }}>
                                                             Show All Query
                                                         </option>
                                                     </select>
@@ -226,22 +193,16 @@
                                 </tbody>
                             </table>
                         </div>
-
                         <div class="col-md-6 mb-3">
                             <label>
-                                <input type="checkbox" name="status" value="1"
-                                    {{ old('status', $user->status ?? 1) ? 'checked' : '' }}>
+                                <input type="checkbox" name="status" value="1" {{ old('status', $user->status ?? 1) ? 'checked' : '' }}>
                                 Active
                             </label>
                         </div>
-
                     </div>
                 </div>
-
                 <div class="card-footer text-end">
-                    <button type="submit" class="btn btn-primary">
-                        Save
-                    </button>
+                    <button type="submit" class="btn btn-primary"> Save </button>
                 </div>
             </div>
         </form>

@@ -4,34 +4,26 @@
     <div class="wrapper">
         <div class="container-fluid">
             <div class="main-content">
-
                 <div class="page-content">
-
-
-
                     <!-- start page title -->
                     <div class="row">
                         <div class="col-md-12 col-xl-12">
                             <div class="card" style="min-height:500px;">
                                 <div class="card-body" style="padding:0px;">
                                     <h4 class="card-title cardtitle">Suppliers<div class="float-right">
-
                                             <form action="" class="newsearchsecform" style="left:80px;" method="get"
                                                 enctype="multipart/form-data">
                                                 <input type="text" name="keyword" class="form-control newsearchsec"
                                                     placeholder="Search by name" value="" style="margin-top: 3px;">
                                                 <input name="ga" type="hidden" value="suppliers">
                                             </form>
-
                                             <button type="button" class="btn btn-secondary btn-lg waves-effect waves-light"
                                                 onclick="openSidebar('Add Supplier','{{ route('suppliers.create') }}')"
                                                 data-backdrop="static">Add Supplier</button>
 
                                         </div>
                                     </h4>
-
                                     <table class="table table-hover mb-0">
-
                                         <thead>
                                             <tr>
                                                 <th>Company</th>
@@ -48,8 +40,6 @@
 
                                             @foreach ($suppliers as $supplier)
                                                 <tr>
-
-
                                                     <td>{{ $supplier->company_name }}</td>
                                                     <td>{{ $supplier->submit_name }} {{ $supplier->first_name }}
                                                         {{ $supplier->last_name }}</td>
@@ -73,19 +63,13 @@
                                                     </td>
                                                     <td width="12%">{{ $supplier->created_at->format('d M Y') }}</td>
                                                     <td width="1%">
-
-                                                        <a class="dropdown-item neweditpan"
-                                                            onclick="openSidebar('Edit Supplier','{{ route('suppliers.edit', $supplier->id ?? '') }}')"
+                                                        <a class="dropdown-item neweditpan" onclick="openSidebar('Edit Supplier','{{ route('suppliers.edit', $supplier->id ?? '') }}')"
                                                             data-toggle="modal" data-target="#myModal2"
-                                                            data-backdrop="static"
-                                                            popaction="action=addsupplier&amp;id=100360"><i
+                                                            data-backdrop="static"  popaction="action=addsupplier&amp;id=100360"><i
                                                                 class="fa fa-pencil" aria-hidden="true"></i></a>
                                                     </td>
                                                 </tr>
                                             @endforeach
-
-
-
                                         </tbody>
                                     </table>
 

@@ -1,28 +1,7 @@
 <div class="card-body">
     <div style="padding:10px;">
         <style>
-            .table td,
-            .table th {
-                vertical-align: middle;
-            }
-
-            .proposalboxouterbox .itibox .imgbox img {
-                width: 100%;
-                height: 200px;
-                min-height: 200px;
-                object-fit: cover;
-                object-position: center;
-            }
-
-            .proposalboxouterbox .itibox .mark-accepted-btn {
-                width: 100%;
-                height: 44px;
-                border: 0;
-                background: #f6a623;
-                color: #fff;
-                font-size: 16px;
-                font-weight: 600;
-            }
+            .table td, .table th { vertical-align: middle; } .proposalboxouterbox .itibox .imgbox img { width: 100%; height: 200px; min-height: 200px; object-fit: cover; object-position: center; } .proposalboxouterbox .itibox .mark-accepted-btn { width: 100%; height: 44px; border: 0; background: #f6a623; color: #fff; font-size: 16px; font-weight: 600; }
         </style>
         <div class="overflowautomobiletable">
             <div class="querydetailinsideheading">Proposals
@@ -34,7 +13,6 @@
                         ]) }}">
                         <span class="d-none d-md-block">All Proposals</span>
                     </a>
-
                     <a class="nav-link {{ request('status') == 3 ? 'active show' : '' }}" href="{{ route('queries.show', [
                             'id' => $query->id,
                             'tab' => 'proposals',
@@ -306,7 +284,6 @@
                 }
 
                 $('#ajaxLoader').show();
-
                 $.ajax({
                     url: '/itineraries/' + id + '/unarchive',
                     type: 'POST',
@@ -316,7 +293,6 @@
                     success: function(response) {
 
                         $('#ajaxLoader').hide();
-
                         $('#toastMessage').html(
                             '<div class="toast-box">' + response.message + '</div>'
                         ).show();
@@ -330,9 +306,7 @@
                         }, 1000);
                     },
                     error: function(xhr) {
-
                         $('#ajaxLoader').hide();
-
                         alert(xhr.responseJSON?.message || 'Something went wrong.');
                     }
                 });

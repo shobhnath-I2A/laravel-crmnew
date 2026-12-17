@@ -13,7 +13,6 @@
                                 <thead>
                                 </thead>
                                 <tbody>
-
                                     <tr>
                                         <td colspan="2">
                                             <h6>API Call Method By CURL</h6>
@@ -21,8 +20,7 @@
                                     </tr>
                                     <tr>
                                         <td colspan="2">
-                                            <div
-                                                style="background-color:#f7f7f7; border:2px dashed #ccc; padding:30px; color:#000000;">
+                                            <div style="background-color:#f7f7f7; border:2px dashed #ccc; padding:30px; color:#000000;">
                                                 function getHotelApiData($url,$jsonPost,$apiKey = null){<br>
                                                 $crl = curl_init($url);<br>
                                                 curl_setopt($crl, CURLOPT_RETURNTRANSFER, true);<br>
@@ -48,8 +46,7 @@
                                     </tr>
                                     <tr>
                                         <td colspan="2">
-                                            <div
-                                                style="background-color:#f7f7f7; border:2px dashed #ccc; padding:30px; color:#000000;">
+                                            <div style="background-color:#f7f7f7; border:2px dashed #ccc; padding:30px; color:#000000;">
                                                 <p>$TokenId='1';<br>
                                                 $url = "{{ url('/api/destinationlist.php') }}"; </p>
                                                 <p> $jsonPost = '{<br>
@@ -70,7 +67,7 @@
                                     </tr>
                                 </tbody>
                             </table>
-                            <table width="100%" class="table  " style="    margin-bottom: 10px; ">
+                            <table width="100%" class="table" style="margin-bottom: 10px; ">
                                 <thead>
                                 </thead>
                                 <tbody>
@@ -96,14 +93,13 @@
                                                 </p>
                                                 <p> echo '&lt;pre&gt;';<br>
                                                     print_r($getdata);</p>
-                                                <div style="background-color:#FFFFCC; padding:5px 10px;">For search by
-                                                    destination enter destination name in searchdestination </div>
+                                                <div style="background-color:#FFFFCC; padding:5px 10px;">For search by destination enter destination name in searchdestination </div>
                                             </div>
                                         </td>
                                     </tr>
                                 </tbody>
                             </table>
-                            <table width="100%" class="table  " style="    margin-bottom: 10px; ">
+                            <table width="100%" class="table" style="margin-bottom: 10px; ">
                                 <thead>
                                 </thead>
                                 <tbody>
@@ -114,8 +110,7 @@
                                     </tr>
                                     <tr>
                                         <td colspan="2">
-                                            <div
-                                                style="background-color:#f7f7f7; border:2px dashed #ccc; padding:30px; color:#000000;">
+                                            <div style="background-color:#f7f7f7; border:2px dashed #ccc; padding:30px; color:#000000;">
                                                 <p>$apiKey='1';<br>
                                                 $TokenId='1'; <br>
                                                 $url = "{{ url('/API/packagedetails.php') }}"; </p>
@@ -134,7 +129,7 @@
                                     </tr>
                                 </tbody>
                             </table>
-                            <table width="100%" class="table  " style="    margin-bottom: 10px; ">
+                            <table width="100%" class="table" style="margin-bottom: 10px; ">
                                 <thead>
                                 </thead>
                                 <tbody>
@@ -145,8 +140,7 @@
                                     </tr>
                                     <tr>
                                         <td colspan="2">
-                                            <div
-                                                style="background-color:#f7f7f7; border:2px dashed #ccc; padding:30px; color:#000000;">
+                                            <div style="background-color:#f7f7f7; border:2px dashed #ccc; padding:30px; color:#000000;">
                                                 <p>$apiKey='1';<br>
                                                 $TokenId='1';<br>
                                                 $url = "{{ url('/API/cmspages.php') }}"; </p>
@@ -158,8 +152,7 @@
                                                 <p>echo '&lt;pre&gt;';<br>
                                                     print_r($getdata);<br>
                                                 </p>
-                                                <div style="background-color:#FFFFCC; padding:5px 10px;">Enter slug name
-                                                    for get page data </div>
+                                                <div style="background-color:#FFFFCC; padding:5px 10px;">Enter slug name for get page data </div>
                                             </div>
                                         </td>
                                     </tr>

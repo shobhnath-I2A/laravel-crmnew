@@ -26,30 +26,45 @@ html{background-image:none !important;background-color:#FFFFFF !important;}
                                 <div class="lmenu">
                                     <h5>Settings</h5>
                                     <ul>
-                                        <li><a href="{{ route('settings.index',['tab'=>'team-management']) }}" class="{{ $tab=='team-management' ? 'active' : '' }}">
-                                            <i class="fa fa-user" aria-hidden="true"></i> Team Management</a></li>
-                                        <li><a href="{{ route('settings.index',['tab'=>'organisation-settings']) }}" class="{{ $tab=='organisation-settings' ? 'active' : '' }}">
-                                            <i class="fa fa-building-o" aria-hidden="true"></i> Organisation Settings</a></li>
-                                        <li><a href="{{ route('settings.index',['tab'=>'default-setting']) }}" class="{{ $tab=='default-setting' ? 'active' : '' }}">
-                                            <i class="fa fa-sliders" aria-hidden="true"></i> Default Settings</a></li>
-
-                                        <li><a href="{{ route('settings.index',['tab'=>'admin-settings']) }}" class="{{ $tab=='admin-settings' ? 'active' : '' }}">
-                                            <i class="fa fa-cog" aria-hidden="true"></i> Admin Settings</a></li>
-                                        <li><a href="{{ route('settings.index',['tab'=>'package-inclusions']) }}" class="{{ $tab=='package-inclusions' ? 'active' : '' }}">
-                                            <i class="fa fa-check" aria-hidden="true"></i> Package Inclusions</a></li>
-                                        <li><a href="{{ route('settings.index',['tab'=>'automation']) }}" class="{{ $tab=='automation' ? 'active' : '' }}">
-                                            <i class="fa fa-retweet" aria-hidden="true"></i> Automation</a></li>
-                                        <li><a href="{{ route('settings.index',['tab'=>'branches-setting']) }}" class="{{ $tab=='branches-setting' ? 'active' : '' }}">
-                                            <i class="fa fa-home" aria-hidden="true"></i> Branch Setting</a></li>
-                                        <li><a href="{{ route('settings.index',['tab'=>'roles']) }}" class="{{ $tab=='roles' ? 'active' : '' }}">
-                                            <i class="fa fa-user-circle-o" aria-hidden="true"></i> Roles</a></li>
-                                        <li><a href="{{ route('settings.index',['tab'=>'apidocs']) }}" class="{{ $tab=='apidocs' ? 'active' : '' }}">
-                                            <i class="fa fa-database" aria-hidden="true"></i> API Docs.</a></li>
-
+                                        <li>
+                                            <a href="{{ route('settings.index',['tab'=>'team-management']) }}" class="{{ $tab=='team-management' ? 'active' : '' }}">
+                                            <i class="fa fa-user" aria-hidden="true"></i> Team Management</a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ route('settings.index',['tab'=>'organisation-settings']) }}" class="{{ $tab=='organisation-settings' ? 'active' : '' }}">
+                                            <i class="fa fa-building-o" aria-hidden="true"></i> Organisation Settings</a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ route('settings.index',['tab'=>'default-setting']) }}" class="{{ $tab=='default-setting' ? 'active' : '' }}">
+                                            <i class="fa fa-sliders" aria-hidden="true"></i> Default Settings</a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ route('settings.index',['tab'=>'admin-settings']) }}" class="{{ $tab=='admin-settings' ? 'active' : '' }}">
+                                            <i class="fa fa-cog" aria-hidden="true"></i> Admin Settings</a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ route('settings.index',['tab'=>'package-inclusions']) }}" class="{{ $tab=='package-inclusions' ? 'active' : '' }}">
+                                            <i class="fa fa-check" aria-hidden="true"></i> Package Inclusions</a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ route('settings.index',['tab'=>'automation']) }}" class="{{ $tab=='automation' ? 'active' : '' }}">
+                                            <i class="fa fa-retweet" aria-hidden="true"></i> Automation</a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ route('settings.index',['tab'=>'branches-setting']) }}" class="{{ $tab=='branches-setting' ? 'active' : '' }}">
+                                            <i class="fa fa-home" aria-hidden="true"></i> Branch Setting</a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ route('settings.index',['tab'=>'roles']) }}" class="{{ $tab=='roles' ? 'active' : '' }}">
+                                            <i class="fa fa-user-circle-o" aria-hidden="true"></i> Roles</a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ route('settings.index',['tab'=>'apidocs']) }}" class="{{ $tab=='apidocs' ? 'active' : '' }}">
+                                            <i class="fa fa-database" aria-hidden="true"></i> API Docs.</a>
+                                        </li>
                                     </ul>
                                 </div>
                             </div>
-
                             <div style="width:220px;"></div>
                         </td>
                         <td align="left" valign="top">

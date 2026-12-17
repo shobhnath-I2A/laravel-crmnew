@@ -1,6 +1,5 @@
 <div class="wrapper" style="margin-top: 0px; padding:15px;">
-    <form action="{{ isset($supplier) ? route('suppliers.update', $supplier->id) : route('suppliers.store') }}"
-        method="POST" id="supplierForm" class="custom-validation ajax-form">
+    <form action="{{ isset($supplier) ? route('suppliers.update', $supplier->id) : route('suppliers.store') }}"  method="POST" id="supplierForm" class="custom-validation ajax-form">
         @if (isset($supplier))
             @method('PUT')
         @endif
@@ -17,7 +16,6 @@
                             <label class="form-label">Location <span class="redmtext">*</span></label>
                             <select name="destination_id" class="form-control reqfield">
                                 <option value="">Select Destination</option>
-
                                 @foreach ($destinationList as $id => $name)
                                     <option value="{{ $id }}"
                                         {{ old('destination_id', $supplier->destination_id ?? '') == $id ? 'selected' : '' }}>

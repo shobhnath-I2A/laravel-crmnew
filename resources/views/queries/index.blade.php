@@ -171,9 +171,7 @@
                                                                         <a href="{{ route('queries.show',$query->id) }}">{{ $query->id}}</a>
                                                                     </div>
                                                                     @if($query->status)
-                                                                        <span class="badge"
-                                                                            style="background-color: {{ $query->status->color ?? '#6c757d' }};
-                                                                                    color:#fff;">
+                                                                        <span class="badge" style="background-color: {{ $query->status->color ?? '#6c757d' }};  color:#fff;">
                                                                             {{ $query->status->name }}
                                                                         </span>
                                                                     @endif
@@ -182,23 +180,20 @@
                                                                     <div style="font-size:13px; line-height: 16px; margin-bottom:3px;white-space: nowrap; max-width:200px; overflow: hidden; text-overflow: ellipsis;font-weight:600;">
                                                                      {{ $query->submitName}}   {{ $query->name }}
                                                                     </div>
-                                                                    <div style="font-size:13px; color:#686868;">{{ $query->mobile }}
-                                                                    </div>
+                                                                    <div style="font-size:13px; color:#686868;">{{ $query->mobile }} </div>
                                                                 </td>
                                                                 <td width="17%" align="left" valign="top" style="padding-right:20px;">
-                                                                    <div style="font-size:13px; color:#686868;">{{ $query->mobile }}
-                                                                    </div>
+                                                                    <div style="font-size:13px; color:#686868;">{{ $query->mobile }} </div>
                                                                 </td>
                                                                 <td width="17%" align="left" valign="top" style="padding-right:20px;">
                                                                     <div style="font-size:13px; line-height: 16px;">
-                                                                        <span style="color:#686868;">Origin<br />
-                                                                        </span><span
-                                                                            style="max-width:180px; overflow:hidden;overflow-wrap: break-word;">
+                                                                        <span style="color:#686868;">Origin<br /> </span>
+                                                                        <span style="max-width:180px; overflow:hidden;overflow-wrap: break-word;">
                                                                             <span class="badge badge-boxed  badge-soft-success" style=" background-color: #737373 !important; color:#fff; font-size: 11px; padding: 5px 6px;">{{ $query->originCity->name ?? '' }}</span>
-                                                                        </span></div>
-                                                                    <div style="font-size:13px; line-height: 16px;">
-                                                                        <span style="color:#686868;">Destination<br />
                                                                         </span>
+                                                                    </div>
+                                                                    <div style="font-size:13px; line-height: 16px;">
+                                                                        <span style="color:#686868;">Destination<br /> </span>
                                                                         <span style="max-width:180px; overflow:hidden;overflow-wrap: break-word;">
                                                                             <span class="badge badge-boxed  badge-soft-success" style=" background-color: #737373 !important; color:#fff; font-size: 11px; padding: 5px 6px;">{{ $query->destinationCity->name ?? '' }}</span>
                                                                         </span>
@@ -207,8 +202,7 @@
                                                                 <td width="15%" align="left" valign="top" style="padding-right:20px;">
                                                                     <div style="font-size:12px; line-height: 16px; margin-bottom:3px;">
                                                                         <span style="color:#686868;"><i class="fa fa-calendar" aria-hidden="true"></i></span> {{ $query->startDate }}</div>
-                                                                    <div style="font-size:12px; line-height: 16px;">
-                                                                        <span  style="color:#686868;">Till</span> {{ $query->endDate }}</div>
+                                                                    <div style="font-size:12px; line-height: 16px;"> <span  style="color:#686868;">Till</span> {{ $query->endDate }}</div>
                                                                 </td>
                                                                 <td align="left" valign="top" style="font-size:13px; line-height: 16px;">No Task</span>
                                                                     <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size:12px;color:#686868;white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width:200px;">
@@ -272,9 +266,7 @@
                                                                     </div>
                                                                 </td>
                                                                 <td width="15%" align="left" valign="top" style="padding-right:20px;">
-                                                                    <div style="color:#303030; font-size:12px; margin-bottom:3px;">
-                                                                        Assigned to
-                                                                    </div>
+                                                                    <div style="color:#303030; font-size:12px; margin-bottom:3px;"> Assigned to </div>
                                                                     <div style="font-size:12px;">
                                                                         <select id="assignTo{{ $query->id }}" name="assignTo" class="form-control" style="padding:3px;font-size:12px;height:25px;line-height:15px;color:#000;font-weight:600;" onchange="changeAssignTo('{{ $query->id }}', this.value);">
                                                                             @foreach($users as $user)

@@ -65,15 +65,10 @@
                     <div class="row" style="padding-left:5px;">
                         <div class="col-lg-12">
                             <label for="supplierSubject" style="margin-bottom:2px; font-size:12px;">Subject</label>
-                            <input id="supplierSubject" name="subject" type="text" class="form-control"
-                                style="width:100%; margin-bottom:20px;" value="{{ old('subject', $emailSubject) }}"
-                                autocomplete="off" required maxlength="255">
+                            <input id="supplierSubject" name="subject" type="text" class="form-control" style="width:100%; margin-bottom:20px;" value="{{ old('subject', $emailSubject) }}" autocomplete="off" required maxlength="255">
                             <label for="supplierCc" style="margin-bottom:2px; font-size:12px;">CC Email</label>
-                            <input id="supplierCc" name="ccmail" type="text" class="form-control"
-                                value="{{ old('ccmail') }}" autocomplete="off"
-                                style="width:100%; margin-bottom:20px;" placeholder="Separate multiple addresses with commas">
-                            <textarea class="form-control editorclass" id="EmailDetails" name="EmailDetails"
-                                rows="15" required>Dear Sir,<br>Kindly provide the best rates for below enquiry for {{ e($destinationName) }} at the earliest<br><br>
+                            <input id="supplierCc" name="ccmail" type="text" class="form-control" value="{{ old('ccmail') }}" autocomplete="off" style="width:100%; margin-bottom:20px;" placeholder="Separate multiple addresses with commas">
+                            <textarea class="form-control editorclass" id="EmailDetails" name="EmailDetails" rows="15" required>Dear Sir,<br>Kindly provide the best rates for below enquiry for {{ e($destinationName) }} at the earliest<br><br>
                             <table width="100%" border="1" cellpadding="5" cellspacing="0" bordercolor="#CCCCCC">
                                 <tr>
                                     <td colspan="6" bgcolor="#F8F8F8"><strong>Enquiry Detail</strong></td>

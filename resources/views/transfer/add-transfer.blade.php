@@ -1,12 +1,7 @@
 <div class="wrapper" style="margin-top: 0px; padding:15px;">
-    <form class="custom-validation ajax-form"
-          action="{{ route('transfers.store') }}"
-          method="POST"
-          enctype="multipart/form-data">
+    <form class="custom-validation ajax-form" action="{{ route('transfers.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
-
         <div class="container-fluid">
-
             {{-- Transfer Info --}}
             <div class="card shadow-sm mb-3">
                 <div class="card-header bg-light">
@@ -14,13 +9,10 @@
                 </div>
                 <div class="card-body">
                     <div class="row">
-
                         {{-- Transfer Name --}}
                         <div class="col-md-12">
                             <label>Transfer Name <span class="redmtext">*</span></label>
-                            <input type="text" name="name"
-                                class="form-control reqfield @error('name') is-invalid @enderror"
-                                value="{{ old('name') }}" required>
+                            <input type="text" name="name" class="form-control reqfield @error('name') is-invalid @enderror" value="{{ old('name') }}" required>
                             @error('name')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
@@ -39,22 +31,18 @@
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
                         </div>
-
                     </div>
                 </div>
             </div>
-
             {{-- Transfer Details --}}
             <div class="card shadow-sm mb-3">
                 <div class="card-header bg-light">
                     <strong>Transfer Details</strong>
                 </div>
                 <div class="card-body">
-                    <textarea name="details" rows="5"
-                        class="form-control">{{ old('details') }}</textarea>
+                    <textarea name="details" rows="5" class="form-control">{{ old('details') }}</textarea>
                 </div>
             </div>
-
             {{-- Media & Status --}}
             <div class="card shadow-sm mb-3">
                 <div class="card-header bg-light">
@@ -62,13 +50,11 @@
                 </div>
                 <div class="card-body">
                     <div class="row">
-
                         {{-- Image --}}
                         <div class="col-md-6">
                             <label>Transfer Photo</label>
                             <input type="file" name="image" class="form-control">
                         </div>
-
                         {{-- Status --}}
                         <div class="col-md-6">
                             <label>Status</label>
@@ -77,22 +63,14 @@
                                 <option value="0" {{ old('status') == 0 ? 'selected' : '' }}>Inactive</option>
                             </select>
                         </div>
-
                     </div>
                 </div>
             </div>
-
             {{-- Buttons --}}
             <div class="text-end mb-3">
-                <button type="button" class="btn btn-secondary btn-lg" onclick="closeSidebar()">
-                    Cancel
-                </button>
-
-                <button type="submit" class="btn btn-primary savingbutton">
-                    Save
-                </button>
+                <button type="button" class="btn btn-secondary btn-lg" onclick="closeSidebar()"> Cancel </button>
+                <button type="submit" class="btn btn-primary savingbutton"> Save </button>
             </div>
-
         </div>
     </form>
 </div>

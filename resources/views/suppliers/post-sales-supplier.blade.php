@@ -43,24 +43,15 @@
             @endphp
 
             <div class="suppeventlist" style="position:relative; padding:10px; border:1px solid #ddd; margin-bottom:10px; border-radius:5px;">
-
-                <button class="btn btn-primary btn-sm"
-                        style="position:absolute; right:10px; top:16px;">
+                <button class="btn btn-primary btn-sm" style="position:absolute; right:10px; top:16px;">
                     <i class="fa fa-pencil"></i> Update Payment
                 </button>
-
-                <button class="btn btn-info btn-sm"
-                        style="position:absolute; right:145px; top:16px;">
+                <button class="btn btn-info btn-sm" style="position:absolute; right:145px; top:16px;">
                     Remark (0)
                 </button>
-
                 <strong>{{ $item->title ?? $item->name }}</strong>
-
                 @if($type == 'Accommodation')
-                    <span style="color:#FF9900; padding-left:10px;">
-                        {{ $item->hotel_category ?? '' }}
-                    </span>
-
+                    <span style="color:#FF9900; padding-left:10px;"> {{ $item->hotel_category ?? '' }} </span>
                     <div style="color:#989898; font-size:11px; padding-top:4px; font-weight:800; text-transform:uppercase;">
                         {{ $item->room_type ?? '' }}
                         -
@@ -71,7 +62,6 @@
                 @else
                     <div style="color:#989898; font-size:11px; padding-top:4px; font-weight:800; text-transform:uppercase;">
                         {{ optional($item->start_date)->format('d-m-Y') }}
-
                         @if($type != 'FeesInsurance')
                             -
                             <i class="fa fa-clock-o"></i>
@@ -79,13 +69,11 @@
                             to
                             {{ $item->end_time ?? '' }}
                         @endif
-
                         @if($item->transfer_category == 'Private')
                             - <strong>Vehicle:</strong> {{ $item->vehicle }}
                         @endif
                     </div>
                 @endif
-
                 <div style="margin-top:5px;">
                     <table width="100%" border="1" cellpadding="5" cellspacing="0" bordercolor="#CCCCCC" style="font-size:12px;">
                         <tr>
@@ -98,54 +86,41 @@
                             <td align="center"><strong>Paid Amount</strong></td>
                             <td align="center"><strong>Pending</strong></td>
                         </tr>
-
                         <tr>
                             <td>
                                 {{ $item->supplier->company_name ?? 'No Supplier Selected' }}
-
                                 @if(($item->booking_status_id ?? 0) == 2)
                                     <div style="font-size:12px; color:#666;">
                                         <strong>CN: {{ $item->confirmation_no }}</strong>
                                     </div>
                                 @endif
                             </td>
-
                             <td>
                                 <div style="border-radius:3px; text-align:center; padding:3px; font-size:12px; color:#fff; background-color:{{ $bookingStatus[1] }};">
                                     {{ $bookingStatus[0] }}
                                 </div>
                             </td>
-
                             <td>
                                 <div style="border-radius:3px; text-align:center; padding:3px; font-size:12px; color:#fff; background-color:{{ $paymentStatus[1] }};">
                                     {{ $paymentStatus[0] }}
                                 </div>
                             </td>
-
                             <td align="center">{{ $amount }}</td>
-
                             <td align="center">
                                 {{ $item->supplier_cancellation_date ?? '' }}
                             </td>
-
                             <td align="center">
                                 {{ $item->due_date ?? '' }}
                             </td>
-
                             <td align="center">{{ $paid }}</td>
-
                             <td align="center">{{ $pending }}</td>
                         </tr>
                     </table>
                 </div>
-
             </div>
-
         @endforeach
-
     </div>
 </div>
-
 @empty
     <div class="alert alert-info">No post sales supplier data found.</div>
 @endforelse
@@ -305,28 +280,18 @@
         </div>
     </div>
 </div>
-<div class="card" style="margin-bottom:10px; margin-left:10px; margin-right:10px; margin-top:10px;">
+{{-- <div class="card" style="margin-bottom:10px; margin-left:10px; margin-right:10px; margin-top:10px;">
     <div class="card-body" style="padding:10px;">
-        <h4 class="mt-0 header-title" style="margin-bottom:10px;"><i class="fa fa-plane" aria-hidden="true"></i>
-            &nbsp;Flight</h4>
+        <h4 class="mt-0 header-title" style="margin-bottom:10px;"><i class="fa fa-plane" aria-hidden="true"></i>  &nbsp;Flight</h4>
         <div class="suppeventlist" style="position:relative;">
-            <a onclick="loadpop('Post Sales Supplier',this,'700px')" data-toggle="modal"
-                data-target=".bs-example-modal-center"
-                popaction="action=addpostsalessupplier&amp;queryId=127497&amp;id=2433356"
-                style="position: absolute; font-size: 12px; font-weight: 600; right: 10px; top: 16px; background-color: #005ee2; color: #fff; padding: 5px 10px; border-radius: 3px; cursor: pointer;"><i
-                    class="fa fa-pencil" aria-hidden="true"></i> &nbsp;Update Payment</a>
-            <a onclick="loadpop('Remark',this,'700px')" data-toggle="modal" data-target=".bs-example-modal-center"
-                popaction="action=addSupplierRemark&amp;queryId=127497&amp;id=2433356"
-                style="position: absolute; font-size: 12px; font-weight: 600; right: 140px; top: 16px; background-color: #39b7c1; color: #fff; padding: 5px 10px; border-radius: 3px; cursor: pointer;"><i
-                    class="fa fa-message" aria-hidden="true"></i> Remark (0)</a>
+            <a onclick="loadpop('Post Sales Supplier',this,'700px')" data-toggle="modal" data-target=".bs-example-modal-center" popaction="action=addpostsalessupplier&amp;queryId=127497&amp;id=2433356" style="position: absolute; font-size: 12px; font-weight: 600; right: 10px; top: 16px; background-color: #005ee2; color: #fff; padding: 5px 10px; border-radius: 3px; cursor: pointer;">
+                <i class="fa fa-pencil" aria-hidden="true"></i> &nbsp;Update Payment</a>
+            <a onclick="loadpop('Remark',this,'700px')" data-toggle="modal" data-target=".bs-example-modal-center" popaction="action=addSupplierRemark&amp;queryId=127497&amp;id=2433356" style="position: absolute; font-size: 12px; font-weight: 600; right: 140px; top: 16px; background-color: #39b7c1; color: #fff; padding: 5px 10px; border-radius: 3px; cursor: pointer;">
+                <i class="fa fa-message" aria-hidden="true"></i> Remark (0)</a>
             <strong>232</strong>
-            <div
-                style="color: #989898; font-size: 11px; padding-top: 4px; font-weight: 800; text-transform: uppercase;">
-                01-04-2026 - <i class="fa fa-clock-o" aria-hidden="true"></i> 1:00 PM to 2:00 PM </div>
-
+            <div style="color: #989898; font-size: 11px; padding-top: 4px; font-weight: 800; text-transform: uppercase;">  01-04-2026 - <i class="fa fa-clock-o" aria-hidden="true"></i> 1:00 PM to 2:00 PM </div>
             <div style="margin-top:5px;">
-                <table width="100%" border="1" cellpadding="5" cellspacing="0" bordercolor="#CCCCCC"
-                    style="font-size:12px;">
+                <table width="100%" border="1" cellpadding="5" cellspacing="0" bordercolor="#CCCCCC" style="font-size:12px;">
                     <tbody>
                         <tr>
                             <td><strong>Supplier</strong></td>
@@ -351,13 +316,11 @@
                         <tr>
                             <td>No Supplier Selected </td>
                             <td>
-                                <div
-                                    style="border-radius: 3px; text-align: center; padding:3px;font-size: 12px;  padding-right: 0px; padding-left: 4px; color:#fff; background-color:#e77350;">
+                                <div style="border-radius: 3px; text-align: center; padding:3px;font-size: 12px;  padding-right: 0px; padding-left: 4px; color:#fff; background-color:#e77350;">
                                     Mail Sent</div>
                             </td>
                             <td>
-                                <div
-                                    style="border-radius: 3px; text-align: center; padding:3px; font-size: 12px;  padding-right: 0px; padding-left: 4px; color:#fff; background-color:#e77350;">
+                                <div style="border-radius: 3px; text-align: center; padding:3px; font-size: 12px;  padding-right: 0px; padding-left: 4px; color:#fff; background-color:#e77350;">
                                     Payment Pending</div>
                             </td>
                             <td>
@@ -381,7 +344,7 @@
             </div>
         </div>
     </div>
-</div>
+</div> --}}
 
 <script>
     function saveexpcontent(id) {

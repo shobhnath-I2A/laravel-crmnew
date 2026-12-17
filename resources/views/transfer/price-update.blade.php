@@ -28,22 +28,19 @@
                         </tr>
                         <tr>
                             <td width="10%">
-                                <input type="text" name="start_date" id="startDate" value="{{ old('start_date', $transferMasterRateList->start_date ?? '') }}"
-                                    class="form-control reqfield" required>
+                                <input type="text" name="start_date" id="startDate" value="{{ old('start_date', $transferMasterRateList->start_date ?? '') }}" class="form-control reqfield" required>
                                 @error('start_date')
                                     <div class="text-danger">{{ $message }}</div>
                                 @enderror
                             </td>
                             <td width="10%">
-                                <input type="text" name="end_date" id="endDate" value="{{ old('end_date', $transferMasterRateList->end_date ?? '') }}"
-                                    class="form-control reqfield" required>
+                                <input type="text" name="end_date" id="endDate" value="{{ old('end_date', $transferMasterRateList->end_date ?? '') }}" class="form-control reqfield" required>
                                 @error('end_date')
                                     <div class="text-danger">{{ $message }}</div>
                                 @enderror
                             </td>
                             <td width="12%">
-                                <select id="transfer_type" name="transfer_type" class="select2 reqfield form-control"
-                                    autocomplete="off" onchange="checktype();" style="width:100%;">
+                                <select id="transfer_type" name="transfer_type" class="select2 reqfield form-control" autocomplete="off" onchange="checktype();" style="width:100%;">
                                     <option value="1"
                                     {{ old('transfer_type', $transferMasterRateList->transfer_type ?? 1) == 1 ? 'selected' : '' }}>
                                     SIC
@@ -61,16 +58,13 @@
                             </td>
 
                             <td width="10%" class="sic">
-                                <input name="adult" type="text" class="form-control " min="0" max="999999999" maxlength="10"
-                                    value="{{ old('adult', $transferMasterRateList->adult ?? '') }}">
+                                <input name="adult" type="text" class="form-control " min="0" max="999999999" maxlength="10" value="{{ old('adult', $transferMasterRateList->adult ?? '') }}">
                             </td>
                             <td width="10%" class="sic">
-                                <input name="child" type="text" class="form-control " min="0" max="999999999" maxlength="10"
-                                    value="{{ old('child', $transferMasterRateList->child ?? '') }}">
+                                <input name="child" type="text" class="form-control " min="0" max="999999999" maxlength="10" value="{{ old('child', $transferMasterRateList->child ?? '') }}">
                             </td>
                             <td width="10%" class="pvt"  style="display: none;">
-                                <input name="vehicle_cost" type="text" class="form-control " min="0" max="999999999" maxlength="10"
-                                    value="{{ old('vehicle_cost', $transferMasterRateList->vehicle_cost ?? '') }}">
+                                <input name="vehicle_cost" type="text" class="form-control " min="0" max="999999999" maxlength="10" value="{{ old('vehicle_cost', $transferMasterRateList->vehicle_cost ?? '') }}">
                             </td>
 
                             <td width="5%">
