@@ -75,7 +75,7 @@ class TravelWorkflowRegressionTest extends TestCase
     {
         return Query::create(['name' => 'Test Customer', 'email' => 'customer@example.test', 'mobile' => '9999999999',
             'querytype' => 'Package', 'origin' => '1', 'destination' => '2', 'startDate' => '2026-10-20', 'endDate' => '2026-10-22',
-            'adult' => 2, 'statusId' => 1, 'assignTo' => $user->id, 'created_by' => $user->id]);
+            'adult' => 2, 'lead_id' => 1, 'statusId' => 1, 'assignTo' => $user->id, 'created_by' => $user->id]);
     }
     private function invoiceFor(Query $query, User $staff): QueryInvoice
     {

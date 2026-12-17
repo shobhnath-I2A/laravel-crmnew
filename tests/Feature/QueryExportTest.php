@@ -27,6 +27,7 @@ class QueryExportTest extends TestCase
             'startDate' => '2026-12-10',
             'endDate' => '2026-12-15',
             'adult' => 2,
+            'lead_id' => 1,
             'leadSource' => 'Website',
             'details' => 'Matching enquiry',
         ]);
@@ -41,6 +42,7 @@ class QueryExportTest extends TestCase
             'startDate' => '2026-12-10',
             'endDate' => '2026-12-15',
             'adult' => 1,
+            'lead_id' => 1,
             'leadSource' => 'Website',
         ]);
 
