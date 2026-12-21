@@ -49,6 +49,7 @@ use App\Http\Controllers\ClientGroupController;
 use App\Http\Controllers\MarketingDashboardController;
 use App\Http\Controllers\EmailTemplateController;
 use App\Http\Controllers\LandingPageController;
+use App\Http\Controllers\PackageTipsController;
 
 Route::get('/shared-itinerary/{token}', [ShareItineraryController::class, 'publicShow'])
     ->middleware('throttle:60,1')
@@ -226,6 +227,11 @@ Route::middleware(['auth', 'verified', 'restrict.ip'])->group(function () {
     Route::get('/itinerary/day-details', [ItineraryController::class, 'getDayDetails'])
         ->middleware('module.permission:Itinerary,view')
         ->name('itinerary.day.details');
+
+    Route::get( '/itinerary/package-terms', [PackageTipsController::class, 'index'] )->name('itinerary.package-terms');
+    Route::get('/package-terms/{id}/edit', [PackageTipsController::class, 'edit'] )->name('package-tips.edit');
+    Route::put('/package-terms/{id}', [PackageTipsController::class, 'update'] )->name('package-tips.update');
+    Route::delete('/package-terms/{id}', [PackageTipsController::class, 'destroy'] )->name('package-tips.destroy');
 
     Route::get('/itinerary/acccomodation', [ItineraryController::class, 'createAccomodation'])
         ->middleware('module.permission:Itinerary,edit')

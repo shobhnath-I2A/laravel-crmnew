@@ -382,5 +382,4 @@
         </div>
 
     @endforelse
-
 </div>

@@ -71,10 +71,22 @@
                                                     </div>
                                                     @php $i++; @endphp
                                                 @endfor
-                                                <div class="itidaytab" id="dayid100000" onclick="$('.itidaytab').removeClass('activedaytab'); $(this).addClass('activedaytab');">
-                                                    <strong><i class="fa fa-file-text-o" aria-hidden="true"></i> &nbsp; Package Terms</strong>
+                                                <div class="itidaytab"
+                                                    id="dayid100000"
+                                                    data-day="100000"
+                                                    onclick="load_package_terms_details()">
+
+                                                    <strong>
+                                                        <i class="fa fa-file-text-o" aria-hidden="true"></i>
+                                                        &nbsp; Package Terms
+                                                    </strong>
+
                                                     <i class="fa fa-chevron-right" aria-hidden="true"></i>
                                                 </div>
+                                                {{-- <div class="itidaytab" id="dayid100000" onclick="$('.itidaytab').removeClass('activedaytab'); $(this).addClass('activedaytab');">
+                                                    <strong><i class="fa fa-file-text-o" aria-hidden="true"></i> &nbsp; Package Terms ddd</strong>
+                                                    <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                                                </div> --}}
                                             </td>
                                             <td align="left" valign="top">
                                                 {{-- show left itinery day wise --}}
@@ -489,6 +501,34 @@
             //         load_build_day_details(1, firstDate);
             //     }
             // });
+
+            // package terms
+            function load_package_terms_details() {
+
+                $('.itidaytab').removeClass('activedaytab');
+                $('#dayid100000').addClass('activedaytab');
+
+                $.ajax({
+                    url: "{{ route('itinerary.package-terms') }}",
+                    type: "GET",
+                    data: {
+                        itinerary_id: "{{ $itinerary->id }}"
+                    },
+                    beforeSend: function () {
+                        $('#load_build_day_details').html(
+                            '<div class="text-center p-4">Loading package terms...</div>'
+                        );
+                    },
+                    success: function (response) {
+                        $('#load_build_day_details').html(response);
+                    },
+                    error: function () {
+                        $('#load_build_day_details').html(
+                            '<div class="alert alert-danger">Unable to load package terms.</div>'
+                        );
+                    }
+                });
+            }
         </script>
 
     </div>
