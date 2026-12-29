@@ -399,7 +399,7 @@
                         }
 
                         .proposalboxouterbox .itibox .btn-warning {
-                            margin: 0px !important;
+                            /* margin: 0px !important; */
                             width: 100% !important;
                         }
 
@@ -430,6 +430,84 @@
 
                         .breadcrumb li.status-active a::after {
                             border-left: 30px solid var(--status-color) !important;
+                        }
+
+
+
+
+                        .btn-select-animated {
+                            position: relative;
+                            isolation: isolate;
+                            overflow: hidden;
+                            display: inline-flex;
+                            align-items: center;
+                            justify-content: center;
+                            border: 0;
+                            border-radius: 7px;
+                            padding: 2px;
+                            background: #0891b2;
+                            cursor: pointer;
+                        }
+
+                        .btn-select-animated::before {
+                            content: "";
+                            position: absolute;
+                            inset: -100%;
+                            z-index: -1;
+
+                            background: conic-gradient(
+                                #06b6d4,
+                                #2563eb,
+                                #a855f7,
+                                #ec4899,
+                                #06b6d4
+                            );
+
+                            animation: rotate-border 2.5s linear infinite;
+                        }
+
+                        .btn-select-animated .btn-content {
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 6px;
+                            background: #ffffff;
+                            color: #0891b2;
+                            border-radius: 5px;
+                            padding: 6px 14px;
+                            font-size: 13px;
+                            font-weight: 600;
+                            transition: all 0.3s ease;
+                        }
+
+                        .btn-select-animated:hover .btn-content {
+                            background: #0891b2;
+                            color: #ffffff;
+                        }
+
+                        .btn-select-animated:disabled {
+                            opacity: 0.6;
+                            cursor: not-allowed;
+                        }
+
+                        .btn-select-animated:disabled::before {
+                            animation-play-state: paused;
+                        }
+
+                        @keyframes rotate-border {
+                            from {
+                                transform: rotate(0deg);
+                            }
+
+                            to {
+                                transform: rotate(360deg);
+                            }
+                        }
+
+                        @media (prefers-reduced-motion: reduce) {
+                            .btn-select-animated::before {
+                                animation: none;
+                            }
                         }
                     </style>
                     <!-- start page title -->

@@ -303,7 +303,7 @@
                                                             </table>
                                                         </td>
                                                     </tr>
-                                                    <input type="hidden" name="total_amount" value="{{ number_format($optionTotal,2) }}" >
+                                                    {{-- <input type="hidden" name="total_amount" value="{{ number_format($optionTotal,2) }}" > --}}
                                                     <tr style=" border-top:1px solid #ededed;border-bottom:1px solid #ededed; font-size:15px; ">
                                                         <td height="30" colspan="6" align="left">
                                                         </td>

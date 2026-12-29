@@ -1,0 +1,281 @@
+/* =========================================
+   GLOBAL CRM BUTTON SYSTEM
+========================================= */
+
+.crm-btn {
+    --btn-color: #2563eb;
+    --btn-text: #ffffff;
+    --btn-bg: #ffffff;
+    --btn-radius: 6px;
+    --btn-speed: 2.5s;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: var(--btn-text);
+    background: var(--btn-color);
+    border: 1px solid var(--btn-color);
+    border-radius: var(--btn-radius);
+
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+/* =========================================
+   BUTTON COLORS
+========================================= */
+
+.crm-btn-primary   { --btn-color: #2563eb; }
+.crm-btn-success   { --btn-color: #16a34a; }
+.crm-btn-danger    { --btn-color: #dc2626; }
+.crm-btn-warning   { --btn-color: #d97706; }
+.crm-btn-info      { --btn-color: #0891b2; }
+.crm-btn-secondary { --btn-color: #64748b; }
+.crm-btn-dark      { --btn-color: #1e293b; }
+.crm-btn-purple    { --btn-color: #9333ea; }
+.crm-btn-pink      { --btn-color: #db2777; }
+
+/* =========================================
+   HOVER AND ACTIVE EFFECTS
+========================================= */
+
+.crm-btn:hover {
+    color: var(--btn-text);
+    text-decoration: none;
+    filter: brightness(0.92);
+    transform: translateY(-1px);
+}
+
+.crm-btn:active {
+    transform: translateY(0);
+}
+
+.crm-btn:focus-visible {
+    outline: 2px solid var(--btn-color);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   OUTLINE BUTTON
+========================================= */
+
+.crm-btn-outline {
+    background: transparent;
+    color: var(--btn-color);
+}
+
+.crm-btn-outline:hover {
+    background: var(--btn-color);
+    color: var(--btn-text);
+}
+
+/* =========================================
+   BUTTON SIZES
+========================================= */
+
+.crm-btn-xs {
+    padding: 3px 8px;
+    font-size: 11px;
+}
+
+.crm-btn-sm {
+    padding: 5px 12px;
+    font-size: 12px;
+}
+
+.crm-btn-lg {
+    padding: 12px 22px;
+    font-size: 15px;
+}
+
+.crm-btn-block {
+    width: 100%;
+}
+
+.crm-btn-rounded {
+    --btn-radius: 50px;
+}
+
+.crm-btn-icon {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+}
+
+/* =========================================
+   ANIMATED BORDER BUTTON
+========================================= */
+
+.crm-btn-animated {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 0;
+    padding: 2px;
+    background: var(--btn-color);
+}
+
+.crm-btn-animated::before {
+    content: "";
+    position: absolute;
+    inset: -100%;
+    z-index: -1;
+
+    background: conic-gradient(
+        transparent,
+        var(--btn-color),
+        #06b6d4,
+        #a855f7,
+        var(--btn-color),
+        transparent
+    );
+
+    animation: crm-border-rotate
+        var(--btn-speed) linear infinite;
+}
+
+.crm-btn-animated .crm-btn-content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    background: var(--btn-bg);
+    color: var(--btn-color);
+    border-radius: calc(var(--btn-radius) - 2px);
+    padding: 6px 14px;
+    width: 100%;
+    transition: all 0.2s ease;
+}
+
+.crm-btn-animated:hover .crm-btn-content {
+    background: var(--btn-color);
+    color: var(--btn-text);
+}
+
+.crm-btn-animated.crm-btn-sm .crm-btn-content {
+    padding: 3px 10px;
+}
+
+.crm-btn-animated.crm-btn-lg .crm-btn-content {
+    padding: 10px 20px;
+}
+
+@keyframes crm-border-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Animate only on hover */
+
+.crm-btn-animate-hover::before {
+    animation-play-state: paused;
+}
+
+.crm-btn-animate-hover:hover::before {
+    animation-play-state: running;
+}
+
+/* =========================================
+   DISABLED STATE
+========================================= */
+
+.crm-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.crm-btn:disabled::before {
+    animation-play-state: paused;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .crm-btn {
+        transition: none;
+    }
+
+    .crm-btn::before {
+        animation: none;
+    }
+
+    .crm-btn:hover {
+        transform: none;
+    }
+}
+
+/* Register animation angle */
+
+@property --crm-tab-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+/* Animated tab border */
+
+.crm-tab-animated {
+    --crm-tab-angle: 0deg;
+    --crm-tab-bg: #e0f5f1;
+
+    border: 2px solid transparent;
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            var(--crm-tab-bg),
+            var(--crm-tab-bg)
+        ) padding-box,
+
+        conic-gradient(
+            from var(--crm-tab-angle),
+            #0891b2,
+            #06b6d4,
+            #8b5cf6,
+            #ec4899,
+            #0891b2
+        ) border-box;
+
+    animation: crm-tab-border 3s linear infinite;
+}
+
+/* Hover effect */
+
+.crm-tab-animated:hover {
+    --crm-tab-bg: #ccfbf1;
+    border-color: transparent;
+}
+
+/* Animation */
+
+@keyframes crm-tab-border {
+    from {
+        --crm-tab-angle: 0deg;
+    }
+
+    to {
+        --crm-tab-angle: 360deg;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .crm-tab-animated {
+        animation: none;
+    }
+}

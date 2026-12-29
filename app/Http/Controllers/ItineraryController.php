@@ -21,7 +21,7 @@ use App\Models\Hotel;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use App\Services\MediaService;
-
+use Throwable;
 use Exception;
 
 class ItineraryController extends Controller
@@ -977,4 +977,42 @@ class ItineraryController extends Controller
             ], 500);
         }
     }
+
+ public function getItineryByDestination(Request $req)
+{
+    $validated = $req->validate([
+        'destination_id' => 'required|integer|exists:destinations,id',
+    ]);
+
+    try {
+
+        $itineraries = Itinerary::with([
+                'destinations',
+                'media',
+                'packageTheme'
+            ])
+            ->whereHas('destinations', function ($query) use ($validated) {
+                $query->where('destinations.id', $validated['destination_id']);
+            })
+            ->where('show_website', 1)
+            ->orderByDesc('id')
+            ->get();
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Itineraries fetched successfully.',
+            'count' => $itineraries->count(),
+            'data' => $itineraries,
+        ], 200);
+
+    } catch (Throwable $e) {
+
+        report($e);
+
+        return response()->json([
+            'status' => false,
+            'message' => 'Something went wrong.',
+        ], 500);
+    }
+}
 }

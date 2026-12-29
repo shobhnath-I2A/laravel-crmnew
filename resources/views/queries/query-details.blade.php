@@ -111,7 +111,7 @@
                 </div>
             </div>
         </div>
-    <div class="row">
+    <div class="row">{{ $itineraryBuilder ?? ''}}
         <div class="col-lg-12" style="padding: 0px 20px; margin-bottom: 0px;">
             <h4 class="mt-3 header-title" style="position:relative;">
                 Notes
@@ -203,157 +203,96 @@
             });
         });
     </script>
-        {{ $query->destination ?? '' }} ddd
-    <div class="row" id="nosug">
-        <div class="col-lg-12"style="padding: 0px 20px; margin-bottom: 0px;">
-            <h4 class="mt-3 header-title" style="position:relative; margin-top:10px !important;"> {{ $query->destinationCity->name ?? '' }} Package Suggestion </h4>
-            <div class="card" style="margin-bottom:5px; padding:10px;">
-                <table class="table table-hover mb-0"style=" font-size:13px;">
-                    <thead>
-                        <tr>
-                            <th width="1%">&nbsp;</th>
-                            <th>Title</th>
-                            <th>Price</th>
-                            <th>Created</th>
-                            <th width="1%">&nbsp;</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                            <tr>
-                            <td width="1%" valign="middle">
-                                <a href="display.html?ga=itineraries&amp;view=1&amp;id=109035"target="_blank">
-                                    <img src="" style="width:64px; height:46px;  ">
-                                </a>
-                            </td>
-                            <td valign="middle">
-                                <a target="_blank" href="display.html?ga=itineraries&amp;view=1&amp;id=109035" style="color: #000; font-weight: 600;">
-                                        Mr. Anup Nayak Trip to  Singapore,Malaysia For 5N/6D
-                                    <div style="color:#999999; font-size:11px; margin-top:2px;">
-                                        ID: 109035 - Singapore,Malaysia
-                                    </div>
-                                </a>
-                            </td>
-                            <td valign="middle">₹ 153,750 </td>
-                            <td valign="middle">
-                                <div style="margin-bottom:0px; font-weight:600;">
-                                    Adarsh
-                                </div>
-                                <div style=" font-weight:600; font-size:11px; color:#999999;">
-                                        04/08/2025
-                                </div>
-                            </td>
-                            <td width="1%" valign="middle">
-                                <a target="actoinfrm" onclick="$('.savingbutton109035').attr('disabled','true');$('.savingbutton109035').text('Inserting...');" href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=109035">
-                                    <button type="button" class="btn btn-info btn-lg waves-effect waves-light savingbutton109035" id="savingbutton" style="font-size: 14px; padding: 5px 10px;">
-                                        <i class="fa fa-plus" aria-hidden="true"></i>
-                                            Select
-                                    </button>
-                                    </a>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td width="1%" valign="middle">
-                                <a href="display.html?ga=itineraries&amp;view=1&amp;id=109034" target="_blank">
-                                    <img src="" style="width:64px; height:46px;  ">
-                                </a>
-                            </td>
-                            <td valign="middle">
-                                <a target="_blank" href="display.html?ga=itineraries&amp;view=1&amp;id=109034" style="color: #000; font-weight: 600;">Mr.
-                                        Bibhuti Behera 's Trip to
-                                        Singapore,Malaysia For 6N/7D
-                                    <div style="color:#999999; font-size:11px; margin-top:2px;">
-                                            ID: 109034 - Singapore,Malaysia
-                                    </div>
-                                </a>
-                            </td>
-                            <td valign="middle">₹ 133,400 </td>
-                            <td valign="middle">
-                                <div style="margin-bottom:0px; font-weight:600;"> Adarsh </div>
-                                <div style=" font-weight:600; font-size:11px; color:#999999;">04/08/2025</div>
-                            </td>
-                            <td width="1%" valign="middle">
-                                <a target="actoinfrm" onclick="$('.savingbutton109034').attr('disabled','true');$('.savingbutton109034').text('Inserting...');"
-                                        href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=109034">
-                                    <button type="button" class="btn btn-info btn-lg waves-effect waves-light savingbutton109034" id="savingbutton" style="font-size: 14px; padding: 5px 10px;">
-                                        <i class="fa fa-plus" aria-hidden="true"></i>
-                                            Select
-                                    </button>
-                                </a>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td width="1%" valign="middle">
-                                <a href="display.html?ga=itineraries&amp;view=1&amp;id=109019" target="_blank">
-                                    <img src="" style="width: 64px; height: 46px"/>
-                                </a>
-                            </td>
-                            <td valign="middle">
-                                <a target="_blank" href="display.html?ga=itineraries&amp;view=1&amp;id=109019" style="color: #000; font-weight: 600">Trail's To Singapore &amp; Bali With Flights Updated-1
-                                    <div style="color: #999999; font-size: 11px; margin-top: 2px">ID: 109019 - Singapore, bali</div>
-                                </a>
-                            </td>
-                            <td valign="middle">₹ 310,900</td>
-                            <td valign="middle">
-                                <div style="margin-bottom: 0px; font-weight: 600">Anjali</div>
-                                <div style="font-weight: 600; font-size: 11px; color: #999999">02/08/2025</div>
-                            </td>
-                            <td width="1%" valign="middle">
-                                <a target="actoinfrm" onclick="$('.savingbutton109019').attr('disabled','true');$('.savingbutton109019').text('Inserting...');" href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=109019" >
-                                    <button type="button" class="btn btn-info btn-lg waves-effect waves-light savingbutton109019" id="savingbutton" style="font-size: 14px; padding: 5px 10px" >
-                                        <i class="fa fa-plus" aria-hidden="true"></i> Select
-                                    </button>
-                                </a>
-                            </td>
-                        </tr>
 
-                        <tr>
-                            <td width="1%" valign="middle">
-                                <a href="display.html?ga=itineraries&amp;view=1&amp;id=108984" target="_blank">
-                                    <img src="" style="width: 64px; height: 46px"/>
-                                </a>
-                            </td>
-                            <td valign="middle">
-                                <a target="_blank" href="display.html?ga=itineraries&amp;view=1&amp;id=108984" style="color: #000; font-weight: 600">Trail's To Singapore &amp; Bali Without Flights Updated
-                                    <div style="color: #999999; font-size: 11px; margin-top: 2px">ID: 108984 - Singapore, bali</div>
-                                </a>
-                            </td>
-                            <td valign="middle">₹ 249,700</td>
-                            <td valign="middle">
-                                <div style="margin-bottom: 0px; font-weight: 600">Anjali</div>
-                                <div style="font-weight: 600; font-size: 11px; color: #999999">02/08/2025</div>
-                            </td>
-                            <td width="1%" valign="middle">
-                                <a target="actoinfrm"onclick="$('.savingbutton108984').attr('disabled','true');$('.savingbutton108984').text('Inserting...');"href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=108984">
-                                    <button type="button" class="btn btn-info btn-lg waves-effect waves-light savingbutton108984" id="savingbutton" style="font-size: 14px; padding: 5px 10px" >
-                                        <i class="fa fa-plus" aria-hidden="true"></i> Select
-                                    </button>
-                                </a>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td width="1%" valign="middle">
-                                <a href="display.html?ga=itineraries&amp;view=1&amp;id=108930" target="_blank" >
-                                    <img src="" style="width: 64px; height: 46px"/>
-                                </a>
-                            </td>
-                            <td valign="middle">
-                                <a target="_blank" href="display.html?ga=itineraries&amp;view=1&amp;id=108930" style="color: #000; font-weight: 600" >Mr. Jitendra Talwar trail to Singapore for 5N/6D
-                                    <div style="color: #999999; font-size: 11px; margin-top: 2px">ID: 108930 - Singapore</div>
-                                </a>
-                            </td>
-                            <td valign="middle">₹ 266,960</td>
-                            <td valign="middle">
-                                <div style="margin-bottom: 0px; font-weight: 600">Akash</div>
-                                <div style="font-weight: 600; font-size: 11px; color: #999999">30/07/2025</div>
-                            </td>
-                            <td width="1%" valign="middle">
-                                <a target="actoinfrm"onclick="$('.savingbutton108930').attr('disabled','true');$('.savingbutton108930').text('Inserting...');"href="actionpage.php?action=insertitinerary&amp;qid=127504&amp;id=108930">
-                                    <button type="button" class="btn btn-info btn-lg waves-effect waves-light savingbutton108930" id="savingbutton" style="font-size: 14px; padding: 5px 10px" >
-                                        <i class="fa fa-plus" aria-hidden="true"></i> Select
-                                    </button>
-                                </a>
-                            </td>
-                        </tr>
+    <div class="row" id="nosug">
+        <div class="col-lg-12" style="padding: 0 20px;">
+            <h4 class="mt-3 header-title">
+                {{ $query->destinationCity->name ?? '' }}
+                Package Suggestion
+                {{-- <span class="badge bg-info">
+                    {{ $suggestedItineraries->count() }}
+                </span> --}}
+            </h4>
+            <div class="card" style="margin-bottom:5px; padding:10px;">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0"
+                        style="font-size:13px;">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Title</th>
+                                <th>Price</th>
+                                <th>Created</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($suggestedItineraries as $itinerary)
+                                <tr>
+                                    {{-- Package Details --}}
+                                    <td width="1%" valign="middle">
+                                        <a href="display.html?ga=itineraries&amp;view=1&amp;id=109059" target="_blank">
+                                            <img src="http://localhost:8081/project/I2ACrm/staging/package_image/images-911753939874.jpg" style="width:64px; height:46px;  ">
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <div class="fw-semibold">
+                                            {{ $itinerary->name }}
+                                        </div>
+                                        <div class="text-muted small">
+                                            ID: {{ $itinerary->id }}
+                                            -
+                                            {{ $itinerary->destinations->pluck('name')->implode(', ') }}
+                                        </div>
+                                        <div class="text-muted small">
+                                            {{ $itinerary->total_days }} Days
+                                        </div>
+                                    </td>
+                                    {{-- Package Price --}}
+                                    <td>
+                                        ₹ {{ number_format((float) $itinerary->website_cost, 2) }}
+                                    </td>
+                                    {{-- Created By --}}
+                                    <td>
+                                        <div class="fw-semibold">
+                                            {{ $itinerary->addedBy->name ?? 'N/A' }}
+                                        </div>
+                                        <div class="text-muted small">
+                                            {{ $itinerary->created_at?->format('d/m/Y') }}
+                                        </div>
+                                    </td>
+                                    {{-- Action --}}
+                                    <td>
+                                        <button type="button"
+                                                class="btn-select-animated"
+                                                data-itinerary-id="{{ $itinerary->id }}"
+                                                data-query-id="{{ $query->id }}">
+
+                                            <span class="btn-content">
+                                                <i class="fa fa-plus"></i>
+                                                Select
+                                            </span>
+
+                                        </button>
+                                        {{-- <button type="button"
+                                                class="btn btn-info btn-sm"
+                                                data-itinerary-id="{{ $itinerary->id }}"
+                                                data-query-id="{{ $query->id }}">
+
+                                            <i class="fa fa-plus"></i>
+                                            Select
+                                        </button> --}}
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="4"
+                                        class="text-center text-muted py-4">
+                                        No packages found for this destination.
+
+                                    </td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>

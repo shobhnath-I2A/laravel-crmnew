@@ -647,6 +647,18 @@ class QueryController extends Controller
                     $billingCurrency = $query->invoice->currency;
                 }
             }
+            $suggestedItineraries = Itinerary::with([
+                    'destinations',
+                    'media',
+                    'addedBy',
+                ])
+                ->whereHas('destinations', function ($q) use ($query) {
+                    $q->where('destinations.id', $query->destination);
+                })
+                ->where('queryId', 0)
+                ->latest('id')
+                ->limit(10)
+                ->get();
 
             return view('queries.view-query', compact(
                 'query',
@@ -660,7 +672,8 @@ class QueryController extends Controller
                 'billingCurrency',
                 'supplierTotals',
                 'paymentSchedules',
-                'paymentGatewayScheduleIds'
+                'paymentGatewayScheduleIds',
+                'suggestedItineraries'
             ));
         } catch (ModelNotFoundException $e) {
             abort(404);

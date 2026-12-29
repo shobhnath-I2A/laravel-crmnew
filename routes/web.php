@@ -342,6 +342,8 @@ Route::middleware(['auth', 'verified', 'restrict.ip'])->group(function () {
         Route::resource('smtp-setting', SmtpSettingController::class);
     });
 
+
+    Route::get( '/itineraries/by-destination', [ItineraryController::class, 'getItineryByDestination'] );
     // Route::get('/settings/organisation', [SettingController::class, 'createOrganization'])
     // ->name('settings.createorganization');
 
