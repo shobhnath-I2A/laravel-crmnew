@@ -43,6 +43,7 @@ class TravelWorkflowRegressionTest extends TestCase
             $t->decimal('igst_percent', 5, 2)->default(0);
             $t->decimal('tcs_percent', 5, 2)->default(10);
             $t->decimal('total_discount', 12, 2)->default(0);
+            $t->decimal('total_amount', 12, 2)->default(0);
             $t->decimal('base_markup_percent', 5, 2)->default(0);
             $t->decimal('extra_markup', 12, 2)->default(0);
         });
@@ -115,6 +116,7 @@ class TravelWorkflowRegressionTest extends TestCase
             'igst_percent' => 1,
             'tcs_percent' => 5,
             'total_discount' => 150.75,
+            'total_amount' => 5000,
         ]);
 
         $this->postJson($url, [

@@ -55,10 +55,7 @@ class HotelRoomTypeController extends Controller
      */
     public function create()
     {
-        $hotels = Hotel::where('status', 1)
-            ->orderBy('name')
-            ->get();
-
+        $hotels = Hotel::where('status', 1)->orderBy('name')->get();
         return view('hotel-rooms-type.add-room', compact('hotels'));
     }
 
@@ -78,7 +75,6 @@ class HotelRoomTypeController extends Controller
             // dd($validated);
             // Save data
             $validated['created_by'] = auth()->id();
-
             $roomType = RoomType::create($validated);
 
             return response()->json([
@@ -103,28 +99,14 @@ class HotelRoomTypeController extends Controller
     /**
      * Display the specified resource.
      */
-    // public function show(string $id)
-    // {
-    //     try {
-    //         $roomType = RoomType::findOrFail($id);
-    //         return view('hotel-rooms-type.edit-rooms', compact('roomType'));
-    //     } catch (\Exception $e) {
-    //         Log::error('Show Room Type Error: ' . $e->getMessage());
-    //         return back()->with('error', 'Room type not found.');
-    //     }
-    // }
+
     public function show(string $id)
     {
         try {
             $roomType = RoomType::findOrFail($id);
-            $hotels = Hotel::where('status', 1)
-                ->orderBy('name')
-                ->get();
+            $hotels = Hotel::where('status', 1)->orderBy('name')->get();
 
-            return view(
-                'hotel-rooms-type.edit-rooms',
-                compact('roomType', 'hotels')
-            );
+            return view('hotel-rooms-type.edit-rooms', compact('roomType', 'hotels'));
         } catch (\Exception $e) {
             Log::error('Show Room Type Error: ' . $e->getMessage());
             return back()->with('error', 'Room type not found.');
@@ -137,11 +119,7 @@ class HotelRoomTypeController extends Controller
     public function edit(string $id)
     {
         $roomType = RoomType::findOrFail($id);
-
-        $hotels = Hotel::where('status', 1)
-            ->orderBy('name')
-            ->get();
-
+        $hotels = Hotel::where('status', 1)->orderBy('name')->get();
         return view('hotel-rooms-type.edit-rooms', compact('roomType', 'hotels'));
     }
 
@@ -159,11 +137,8 @@ class HotelRoomTypeController extends Controller
             ]);
 
             $validated['created_by'] = auth()->id();
-
             $roomType = RoomType::findOrFail($id);
-
             $roomType->update($validated);
-
             return response()->json([
                 'status' => true,
                 'message' => "Room Update successfully",
@@ -192,8 +167,7 @@ class HotelRoomTypeController extends Controller
             $roomType = RoomType::findOrFail($id);
             $roomType->delete();
 
-            return redirect()->route('hotels.index')
-                ->with('success', 'Room type deleted successfully.');
+            return redirect()->route('hotels.index')->with('success', 'Room type deleted successfully.');
         } catch (\Exception $e) {
             Log::error('Delete Room Type Error: ' . $e->getMessage());
             return back()->with('error', 'Failed to delete room type.');

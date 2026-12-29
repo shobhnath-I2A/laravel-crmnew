@@ -6,15 +6,15 @@
         <div class=main-content>
             <div class=page-content>
                 <div class=newboxheading>
-                    <div class=newhead>MIS Report<div class=newoptionmenu>
+                    <div class=newhead>Ledger Report<div class=newoptionmenu>
                             <form action="" enctype=multipart/form-data>
                                 <table border=0 cellpadding=0 cellspacing=0>
                                     <tbody>
                                         <tr>
                                             <td>
-                                                <input class="form-control hasDatepicker" id=startDate name=startDate readonly placeholder=From value=01-06-2025 style=width:130px></td>
+                                                <input class="form-control" id="startDate" name="startDate"  placeholder="From" value="{{ old('startDate') }}"style=width:130px></td>
                                             <td style=padding-left:5px>
-                                                <input class="form-control hasDatepicker" id=endDate name=endDate readonly placeholder=From value=01-08-2025 style=width:130px></td>
+                                                <input class="form-control " id="endDate" name="endDate"  placeholder="From" value="{{ old('endDate') }}" style=width:130px></td>
                                             <td style=padding-left:5px>
                                                 <button type=submit class="btn btn-secondary btn-lg waves-effect waves-light" style="padding:6px 10px"><i class="fa fa-search" aria-hidden=true></i> Search</button></td>
                                             <td>
@@ -23,7 +23,6 @@
                                         </tr>
                                     </tbody>
                                 </table>
-                                <input type=hidden name=ga value=misreport>
                             </form>
                         </div>
                     </div>

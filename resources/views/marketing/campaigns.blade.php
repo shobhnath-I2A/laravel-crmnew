@@ -4,7 +4,7 @@
             <div class="newhead">Campaigns<div class="newoptionmenu">
                     <div>
                         <a href="display.html?ga=campaigns&amp;add=1">
-                            <button type="button" class="btn btn-secondary btn-lg waves-effect waves-light">Creaate Campaign</button></a>
+                            <button type="button" class="btn btn-secondary btn-lg waves-effect waves-light">Create Campaign</button></a>
                     </div>
                     <div>
                         <form action="" class=" " method="get" enctype="multipart/form-data">

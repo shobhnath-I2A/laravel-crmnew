@@ -1,7 +1,11 @@
 <div id="tograypanelmenu">
     <div class="logonavitop">
-        <a href="/" class="topmainlogomain"><img src="{{asset('assets/images/profilepic/16942404066793789211693635606.jpg')}}"> </a>
-        <a class="topmainlogomainmobile" onclick="$('#navigation').toggle();"> <i class="fa fa-bars"aria-hidden="true"></i> </a>
+        <a href="/" class="topmainlogomain">
+            <img src="{{asset('assets/images/profilepic/16942404066793789211693635606.jpg')}}">
+        </a>
+        <a class="topmainlogomainmobile" onclick="$('#navigation').toggle();">
+            <i class="fa fa-bars"aria-hidden="true"></i>
+        </a>
     </div>
     <div id="searchblk"></div>
     <div class="headersearchbarouter">
@@ -25,40 +29,7 @@
         <i class="fa fa-search" aria-hidden="true"></i>
         <div id="topsearchresult"></div>
     </div>
-    <script>
-        function opensearch() {
-            const searchBlk = document.getElementById('searchblk');
-            const header = document.querySelector('.headersearchbarouter');
-            if (searchBlk) searchBlk.style.display = 'block';
-            if (header) header.classList.add('searchstart');
-            document.documentElement.style.overflow = 'hidden';
-        }
 
-        function topsearchstart() {
-            var topsearchkeyword = document.getElementById('topsearchkeyword')
-                ? document.getElementById('topsearchkeyword').value.trim()
-                : '';
-            var resultBox = document.getElementById('topsearchresult');
-            if (!topsearchkeyword || !resultBox) {
-                if (resultBox) resultBox.style.display = 'none';
-                return;
-            }
-            resultBox.style.display = 'block';
-            resultBox.innerHTML = '<div style="padding:10px; font-size:12px; color:#666;">Searching...</div>';
-        }
-
-        document.addEventListener('DOMContentLoaded', function() {
-            const searchBlk = document.getElementById('searchblk');
-            if (searchBlk) {
-                searchBlk.addEventListener('click', function() {
-                    const header = document.querySelector('.headersearchbarouter');
-                    if (header) header.classList.remove('searchstart');
-                    searchBlk.style.display = 'none';
-                    document.documentElement.style.overflow = 'visible';
-                });
-            }
-        });
-    </script>
     <div class="navirightlink" id="welcomename">
         <div class="welcomename" title="User Menu" onclick="$('.prifilemenuouter').show();">
             <div class="inside"><i class="fa fa-user" aria-hidden="true"></i></div>
@@ -95,21 +66,7 @@
                         <i class="fa fa-clock-o" aria-hidden="true"></i> Today's Working Hours: <span id="showcurrentworkinghours"> 02:19</span>
                     </div>
                 </div>
-                <script>
-                    function openalerttaskremincer() {
-                        const taskBox = document.getElementById('loadremindertask');
-                        if (taskBox) {
-                            taskBox.innerHTML = 'Loading...';
-                        }
-                    }
-                    function showcurrentworkinghours() {
-                        openalerttaskremincer();
-                        const workingHours = document.getElementById('showcurrentworkinghours');
-                        if (workingHours) {
-                            workingHours.textContent = '00:00';
-                        }
-                    }
-                </script>
+
                 <div class="content" style="border-bottom:2px solid #2d2f31; text-align:center;">
                     <a href="{{ route('profile.edit') }}">
                         <div class="buttonprofile" style="margin-top:5px;"><i class="fa fa-user" aria-hidden="true"></i>
@@ -144,30 +101,12 @@
             </a>
         </div>
     </div>
-    <script>
-        window.addEventListener('click', function(e) {
-            const welcomeName = document.getElementById('welcomename');
-            const clickBox = document.getElementById('clickbox');
-            if (!welcomeName || !clickBox) return;
 
-            if (welcomeName.contains(e.target)) {
-                clickBox.style.display = 'block';
-            } else {
-                clickBox.style.display = 'none';
-            }
-        });
-    </script>
     <div class="rightmenu">
-        <a title="Create New" style="display:none" onclick="openusermenu();$('.usermenu').hide();$('.createnewmenu').show();$('.createnotification').hide();$('.workinghoursstrip').hide();$('.headerslideright').addClass('width480');">
-            <i class="fa fa-plus-circle" aria-hidden="true"></i>
-        </a>
         @if(auth()->user()->isAdmin())
-        <a href="{{ route('settings.index') }}" title="" style="position:relative; padding-top: 5px; padding-right:0px;"
-            data-toggle="tooltip" data-placement="bottom" data-original-title="Setting"><svg
-                xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="19px"
-                height="19px" viewBox="0 0 14 14" version="1.1">
-                <svg class="unified360-icon unified360-valign" xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 20 20">
+        <a href="{{ route('settings.index') }}" title="" style="position:relative; padding-top: 5px; padding-right:0px;" data-toggle="tooltip" data-placement="bottom" data-original-title="Setting">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="19px" height="19px" viewBox="0 0 14 14" version="1.1">
+                <svg class="unified360-icon unified360-valign" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                     <g data-name="Layer 2">
                         <path
                             d="M16.9 12.81a.73.73 0 0 1 .71-.42 2.39 2.39 0 1 0 0-4.78h-.14a.7.7 0 0 1-.59-.33 1.09 1.09 0 0 0-.05-.17.71.71 0 0 1 .17-.81 2.33 2.33 0 0 0 .7-1.69 2.38 2.38 0 0 0-.7-1.69 2.43 2.43 0 0 0-3.42 0 .7.7 0 0 1-.78.14.73.73 0 0 1-.42-.71 2.39 2.39 0 0 0-4.78 0v.14a.7.7 0 0 1-.33.59H7.1A.71.71 0 0 1 6.3 3a2.45 2.45 0 0 0-3.38 0 2.38 2.38 0 0 0-.7 1.69A2.43 2.43 0 0 0 3 6.41a.76.76 0 0 1-.57 1.27 2.39 2.39 0 0 0 0 4.78h.14a.7.7 0 0 1 .64.43.71.71 0 0 1-.21.81 2.33 2.33 0 0 0-.7 1.69 2.38 2.38 0 0 0 .7 1.69 2.43 2.43 0 0 0 3.42 0 .76.76 0 0 1 1.27.57 2.39 2.39 0 0 0 4.78 0v-.14a.68.68 0 0 1 .43-.64.71.71 0 0 1 .81.18 2.45 2.45 0 0 0 3.38 0 2.38 2.38 0 0 0 .7-1.69 2.43 2.43 0 0 0-.79-1.77.69.69 0 0 1-.14-.77zm-1.28-.55a2.1 2.1 0 0 0 .47 2.36 1 1 0 0 1 .29.7 1 1 0 0 1-.29.7 1 1 0 0 1-1.46 0 2.05 2.05 0 0 0-2.3-.42 2.08 2.08 0 0 0-1.27 1.92v.14a1 1 0 0 1-1 1 1 1 0 0 1-1-1.08 2.06 2.06 0 0 0-1.33-1.9 2 2 0 0 0-.84-.18 2.2 2.2 0 0 0-1.53.65 1 1 0 0 1-1.4 0 1 1 0 0 1-.29-.7 1.05 1.05 0 0 1 .33-.82 2.07 2.07 0 0 0 .43-2.3 2.11 2.11 0 0 0-1.93-1.27h-.11a1 1 0 0 1-1-1 1 1 0 0 1 1.08-1 2.06 2.06 0 0 0 1.9-1.33 2.11 2.11 0 0 0-.47-2.37 1 1 0 0 1-.29-.7 1 1 0 0 1 .3-.66 1 1 0 0 1 1.46 0 2.08 2.08 0 0 0 2.17.48.66.66 0 0 0 .2-.06A2.09 2.09 0 0 0 9 2.53v-.14a1 1 0 0 1 1-1 1 1 0 0 1 1 1.07 2.08 2.08 0 0 0 1.26 1.91 2.11 2.11 0 0 0 2.37-.47 1 1 0 0 1 1.4 0 1 1 0 0 1 .29.7 1.05 1.05 0 0 1-.34.76 2.08 2.08 0 0 0-.48 2.17.66.66 0 0 0 .06.2A2.09 2.09 0 0 0 17.47 9h.14a1 1 0 0 1 1 1 1 1 0 0 1-1.07 1 2.07 2.07 0 0 0-1.92 1.26z">
@@ -180,7 +119,7 @@
             </svg>
         </a>
         @endif
-        <a href="#" title="" style="position:relative; padding-top: 6px;" data-toggle="tooltip" data-placement="bottom" data-original-title="Notification" onclick="openusermenu();$('.usermenu').hide();$('.createnewmenu').hide();$('.createnotification').show();$('#loadnotificationscreate').load('loadnotificationscreate.php');">
+        <a href="#" title="" style="position:relative; padding-top: 6px;" data-toggle="tooltip" data-placement="bottom" data-original-title="Notification" onclick="">
             <i class="fa fa-bell-o" aria-hidden="true"></i>
             <div class="topnotifications" style="display: block;">3</div>
         </a>
@@ -213,4 +152,50 @@
         </a>
     </div>
 </div>
+<script>
+    function opensearch() {
+        const searchBlk = document.getElementById('searchblk');
+        const header = document.querySelector('.headersearchbarouter');
+        if (searchBlk) searchBlk.style.display = 'block';
+        if (header) header.classList.add('searchstart');
+        document.documentElement.style.overflow = 'hidden';
+    }
 
+    function topsearchstart() {
+        var topsearchkeyword = document.getElementById('topsearchkeyword')
+            ? document.getElementById('topsearchkeyword').value.trim()
+            : '';
+        var resultBox = document.getElementById('topsearchresult');
+        if (!topsearchkeyword || !resultBox) {
+            if (resultBox) resultBox.style.display = 'none';
+            return;
+        }
+        resultBox.style.display = 'block';
+        resultBox.innerHTML = '<div style="padding:10px; font-size:12px; color:#666;">Searching...</div>';
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchBlk = document.getElementById('searchblk');
+        if (searchBlk) {
+            searchBlk.addEventListener('click', function() {
+                const header = document.querySelector('.headersearchbarouter');
+                if (header) header.classList.remove('searchstart');
+                searchBlk.style.display = 'none';
+                document.documentElement.style.overflow = 'visible';
+            });
+        }
+    });
+</script>
+<script>
+    window.addEventListener('click', function(e) {
+        const welcomeName = document.getElementById('welcomename');
+        const clickBox = document.getElementById('clickbox');
+        if (!welcomeName || !clickBox) return;
+
+        if (welcomeName.contains(e.target)) {
+            clickBox.style.display = 'block';
+        } else {
+            clickBox.style.display = 'none';
+        }
+    });
+</script>

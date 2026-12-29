@@ -3,7 +3,6 @@
     </div>
     <div class="wrapper">
         @include('itinerary.partials.top-nav', ['itinerary' => $itinerary])
-
         <div style="margin-left: 65px; margin-right: 25px; margin-top: 110px !important; padding-bottom: 10px;">
             <div class="main-content">
                 <div class="page-content">
@@ -248,7 +247,7 @@
                                                                         <th align="left"><strong>Discount</strong></th>
                                                                         <th align="left"><strong>Total</strong></th>
                                                                     </tr>
-                                                                    <tr style="font-size:14px;  display:none; ">
+                                                                    {{-- <tr style="font-size:14px;>
                                                                         <td align="left">Without Hotel Services </td>
                                                                         <td align="left">660 </td>
                                                                         <td align="left">2383 </td>
@@ -264,7 +263,7 @@
                                                                         </td>
                                                                         <td align="left">-</td>
                                                                         <td align="left"><strong>₹ </strong>3802</td>
-                                                                    </tr>
+                                                                    </tr> --}}
                                                                     @foreach($hotelOptionTotals as $option => $hotelAmount)
                                                                         @php
                                                                             $optionGross = $withoutHotelGross + $hotelAmount;
@@ -297,13 +296,14 @@
                                                                             <td>{{ $optionIgst > 0 ? number_format($optionIgst, 2) : '-' }}</td>
                                                                             <td>{{ number_format($optionTcs, 2) }}</td>
                                                                             <td>{{ $discount > 0 ? number_format($discount, 2) : '-' }}</td>
-                                                                            <td>₹ {{ number_format($optionTotal, 2) }}</td>
+                                                                            <td>₹ {{ round($optionTotal) }}</td>
                                                                         </tr>
                                                                     @endforeach
                                                                 </tbody>
                                                             </table>
                                                         </td>
                                                     </tr>
+                                                    <input type="hidden" name="total_amount" value="{{ number_format($optionTotal,2) }}" >
                                                     <tr style=" border-top:1px solid #ededed;border-bottom:1px solid #ededed; font-size:15px; ">
                                                         <td height="30" colspan="6" align="left">
                                                         </td>
@@ -346,11 +346,11 @@
                                                         </td>
                                                     </tr>
 
-                                                    <tr
-                                                        style=" border-top:1px solid #ededed;border-bottom:2px solid #ededed; font-size:15px; ">
+                                                    <tr style=" border-top:1px solid #ededed;border-bottom:2px solid #ededed; font-size:15px; ">
                                                         <td colspan="6" align="left">&nbsp;</td>
                                                         <td colspan="2" align="right">
-                                                            <input name="ebo" type="text" class="form-control" id="ebo" value="" placeholder="Early Bird Offer" style="text-align:center;"></td>
+                                                            <input name="ebo" type="text" class="form-control" id="ebo" value="" placeholder="Early Bird Offer" style="text-align:center;">
+                                                        </td>
                                                     </tr>
                                                 </tbody>
                                             </table>

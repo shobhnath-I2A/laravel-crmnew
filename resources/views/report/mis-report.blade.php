@@ -11,21 +11,17 @@
                                 <table border=0 cellpadding=0 cellspacing=0>
                                     <tbody>
                                         <tr>
-                                            <td><input class="form-control hasDatepicker" id=startDate name=startDate
-                                                    readonly placeholder=From value="{{ request('startDate') }}" style=width:130px></td>
-                                            <td style=padding-left:5px><input class="form-control hasDatepicker"
-                                                    id=endDate name=endDate readonly placeholder=To value="{{ request('endDate') }}"
-                                                    style=width:130px></td>
-                                            <td style=padding-left:5px><button type=submit
-                                                    class="btn btn-secondary btn-lg waves-effect waves-light"
-                                                    style="padding:6px 10px"><i class="fa fa-search" aria-hidden=true></i>
-                                                    Search</button></td>
-                                            <td><button type=submit
-                                                    name=export value=1
-                                                    class="btn btn-secondary btn-lg waves-effect waves-light"
-                                                    style="padding:6px 10px;margin-left:10px"><i
-                                                        class="fa fa-download" aria-hidden=true></i> Export
-                                                    Report</button></td>
+                                            <td>
+                                                <input class="form-control" id="startDate" type="date" name="startDate" placeholder=From value="{{ request('startDate') }}" style="width:130px">
+                                            </td>
+                                            <td style=padding-left:5px>
+                                                <input class="form-control" id="endDate" type="date" name="endDate" placeholder=To value="{{ request('endDate') }}" style="width:130px"></td>
+                                            <td style=padding-left:5px>
+                                                <button type="submit" class="btn btn-secondary btn-lg waves-effect waves-light" style="padding:6px 10px"><i class="fa fa-search" aria-hidden="true"></i> Search</button>
+                                            </td>
+                                            <td>
+                                                <button type="submit" name="export" value="1" class="btn btn-secondary btn-lg waves-effect waves-light" style="padding:6px 10px;margin-left:10px"><i class="fa fa-download" aria-hidden="true"></i> Export Report</button>
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -47,8 +43,7 @@
                                     </table>
                                 </div>
                                 <div class=table-responsive>
-                                    <table class="table table-hover mb-0"
-                                        style="border:1px solid #ddd" id=headerTable>
+                                    <table class="table table-hover mb-0" style="border:1px solid #ddd" id="headerTable">
                                         <thead>
                                             <tr>
                                                 <th>Sr. </th>

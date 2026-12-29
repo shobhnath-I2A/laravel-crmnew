@@ -99,6 +99,71 @@ class QueryController extends Controller
 
             $queries->appends($request->all());
 
+            // Calculate package total price for each itinerary
+            $itineraries = $queries->getCollection()
+                ->flatMap(fn ($query) => $query->itineraries)
+                ->values();
+
+            if ($itineraries->isNotEmpty()) {
+
+                $packages = Package::whereIn(
+                    'itinerary_id',
+                    $itineraries->pluck('id')
+                )->get(['id', 'itinerary_id']);
+
+                $pricingItems = PackageDayItem::with([
+                    'hotels',
+                    'hotelDetail',
+                    'price'
+                ])
+                    ->whereIn('package_id', $packages->pluck('id'))
+                    ->whereNotIn('type', ['daydetail', 'null', ''])
+                    ->whereNotNull('type')
+                    ->get()
+                    ->groupBy('package_id');
+
+                $packagesByItinerary = $packages->groupBy('itinerary_id');
+
+                $pricingService = app(ItineraryPricingService::class);
+
+                foreach ($itineraries as $itinerary) {
+
+                    $packageIds = $packagesByItinerary
+                        ->get($itinerary->id, collect())
+                        ->pluck('id');
+
+                    $itineraryItems = $packageIds
+                        ->flatMap(fn ($packageId) => $pricingItems->get($packageId, collect()))
+                        ->values();
+
+                    $optionTotals = $pricingService->calculateHotelOptionTotals(
+                        $itineraryItems,
+                        9,
+                        10,
+                        0,
+                        10,
+                        74,
+                        0
+                    )['optionTotals'];
+
+                    // Get accepted hotel option or first available option
+                    $selectedOption = $itinerary->accepted_hotel_option
+                        ?? array_key_first($optionTotals);
+
+                    $packageTotal = $selectedOption !== null
+                        ? ($optionTotals[$selectedOption] ?? null)
+                        : null;
+
+                    // Fallback to website cost
+                    $packageTotal ??= $itinerary->website_cost ?? 0;
+
+                    $itinerary->setAttribute(
+                        'package_total_price',
+                        (float) $packageTotal
+                    );
+                }
+            }
+
             $countQuery = Query::query();
 
             if ($loginUser->role_id == 1 || $loginUser->show_query_status == 2) {

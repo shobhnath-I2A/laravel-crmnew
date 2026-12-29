@@ -30,6 +30,7 @@ class Itinerary extends Model
         'igst_percent',
         'tcs_percent',
         'total_discount',
+        'total_amount',
         'base_markup_percent',
         'extra_markup',
     ];

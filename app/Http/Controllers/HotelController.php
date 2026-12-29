@@ -61,7 +61,7 @@ class HotelController extends Controller
                 'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             ]);
 
-            // ✅ Upload image
+            //  Upload image
             if ($request->hasFile('image')) {
                 $validated['image'] = $request->file('image')->store('hotels', 'public');
             }
@@ -139,7 +139,7 @@ class HotelController extends Controller
             $validated['created_by'] = auth()->id();
             $hotel = Hotel::findOrFail($id);
 
-            // ✅ Upload image
+            //  Upload image
             if ($request->hasFile('image')) {
                 $validated['image'] = $request->file('image')->store('hotels', 'public');
             }

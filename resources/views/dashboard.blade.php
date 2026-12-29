@@ -508,12 +508,8 @@
                                     <td align="left" style="padding:5px; border-bottom:1px solid #ddd;">
                                         <strong>Name</strong>
                                     </td>
-                                    <td align="center" bgcolor="#F3F3F3"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;"><strong>Total Queries
-                                        </strong></td>
-                                    <td align="center" bgcolor="#E8FFF1"
-                                        style="padding:5px;  border-bottom:1px solid #ddd;"><strong>Confirmed
-                                        </strong></td>
+                                    <td align="center" bgcolor="#F3F3F3" style="padding:5px;  border-bottom:1px solid #ddd;"><strong>Total Queries </strong></td>
+                                    <td align="center" bgcolor="#E8FFF1" style="padding:5px;  border-bottom:1px solid #ddd;"><strong>Confirmed </strong></td>
                                 </tr>
                                 @forelse ($topLeadSources as $leadSource)
                                     <tr>
@@ -548,9 +544,7 @@
                         <div style="display:flex; justify-content:space-between; align-items:center;">
                             <p class="text-muted font-weight-medium mt-1 mb-2 dashheader">Finance Report</p>
                             <!-- en 04-09-2025 Today Report -->
-                            <select id="reportType"
-                                class="form-control-sm btn btn-secondary btn-lg waves-effect waves-light btn-primary-gray hideinmobile"
-                                style="width:auto; display:inline-block;">
+                            <select id="reportType" class="form-control-sm btn btn-secondary btn-lg waves-effect waves-light btn-primary-gray hideinmobile" style="width:auto; display:inline-block;">
                                 <option value="day" selected>Today</option>
                                 <option value="month">This Month</option>
                             </select>
@@ -575,7 +569,6 @@
                                 return collect($totals)
                                     ->map(function ($amountMinor, $currency) use ($symbols) {
                                         $symbol = $symbols[$currency] ?? ($currency . ' ');
-
                                         return $symbol . number_format($amountMinor / 100, 2);
                                     })
                                     ->implode(' / ');
@@ -583,8 +576,7 @@
                         @endphp
                         <div id="dayReport">
                             <div id="reportContent">
-                                <div
-                                    style="padding: 5px; background-color: #d2f1ff; border-radius: 5px; margin-bottom: 4px;">
+                                <div style="padding: 5px; background-color: #d2f1ff; border-radius: 5px; margin-bottom: 4px;">
                                     <table width="100%" border="0" cellpadding="5" cellspacing="0">
                                         <tr>
                                             <td><strong>Today Sales</strong></td>
@@ -594,8 +586,7 @@
                                         </tr>
                                     </table>
                                 </div>
-                                <div
-                                    style="padding: 5px; background-color: #D2FFED; border-radius: 5px; margin-bottom: 4px;">
+                                <div style="padding: 5px; background-color: #D2FFED; border-radius: 5px; margin-bottom: 4px;">
                                     <table width="100%" border="0" cellpadding="5" cellspacing="0">
                                         <tr>
                                             <td><strong>Today Collections</strong></td>
@@ -609,10 +600,8 @@
                         </div>
                         <!-- <p class="text-muted font-weight-medium mt-1 mb-2 dashheader">Finance Report </p> -->
                         <div id="monthReport" style="display:none;">
-                            <div
-                                style="padding: 5px; background-color: #d2f1ff; border-radius: 5px; margin-bottom: 4px;">
-                                <table width="100%" border="0" cellpadding="5" cellspacing="0"
-                                    bordercolor="#CCCCCC">
+                            <div style="padding: 5px; background-color: #d2f1ff; border-radius: 5px; margin-bottom: 4px;">
+                                <table width="100%" border="0" cellpadding="5" cellspacing="0" bordercolor="#CCCCCC">
                                     <tr>
                                         <td><strong>This Month Sales</strong></td>
                                         <td width="40%" align="right" style="font-weight:800;">
@@ -621,8 +610,7 @@
                                     </tr>
                                 </table>
                             </div>
-                            <div
-                                style="padding: 5px; background-color:#eee1ff; border-radius: 5px; margin-bottom: 4px;">
+                            <div style="padding: 5px; background-color:#eee1ff; border-radius: 5px; margin-bottom: 4px;">
                                 <table width="100%" border="0" cellpadding="5" cellspacing="0"
                                     bordercolor="#CCCCCC">
                                     <tr>
@@ -633,10 +621,8 @@
                                     </tr>
                                 </table>
                             </div>
-                            <div
-                                style="padding: 5px; background-color: #D2FFED; border-radius: 5px; margin-bottom: 4px;">
-                                <table width="100%" border="0" cellpadding="5" cellspacing="0"
-                                    bordercolor="#CCCCCC">
+                            <div style="padding: 5px; background-color: #D2FFED; border-radius: 5px; margin-bottom: 4px;">
+                                <table width="100%" border="0" cellpadding="5" cellspacing="0" bordercolor="#CCCCCC">
                                     <tr>
                                         <td><strong>This&nbsp;Month&nbsp;Collections</strong></td>
                                         <td width="40%" align="right" style="font-weight:800;">
@@ -647,8 +633,7 @@
                             </div>
                         </div>
                         <div style="padding: 5px; background-color:#FFE1E1; border-radius: 5px; margin-bottom: 4px;">
-                            <table width="100%" border="0" cellpadding="5" cellspacing="0"
-                                bordercolor="#CCCCCC">
+                            <table width="100%" border="0" cellpadding="5" cellspacing="0" bordercolor="#CCCCCC">
                                 <tr>
                                     <td><strong>Total&nbsp;Pending&nbsp;Collection</strong></td>
                                     <td width="40%" align="right" style="font-weight:800;">
@@ -658,8 +643,7 @@
                             </table>
                         </div>
                         <div style="padding: 5px; background-color:#FFEEB3; border-radius: 5px; margin-bottom: 4px;">
-                            <table width="100%" border="0" cellpadding="5" cellspacing="0"
-                                bordercolor="#CCCCCC">
+                            <table width="100%" border="0" cellpadding="5" cellspacing="0" bordercolor="#CCCCCC">
                                 <tr>
                                     <td><strong>Total&nbsp;Supplier&nbsp;Pending </strong></td>
                                     <td width="40%" align="right" style="font-weight:800;">
@@ -668,12 +652,10 @@
                                 </tr>
                             </table>
                         </div>
-                        <table width="100%" border="0" cellpadding="0" cellspacing="0"
-                            style="    margin-bottom: 5px; margin-top:5px;">
+                        <table width="100%" border="0" cellpadding="0" cellspacing="0" style=" margin-bottom: 5px; margin-top:5px;">
                             <tr>
                                 <td colspan="2" style="padding-right:3px;">
-                                    <div
-                                        style="padding: 15px 0px; text-align: center; border: 1px solid #ddd; border-radius: 5px; margin-top: 8px; background-color: #f9f9f9;">
+                                    <div style="padding: 15px 0px; text-align: center; border: 1px solid #ddd; border-radius: 5px; margin-top: 8px; background-color: #f9f9f9;">
                                         <div style="font-size:20px; font-weight:700;">
                                             {{ $formatFinanceTotals($yearSales) }}
                                         </div>
@@ -681,8 +663,7 @@
                                     </div>
                                 </td>
                                 <td width="50%" style="padding-left:3px;">
-                                    <div
-                                        style="padding: 15px 0px; text-align: center; border: 1px solid #ddd; border-radius: 5px; margin-top: 8px; background-color: #f9f9f9;">
+                                    <div style="padding: 15px 0px; text-align: center; border: 1px solid #ddd; border-radius: 5px; margin-top: 8px; background-color: #f9f9f9;">
                                         <div style="font-size:20px; font-weight:700;">
                                             {{ $formatFinanceTotals($yearCollections) }}
                                         </div>

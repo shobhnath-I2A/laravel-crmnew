@@ -310,9 +310,9 @@
                                                             {{ $itinerary->name }}
                                                             {{ $itinerary->total_days ? $itinerary->total_days . ' Days' : '' }}
                                                             @if($itinerary->website_cost)
-                                                                (₹ {{ number_format($itinerary->website_cost, 0) }})
+                                                                (₹ {{ round($itinerary->package_total_price ?? '0') }})
                                                             @endif
-                                                            &nbsp;
+                                                            &nbsp; @if($itinerary->status == 1)<i class="fa fa-check" aria-hidden="true" style="color:#00CC00;"></i>@endif
                                                         </a>
                                                     @empty
                                                         <span>No proposal found</span>

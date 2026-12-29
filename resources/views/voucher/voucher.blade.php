@@ -18,34 +18,34 @@
                             <tbody>
                                 <tr>
                                     <td><strong>Customer Name </strong></td>
-                                    <td>Mr. umesh singh singh singh singh</td>
+                                    <td>{{  $query->submitName }}{{  $query->name ?? '' }}</td>
                                     <td><strong>Enquiry ID </strong></td>
-                                    <td>127497</td>
+                                    <td>{{ $query->id }}</td>
                                     <td><strong>Enquiry For </strong></td>
-                                    <td></td>
+                                    <td>{{ $query->details }}</td>
                                 </tr>
                                 <tr>
                                     <td colspan="6" bgcolor="#F8F8F8"><strong>Query Details </strong></td>
                                 </tr>
                                 <tr>
                                     <td><strong>Check-In</strong></td>
-                                    <td>02-04-2026</td>
+                                    <td>{{ $query->startDate }}</td>
                                     <td><strong>Check-Out </strong></td>
-                                    <td>10-04-2026</td>
+                                    <td>{{ $query->endDate }}</td>
                                     <td><strong>Nights</strong></td>
-                                    <td>8</td>
+                                    <td>{{ \Carbon\Carbon::parse($query->startDate)->diffInDays(\Carbon\Carbon::parse($query->endDate)) }} days</td>
                                 </tr>
                                 <tr>
                                     <td><strong>From City </strong></td>
-                                    <td></td>
+                                    <td>  {{ $query->originCity->name ?? '' }}</td>
                                     <td><strong>Destination</strong></td>
-                                    <td>Dubai</td>
+                                    <td>   {{ $query->destinationCity->name ?? '' }}</td>
                                     <td><strong>Total Pax</strong></td>
-                                    <td>1 Adult - 0 Child - 0 Infant </td>
+                                    <td>{{ $query->adult }} Adult - {{ $query->child }} Child - {{ $query->infant }} Infant </td>
                                 </tr>
                                 <tr>
                                     <td><strong>Remarks</strong></td>
-                                    <td colspan="5"></td>
+                                    <td colspan="5">{{ $query->details }}</td>
                                 </tr>
                             </tbody>
                         </table>

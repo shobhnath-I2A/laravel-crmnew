@@ -243,6 +243,7 @@ class ItineraryPriceController extends Controller
             'igst' => ['required', 'numeric', 'min:0', 'max:100'],
             'tcsPercent' => ['required', 'numeric', 'min:0', 'max:100'],
             'totalDiscount' => ['required', 'numeric', 'min:0', 'max:999999999.99'],
+            'total_amount' => ['required', 'numeric', 'min:0', 'max:999999999.99'],
         ]);
 
         $itinerary = Itinerary::findOrFail($id);
@@ -252,6 +253,7 @@ class ItineraryPriceController extends Controller
             'igst_percent' => $validated['igst'],
             'tcs_percent' => $validated['tcsPercent'],
             'total_discount' => $validated['totalDiscount'],
+            'total_amount' => $validated['total_amount'],
         ]);
 
         return redirect()

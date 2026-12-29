@@ -535,43 +535,6 @@ class ItineraryController extends Controller
         }
     }
 
-    // public function getDayDetails(Request $request)
-    // {
-    //     try {
-    //         $package = Package::where('itinerary_id', $request->itinerary_id)->firstOrFail();
-    //         // UPDATE destination if passed
-    //         if ($request->filled('destination_id')) {
-    //             PackageDayItem::where('package_id', $package->id)
-    //                 ->where('day', $request->day)
-    //                 ->update([
-    //                     'destination_id' => $request->destination_id
-    //                 ]);
-    //         }
-
-    //         // $PackageDayItem = PackageDayItem::where('package_id', $package->id)
-    //         //     ->where('day', $request->day)
-    //         //     ->first();
-    //         $packageDayItems = PackageDayItem::with('destination')
-    //             ->where('package_id', $package->id)
-    //             ->where('day', $request->day)
-    //             ->get()
-    //             ->groupBy('type');
-    //         // dd($items);
-    //         $day = $request->day;
-    //         $destinationId = $request->destination_id;
-    //         $itineryId = $request->itinerary_id;
-    //         $date = Carbon::parse($request->date)->format('d M - D');
-
-    //         return view('itinerary.itinerary-days-details', compact('packageDayItems', 'day', 'destinationId', 'date', 'itineryId'));
-    //     } catch (\Exception $e) {
-
-    //         Log::error('Unable to get day detail', [
-    //             'message' => $e->getMessage()
-    //         ]);
-
-    //         return response()->json(['error' => true], 500);
-    //     }
-    // }
     public function getDayDetails(Request $request)
     {
         try {
@@ -729,19 +692,13 @@ class ItineraryController extends Controller
     public function archive($id)
     {
         try {
-
             $itinerary = Itinerary::findOrFail($id);
-
-            $itinerary->update([
-                'status' => 3
-            ]);
-
+            $itinerary->update([ 'status' => 3 ]);
             return response()->json([
                 'status' => true,
                 'message' => 'Itinerary archived successfully'
             ]);
         } catch (\Exception $e) {
-
             return response()->json([
                 'status' => false,
                 'message' => $e->getMessage()
@@ -751,13 +708,8 @@ class ItineraryController extends Controller
     public function unarchive($id)
     {
         try {
-
             $itinerary = Itinerary::findOrFail($id);
-
-            $itinerary->update([
-                'status' => 0
-            ]);
-
+            $itinerary->update([ 'status' => 0 ]);
             return response()->json([
                 'status' => true,
                 'message' => 'Itinerary restored successfully'
@@ -820,20 +772,12 @@ class ItineraryController extends Controller
             /* Reset all itineraries of this query */
             Itinerary::where('queryId', $queryId)
             ->where('status', '!=', 3)
-            ->update([
-                'status' => 0,
-            ]);
+            ->update([ 'status' => 0, ]);
 
             /* Mark selected itinerary accepted */
-            $itinerary->update([
-                'status' => 1,
-            'accepted_hotel_option' => $confirmedOption,
-        ]);
+            $itinerary->update([ 'status' => 1, 'accepted_hotel_option' => $confirmedOption, ]);
 
-            Query::where('id', $queryId)->update([
-                'statusId' => 5,
-            ]);
-
+            Query::where('id', $queryId)->update([ 'statusId' => 8,]);
             DB::commit();
 
             return response()->json([

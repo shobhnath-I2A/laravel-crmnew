@@ -126,8 +126,7 @@
                                                         </div>
                                                     @empty
                                                         @if ($itinerary->proposal_price !== null)
-                                                            Package price: ₹
-                                                            {{ number_format((float) $itinerary->proposal_price, 2) }}
+                                                            Package price: ₹ {{ number_format((float) $itinerary->proposal_price, 2) }}
                                                         @endif
                                                     @endforelse
                                                 </div>

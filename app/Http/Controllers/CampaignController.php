@@ -1,11 +1,11 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Models\Campaign;
-use App\Models\ClientGroup;
-use App\Models\EmailTemplate;
-use App\Models\LandingPage;
 use Illuminate\Http\Request;
+use App\Models\Campaign;
+use App\Models\LandingPage;
+use App\Models\EmailTemplate;
+use App\Models\ClientGroup;
 
 class CampaignController extends Controller
 {
@@ -22,7 +22,7 @@ class CampaignController extends Controller
         $emailTemplates = EmailTemplate::all();
         $landingPages = LandingPage::all();
 
-        return view('campaigns.create', compact(
+        return view('marketing.create', compact(
             'clientGroups',
             'emailTemplates',
             'landingPages'

@@ -5,19 +5,6 @@
 </style>
 <div class="modal-content">
     <div class="modal-body" id="popcontent">
-        <script src="tinymce/tinymce.min.js"></script>
-        <script type="text/javascript">
-            tinymce.init({
-                selector: ".editorclass",
-                themes: "modern",
-                plugins: [
-                    "advlist autolink lists link image charmap print preview anchor",
-                    "searchreplace visualblocks code fullscreen"
-                ],
-                toolbar: "insertfile undo redo | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image"
-            });
-        </script>
-
         <div id="invoiceBody" class="html-content">
             <div style="width:800px; border:2px solid #000; margin: auto; padding:0px;">
                 <table width="100%" border="0" cellpadding="10" cellspacing="0" style="font-size:13px;">

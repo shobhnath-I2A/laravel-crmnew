@@ -14,6 +14,7 @@ return new class extends Migration
             $table->decimal('igst_percent', 5, 2)->default(0);
             $table->decimal('tcs_percent', 5, 2)->default(10);
             $table->decimal('total_discount', 12, 2)->default(0);
+            $table->decimal('total_amount', 12, 2)->default(0);
         });
     }
 
@@ -26,6 +27,7 @@ return new class extends Migration
                 'igst_percent',
                 'tcs_percent',
                 'total_discount',
+                'total_amount',
             ]);
         });
     }

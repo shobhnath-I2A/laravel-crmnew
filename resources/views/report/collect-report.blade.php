@@ -12,9 +12,11 @@
                                     <tbody>
                                         <tr>
                                             <td>
-                                                <input class="form-control hasDatepicker" id=startDate name=startDate readonly placeholder=From value="{{ request('startDate') }}" style=width:130px></td>
+                                                <input class="form-control" type="date" id="startDate" name="startDate" placeholder=From value="{{ request('startDate') }}" style=width:130px>
+                                            </td>
                                             <td style=padding-left:5px>
-                                                <input class="form-control hasDatepicker" id=endDate name=endDate readonly placeholder=To value="{{ request('endDate') }}" style=width:130px></td>
+                                                <input class="form-control" type="date" id=endDate name=endDate placeholder=To value="{{ request('endDate') }}" style=width:130px>
+                                            </td>
                                             <td style=padding-left:5px>
                                                 <input name=keyword class=form-control value="{{ request('keyword') }}" placeholder="query, payment, transaction id" style=width:150px>
                                             </td>
