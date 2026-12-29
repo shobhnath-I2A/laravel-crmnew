@@ -135,13 +135,25 @@
             </div>
             <!-- BUTTONS -->
             <div class="text-end mb-3">
+                <button type="button" onclick="closeSidebar()" class="crm-btn crm-btn-secondary crm-btn-animated">
+                   <span class="crm-btn-content">
+                        <i class="fa fa-times"></i> Cancel
+                    </span>
+                </button>
+                <button type="submit" class="crm-btn crm-btn-info crm-btn-animated">
+                  <span class="crm-btn-content">
+                        <i class="fa fa-save"></i> Save Client
+                    </span>
+                </button>
+            </div>
+            {{-- <div class="text-end mb-3">
                 <button type="button" onclick="closeSidebar()" class="btn  btn-secondary btn-lg waves-effect waves-light btn-primary-gray valid" data-dismiss="modal">
                     Cancel
                 </button>
                 <button type="submit" id="savingbutton" class="btn btn-primary">
                     Save Client
                 </button>
-            </div>
+            </div> --}}
         </div>
 
     </form>

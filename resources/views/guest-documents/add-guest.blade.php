@@ -17,8 +17,8 @@
                                 <option value="Mr." @selected($guest?->title == 'Mr.')>Mr.</option>
                                 <option value="Mrs." @selected($guest?->title == 'Mrs.')>Mrs.</option>
                                 <option value="Ms." @selected($guest?->title == 'Ms.')>Ms.</option>
-                                <option value="Dr.">Dr.</option>
-                                <option value="Prof.">Prof.</option>
+                                <option value="Dr." @selected($guest?->title == 'Dr')>Dr.</option>
+                                <option value="Prof." @selected($guest?->title == 'prof')>Prof.</option>
                             </select>
                         </div>
                     </div>

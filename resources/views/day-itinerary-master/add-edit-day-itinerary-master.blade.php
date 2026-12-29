@@ -55,9 +55,21 @@
             </div>
             {{-- Buttons --}}
             <div class="text-end mb-3">
+                <button type="button" onclick="closePopup()" class="crm-btn crm-btn-secondary crm-btn-animated">
+                   <span class="crm-btn-content">
+                        <i class="fa fa-times"></i> Cancel
+                    </span>
+                </button>
+                <button type="submit" class="crm-btn crm-btn-info crm-btn-animated">
+                  <span class="crm-btn-content">
+                        <i class="fa fa-save"></i> Save
+                    </span>
+                </button>
+            </div>
+            {{-- <div class="text-end mb-3">
                 <button type="button" class="btn btn-secondary btn-lg" onclick="closePopup();"> Cancel</button>
                 <button type="submit" class="btn btn-primary savingbutton"> Save </button>
-            </div>
+            </div> --}}
         </div>
     </form>
 </div>

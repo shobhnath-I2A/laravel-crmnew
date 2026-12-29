@@ -10,15 +10,11 @@
                             <div class="card">
                                 <div class="card-body">
                                     <h4 class="card-title cardtitle">Currency
-                                        <form action="{{ route('currency-exchange.index') }}" class="newsearchsecform" style="left:54px;" method="get"
-                                            enctype="multipart/form-data">
-                                            <input type="text" name="keyword" class="form-control newsearchsec"
-                                                placeholder="Search by name" value="{{ request('keyword') }}" style="margin-top: 3px;">
+                                        <form action="{{ route('currency-exchange.index') }}" class="newsearchsecform" style="left:54px;" method="get"  enctype="multipart/form-data">
+                                            <input type="text" name="keyword" class="form-control newsearchsec" placeholder="Search by name" value="{{ request('keyword') }}" style="margin-top: 3px;">
                                         </form>
                                         <div class="float-right">
-                                            <button type="button" class="btn btn-secondary btn-lg waves-effect waves-light"
-                                                onclick="openPopup('Add Currency','{{ route('currency-exchange.create') }}')"
-                                                data-backdrop="static">Add Currency</button>
+                                            <button type="button" class="btn btn-secondary btn-lg waves-effect waves-light" onclick="openPopup('Add Currency','{{ route('currency-exchange.create') }}')" data-backdrop="static">Add Currency</button>
                                         </div>
                                     </h4>
                                     <div class="table-responsive">
@@ -36,8 +32,7 @@
                                                 @foreach ($currencyExchange as $curr)
                                                     <tr>
                                                         <td width="35%" style="cursor:pointer;" onclick="openPopup('Edit Currency', '{{ route('currency-exchange.show', $curr->id) }}')">
-                                                            <table border="0" cellpadding="0" cellspacing="0"
-                                                                class="addbynewbadges">
+                                                            <table border="0" cellpadding="0" cellspacing="0" class="addbynewbadges">
                                                                 <tbody>
                                                                     <tr>
                                                                         <td colspan="2"style="padding-right:10px !important;">
@@ -69,8 +64,7 @@
                                                         </td>
                                                         <td width="12%" align="left">{{ $curr->created_at }}</td>
                                                         <td width="1%">
-                                                            <a class="dropdown-item neweditpan"
-                                                            onclick="openPopup('Edit Currency', '{{ route('currency-exchange.edit', $curr->id ) }}')">
+                                                            <a class="dropdown-item neweditpan" onclick="openPopup('Edit Currency', '{{ route('currency-exchange.edit', $curr->id ) }}')">
                                                                 <i class="fa fa-pencil" aria-hidden="true"></i>
                                                             </a>
                                                         </td>

@@ -40,8 +40,15 @@
         </div>
     </div>
     <div class="modal-footer">
-        <button type="submit" class="btn btn-primary">
+        <div class="text-end mb-3">
+                <button type="submit" class="crm-btn crm-btn-info crm-btn-animated">
+                  <span class="crm-btn-content">
+                        <i class="fa fa-save"></i>  {{ isset($destination) ? 'Update' : 'Save' }}
+                    </span>
+                </button>
+            </div>
+        {{-- <button type="submit" class="btn btn-primary">
             {{ isset($destination) ? 'Update' : 'Save' }}
-        </button>
+        </button> --}}
     </div>
 </form>

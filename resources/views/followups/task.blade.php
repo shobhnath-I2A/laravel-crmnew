@@ -56,12 +56,8 @@
                             </td>
                             <td style="padding-left:10px;">
                                <select name="setReminder" class="form-control" style="width:100px;">
-                                    <option value="1" @selected(old('setReminder', '1') == '1')>
-                                        Yes
-                                    </option>
-                                    <option value="0" @selected(old('setReminder', '1') == '0')>
-                                        No
-                                    </option>
+                                    <option value="1" @selected(old('setReminder', '1') == '1')> Yes </option>
+                                    <option value="0" @selected(old('setReminder', '1') == '0')> No </option>
                                 </select>
                             </td>
                         </tr>

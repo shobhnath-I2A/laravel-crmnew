@@ -151,14 +151,26 @@
                     <textarea name="about_package" rows="3" class="form-control">{{ old('about_package') }}</textarea>
                 </div>
             </div>
-            <div class="text-end mb-3">
+             <div class="text-end mb-3">
+                <button type="button" onclick="closeSidebar()" class="crm-btn crm-btn-secondary crm-btn-animated">
+                   <span class="crm-btn-content">
+                        <i class="fa fa-times"></i> Cancel
+                    </span>
+                </button>
+                <button type="submit" class="crm-btn crm-btn-info crm-btn-animated">
+                  <span class="crm-btn-content">
+                        <i class="fa fa-save"></i> Save Itinerary
+                    </span>
+                </button>
+            </div>
+            {{-- <div class="text-end mb-3">
                 <button type="button" class="btn btn-secondary btn-lg waves-effect waves-light btn-primary-gray valid" onclick="closeSidebar()">
                     Cancel
                 </button>
                 <button type="submit" class="btn btn-primary savingbutton" id="savingbutton">
                     Save Itinerary
                 </button>
-            </div>
+            </div> --}}
         </div>
     </form>
 </div>

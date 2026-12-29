@@ -3,12 +3,8 @@
         <div class="row" style=" margin-right:1px;">
             <div class="col-lg-12" style="padding-left:15px;">
                 <h4 class="mt-0 header-title" style="margin-bottom:10px;">Followup's / Task
-                    <a onclick="openPopup(
-                        'Add Followup / Task',
-                        '{{ route('query-tasks.index') }}?query_id={{ $query->id }}')"
-                        style="position:absolute;font-size:12px;font-weight:600;
-                        right:5px;top:5px;background:#005ee2;color:#fff;
-                        padding:2px 10px;border-radius:3px;cursor:pointer;">
+                    <a onclick="openPopup( 'Add Followup / Task', '{{ route('query-tasks.index') }}?query_id={{ $query->id }}')" style="position:absolute;font-size:12px;font-weight:600;
+                        right:5px;top:5px;background:#005ee2;color:#fff; padding:2px 10px;border-radius:3px;cursor:pointer;">
                         + Add Task
                     </a>
                     {{-- <a data-toggle="modal" data-target="#taskModal" data-queryid="{{ $query->id }}"
@@ -38,8 +34,7 @@
                                                         <button type="button" class="btn btn-sm btn-success" onclick="completeQueryTask({{ $task->id }})">Mark done</button>
                                                         @else <span class="badge badge-success">Done</span> @endif
                                                         <div style="margin-bottom: 5px; font-size: 14px; font-weight: 600;">
-                                                            <span style="font-size:11px; color:#333;">i2a
-                                                                Technologies</span><i class="fa fa-circle" aria-hidden="true" style="color: #b2bad066; margin: 0px 10px; font-size:8px;"></i>
+                                                            <span style="font-size:11px; color:#333;">i2a Technologies</span><i class="fa fa-circle" aria-hidden="true" style="color: #b2bad066; margin: 0px 10px; font-size:8px;"></i>
                                                                 <span style="font-size:11px; color:#333; ">Due on: @if($task->reminderDate)
                                                                     {{ \Carbon\Carbon::parse($task->reminderDate)->format('d-m-Y h:i A') }}
                                                                 @endif
